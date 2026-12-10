@@ -1,0 +1,54 @@
+name: Check guides and update index
+
+on:
+  push:
+    branches: [main]
+    paths: ['guides/**', 'scripts/**', '.github/workflows/guides.yml']
+  pull_request:
+    paths: ['guides/**', 'scripts/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: guides-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright
+        run: |
+          pip install playwright==1.47.0
+          python -m playwright install --with-deps chromium
+      - name: Check every guide
+        run: python scripts/check_guides.py
+      - name: Save screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: shots/
+          if-no-files-found: ignore
+      # Only a passing push to main updates index.json, so a broken guide never syncs to the Thor.
+      - name: Rebuild index.json
+        if: github.event_name != 'pull_request'
+        run: |
+          python scripts/build_index.py
+          if git diff --quiet -- index.json; then echo "index.json unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898315+github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          git commit -m "Update index.json"
+          git push
