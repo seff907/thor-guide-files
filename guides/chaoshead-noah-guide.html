@@ -7,81 +7,77 @@
 <title>Chaos;Head Noah Guide</title>
 <style>
   :root{
-    --bg:#000; --card:#0f0f12; --card2:#16161b; --line:#26262e;
-    --text:#ececf1; --dim:#9a9aa6; --faint:#6b6b76;
-    --accent:#e8c15a;
-    --pos:#3ddc84; --pos-bg:rgba(61,220,132,.14);
-    --neg:#ff5a67; --neg-bg:rgba(255,90,103,.14);
-    --pass:#a5a5b2; --pass-bg:rgba(165,165,178,.12);
-    --yes:#6cb6ff; --yes-bg:rgba(108,182,255,.14);
-    --no:#ffa657; --no-bg:rgba(255,166,87,.14);
+    --bg:#000; --fill:#1c1f26; --line:#3b414e;
+    --text:#eeeeee; --dim:#b7bdc9; --faint:#959cab;
+    --accent:#f0cd6e;
+    --pos:#74e8ae; --neg:#ff919a; --pass:#b7bdc9;
+    --yes:#93c8ff; --no:#ffbf86; --flash:#93c8ff;
     --hdr:52px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html{-webkit-text-size-adjust:100%;font-size:16px}
+  html{-webkit-text-size-adjust:100%;font-size:16px;background:#000}
   body{margin:0;background:var(--bg);color:var(--text);
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4;
     overscroll-behavior-y:contain}
   button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 
   /* ---------- header ---------- */
-  header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.94);
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  header{position:sticky;top:0;z-index:20;background:#000;
     border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
   .bar{height:var(--hdr);display:flex;align-items:center;gap:4px;padding:0 6px}
   .iconbtn{width:44px;height:44px;flex:0 0 44px;border-radius:12px;display:grid;place-items:center;color:var(--dim)}
-  .iconbtn:active{background:var(--card2)}
-  .iconbtn:disabled{opacity:.25}
+  .iconbtn:active{background:var(--fill)}
+  .iconbtn:disabled{color:#555b66}
   .iconbtn svg{width:22px;height:22px}
   .title{flex:1;min-width:0;text-align:center;padding:0 2px}
   .title .t1{font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .title .t2{font-size:.8125rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .prog{height:3px;background:var(--line)}
+  .prog{height:3px;background:var(--fill)}
   .prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
 
   main{padding:10px 10px calc(70px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
 
-  /* ---------- cards ---------- */
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden}
+  /* ---------- cards: outlines on black, no dark fills ---------- */
+  .card{background:#000;border:1.5px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden}
   .chap{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;
-    background:var(--card2);font-weight:700;font-size:.9rem;letter-spacing:.02em}
-  .chap small{font-weight:500;color:var(--faint);font-size:.8125rem}
-  .intro{padding:12px 14px;color:var(--dim);font-size:.9rem}
+    background:var(--fill);font-weight:700;font-size:.9rem}
+  .chap small{font-weight:500;color:var(--dim);font-size:.8125rem}
+  .intro{padding:12px 14px;color:var(--dim);font-size:.9375rem}
   .intro p{margin:0 0 8px}.intro p:last-child{margin:0}
   .intro b{color:var(--text)}
 
   .row{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 10px 8px 12px;
     border-top:1px solid var(--line);width:100%;text-align:left}
   .chap + .row{border-top:0}
-  .row.done .body{opacity:.45}
-  .row.flash{animation:flash 1.2s ease}
-  @keyframes flash{0%,40%{background:rgba(232,193,90,.22)}100%{background:transparent}}
+  .row.done .body{opacity:.6}
+  .row.flash{animation:flash 1.3s step-end}
+  @keyframes flash{0%{box-shadow:inset 0 0 0 2px var(--flash)}100%{box-shadow:none}}
   .tick{flex:0 0 28px;height:28px;border-radius:50%;border:2px solid var(--faint);display:grid;place-items:center}
   .tick svg{width:16px;height:16px;opacity:0}
   .done .tick{background:var(--accent);border-color:var(--accent)}
   .done .tick svg{opacity:1}
   .body{flex:1;min-width:0}
-  .main{font-weight:600;font-size:.98rem}
+  .main{font-weight:600;font-size:1rem}
   .sub{font-size:.8125rem;color:var(--dim);margin-top:1px}
-  .pill{flex:0 0 auto;font-weight:800;font-size:.8125rem;letter-spacing:.04em;padding:7px 10px;border-radius:999px;white-space:nowrap}
-  .P{color:var(--pos);background:var(--pos-bg)} .N{color:var(--neg);background:var(--neg-bg)}
-  .Z{color:var(--pass);background:var(--pass-bg)} .X{color:var(--accent);background:rgba(232,193,90,.14)}
+  .pill{flex:0 0 auto;font-weight:700;font-size:.8125rem;padding:4px 10px;border-radius:999px;white-space:nowrap;
+    border:1.5px solid currentColor;background:#000}
+  .P{color:var(--pos)} .N{color:var(--neg)} .Z{color:var(--pass)} .X{color:var(--accent)}
   .hintbtn{flex:0 0 40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--faint)}
   .hintbtn svg{width:20px;height:20px}
   .hintbtn.on{color:var(--accent)}
   .hint{display:none;margin:0 12px 10px 50px;padding:8px 10px;border-radius:10px;
-    background:var(--card2);color:var(--dim);font-size:.82rem}
+    border:1.5px solid var(--line);background:#000;color:var(--dim);font-size:.875rem}
   .hint.show{display:block}
-  .hint em{color:var(--faint);font-style:normal;font-size:.8125rem;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:2px}
+  .hint em{color:var(--dim);font-style:normal;font-weight:700;font-size:.8125rem;display:block;margin-bottom:2px}
 
   /* two-way rows (cleanup) */
   .pairrow{gap:6px;padding-right:6px}
-  .pairrow.done .body{opacity:.45}
-  .opt{flex:0 0 auto;min-width:58px;height:42px;padding:0 8px;border-radius:11px;font-weight:800;font-size:.82rem;
-    border:2px solid currentColor;background:transparent;opacity:.85}
+  .pairrow.done .body{opacity:.6}
+  .opt{flex:0 0 auto;min-width:58px;height:42px;padding:0 8px;border-radius:11px;font-weight:700;font-size:.875rem;
+    border:1.5px solid currentColor;background:#000}
   .opt.P{color:var(--pos)} .opt.N{color:var(--neg)} .opt.Z{color:var(--pass)}
   .opt.YES{color:var(--yes)} .opt.NO{color:var(--no)}
-  .opt.on{opacity:.4;border-style:dashed}
+  .opt.on{opacity:.6;border-style:dashed}
   .pairrow + .hint{margin-left:12px}
   /* yes/no block */
   .yn{border-top:1px solid var(--line);padding:10px 12px 12px}
@@ -89,64 +85,63 @@
   .yn .head .main{flex:1}
   .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
   .chip{position:relative;height:52px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    font-weight:800;font-size:.92rem;border:2px solid transparent}
-  .chip small{font-size:.8125rem;font-weight:600;opacity:.75;line-height:1}
-  .chip.YES{color:var(--yes);background:var(--yes-bg)} .chip.NO{color:var(--no);background:var(--no-bg)}
-  .chip.done{opacity:.3;text-decoration:line-through}
-  .chip.next{border-color:var(--accent)}
-  .qlist{display:none;margin:10px 0 0;padding:0;list-style:none;font-size:.82rem;color:var(--dim)}
+    font-weight:700;font-size:.9375rem;border:1.5px solid currentColor;background:#000}
+  .chip small{font-size:.8125rem;font-weight:600;line-height:1;color:var(--dim)}
+  .chip.YES{color:var(--yes)} .chip.NO{color:var(--no)}
+  .chip.done{opacity:.55;text-decoration:line-through;border-style:dashed}
+  .chip.next{box-shadow:0 0 0 2px var(--accent)}
+  .qlist{display:none;margin:10px 0 0;padding:0;list-style:none;font-size:.875rem;color:var(--dim)}
   .qlist.show{display:block}
-  .qlist li{display:flex;gap:8px;padding:5px 0;border-top:1px dashed var(--line)}
+  .qlist li{display:flex;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
   .qlist li b{flex:0 0 auto;min-width:34px}
   .qlist .YES{color:var(--yes)} .qlist .NO{color:var(--no)}
 
   /* overview list */
   .rlist .row{min-height:58px}
-  .num{flex:0 0 30px;height:30px;border-radius:9px;background:var(--card2);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--dim)}
+  .num{flex:0 0 30px;height:30px;border-radius:9px;background:var(--fill);display:grid;place-items:center;font-weight:700;font-size:.875rem;color:var(--dim)}
   .rlist .done .num{background:var(--accent);color:#000}
-  .rlist .locked{opacity:.5}
+  .rlist .locked{opacity:.6}
   .arrow{color:var(--faint);flex:0 0 auto}
 
   .lockcard{padding:22px 16px;text-align:center;color:var(--dim)}
   .lockcard .big{font-size:2rem;margin-bottom:6px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border-radius:12px;
-    background:var(--card2);border:1px solid var(--line);font-weight:650;font-size:.92rem}
-  .btn:active{background:#202028}
-  .btn.primary{background:var(--accent);color:#000;border-color:var(--accent)}
-  .btn.danger{color:var(--neg)}
+    background:var(--fill);border:1.5px solid var(--line);font-weight:600;font-size:.9375rem;color:var(--text)}
+  .btn:active{border-color:var(--faint)}
+  .btn.primary{background:#000;color:var(--accent);border-color:var(--accent)}
+  .btn.danger{background:#000;color:var(--neg);border-color:var(--neg)}
 
   /* bottom bar */
   .bottombar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;align-items:center;gap:6px;
-    padding:4px 8px calc(4px + env(safe-area-inset-bottom));background:rgba(0,0,0,.94);border-top:1px solid var(--line);
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-  #resume{flex:1;height:44px;border-radius:12px;background:var(--accent);color:#000;font-weight:800;font-size:.95rem;
+    padding:4px 8px calc(4px + env(safe-area-inset-bottom));background:#000;border-top:1px solid var(--line)}
+  #resume{flex:1;height:44px;border-radius:12px;background:#000;color:var(--accent);border:1.5px solid var(--accent);font-weight:700;font-size:1rem;
     display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
   #resume span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #resume svg{width:20px;height:20px;flex:0 0 auto}
-  #resume:disabled{background:var(--card2);color:var(--faint)}
-  /* sheet */
-  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:40;display:none}
+  #resume:disabled{color:var(--faint);border-color:var(--line)}
+  /* backup panel: solid black, nothing see-through */
+  .scrim{position:fixed;inset:0;background:#000;z-index:40;display:none}
   .scrim.show{display:block}
-  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--card);border-top:1px solid var(--line);
-    border-radius:18px 18px 0 0;max-height:88dvh;overflow:auto;transform:translateY(105%);transition:transform .22s;
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:#000;border-top:1.5px solid var(--line);
+    border-radius:18px 18px 0 0;max-height:100dvh;overflow:auto;transform:translateY(105%);transition:transform .22s;
     padding:8px 12px calc(14px + env(safe-area-inset-bottom))}
   .sheet.show{transform:none}
   .sheethead{position:sticky;top:-8px;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;
-    background:var(--card);padding:6px 0 8px;margin:0 0 4px}
+    background:#000;padding:6px 0 8px;margin:0 0 4px}
   .sheethead .btn{min-height:40px}
-  .sheet h3{margin:0 2px;font-size:.95rem}
-  .sheet p{margin:0 2px 10px;color:var(--dim);font-size:.85rem}
+  .sheet h3{margin:0 2px;font-size:1rem}
+  .sheet p{margin:0 2px 10px;color:var(--dim);font-size:.875rem}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-  textarea{width:100%;min-height:84px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;
-    padding:8px;font:13px/1.3 ui-monospace,monospace;resize:vertical;margin-bottom:8px}
+  textarea{width:100%;min-height:84px;background:#000;color:var(--text);border:1.5px solid var(--line);border-radius:10px;
+    padding:8px;font:14px/1.4 system-ui,sans-serif;resize:vertical;margin-bottom:8px}
   .toast{position:fixed;left:50%;top:calc(var(--hdr) + 10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:60;
-    background:#222229;border:1px solid var(--line);color:var(--text);padding:10px 14px;border-radius:12px;font-size:.85rem;
-    opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+    background:#000;border:1.5px solid var(--accent);color:var(--text);padding:10px 14px;border-radius:12px;font-size:.875rem;
+    opacity:0;pointer-events:none;max-width:90vw;text-align:center}
   .toast.show{opacity:1}
-  .warn{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--neg-bg);color:#ffb3b9;font-size:.82rem;display:none}
+  .warn{margin:0 0 10px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--neg);color:var(--neg);font-size:.875rem;display:none}
   .warn.show{display:block}
-  .foot{color:var(--faint);font-size:.8125rem;text-align:center;padding:6px 8px 0}
-  .foot a{color:var(--faint)}
+  .foot{color:var(--dim);font-size:.8125rem;text-align:center;padding:6px 8px 0}
+  .foot a{color:var(--dim)}
 </style>
 </head>
 <body>
@@ -522,7 +517,7 @@ function renderRoute(r){
   if (!unlocked(r)){
     main.innerHTML = '<div class="card lockcard"><div class="big">🔒</div>'
       + '<p>'+(r.n===10?'Finish the final ending first.':r.n===9?'Finish Endings 1–8 first.':'Finish Ending 1 first.')+' This stays hidden until then so nothing gets spoiled.</p>'
-      + '<p style="font-size:.82rem">Already past that in your game?</p>'
+      + '<p style="font-size:.875rem">Already past that in your game?</p>'
       + '<button class="btn" id="forceUnlock">Unlock anyway</button></div>';
     $("forceUnlock").onclick = () => { state.force[r.id]=1; save(); render(); };
     return;
@@ -531,7 +526,7 @@ function renderRoute(r){
   r.chapters.forEach(c => {
     h += '<div class="card"><div class="chap"><span>'+(c.label||('Chapter '+c.ch))+'</span>'
        + (TCOUNT[c.ch]?'<small>'+TCOUNT[c.ch]+' triggers</small>':'')+'</div>'
-       + (c.note?'<div class="intro" style="padding:8px 12px 2px;font-size:.82rem">'+esc(c.note)+'</div>':'');
+       + (c.note?'<div class="intro" style="padding:8px 12px 2px;font-size:.875rem">'+esc(c.note)+'</div>':'');
     c.items.forEach(it => {
       if (it.k==="t") h += rowTrigger(it);
       else if (it.k==="pair") h += rowPair(it);
