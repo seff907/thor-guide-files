@@ -1,13 +1,17 @@
 """Rebuild index.json from the guides/ folder.
 
 The Thor Guides app reads index.json to find new and changed guides.
-Run from the repo root: python3 scripts/build_index.py
+Run from the repo root: python3 scripts/build_index.py [--results results.json]
+With --results (from check_guides.py), a guide that failed its checks keeps its
+previous entry, so the Thor keeps the last good version. A new guide that fails
+is left out until it passes.
 """
 import hashlib
 import html
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,8 +37,23 @@ def updated_of(path):
 
 
 def main():
+    results = None
+    if "--results" in sys.argv:
+        results = json.loads(Path(sys.argv[sys.argv.index("--results") + 1]).read_text())
+    old = {}
+    try:
+        old = {g["file"]: g for g in json.loads((ROOT / "index.json").read_text())["guides"]}
+    except (FileNotFoundError, KeyError, ValueError):
+        pass
     entries = []
     for p in sorted(GUIDES.glob("*.htm*")):
+        if results is not None and not results.get(p.name, False):
+            if p.name in old:
+                entries.append(old[p.name])
+                print(f"{p.name}: failed checks, keeping the last good version")
+            else:
+                print(f"{p.name}: failed checks, left out until it passes")
+            continue
         raw = p.read_bytes()
         text = raw.decode("utf-8", errors="replace")
         entries.append({

@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Chaos;Head Noah Guide</title>
+<style>
+  :root{
+    --bg:#000; --card:#0f0f12; --card2:#16161b; --line:#26262e;
+    --text:#ececf1; --dim:#9a9aa6; --faint:#6b6b76;
+    --accent:#e8c15a;
+    --pos:#3ddc84; --pos-bg:rgba(61,220,132,.14);
+    --neg:#ff5a67; --neg-bg:rgba(255,90,103,.14);
+    --pass:#a5a5b2; --pass-bg:rgba(165,165,178,.12);
+    --yes:#6cb6ff; --yes-bg:rgba(108,182,255,.14);
+    --no:#ffa657; --no-bg:rgba(255,166,87,.14);
+    --hdr:52px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%;font-size:16px}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4;
+    overscroll-behavior-y:contain}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.94);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+  .bar{height:var(--hdr);display:flex;align-items:center;gap:4px;padding:0 6px}
+  .iconbtn{width:44px;height:44px;flex:0 0 44px;border-radius:12px;display:grid;place-items:center;color:var(--dim)}
+  .iconbtn:active{background:var(--card2)}
+  .iconbtn:disabled{opacity:.25}
+  .iconbtn svg{width:22px;height:22px}
+  .title{flex:1;min-width:0;text-align:center;padding:0 2px}
+  .title .t1{font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .title .t2{font-size:.8125rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prog{height:3px;background:var(--line)}
+  .prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+
+  main{padding:10px 10px calc(70px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
+
+  /* ---------- cards ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden}
+  .chap{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;
+    background:var(--card2);font-weight:700;font-size:.9rem;letter-spacing:.02em}
+  .chap small{font-weight:500;color:var(--faint);font-size:.8125rem}
+  .intro{padding:12px 14px;color:var(--dim);font-size:.9rem}
+  .intro p{margin:0 0 8px}.intro p:last-child{margin:0}
+  .intro b{color:var(--text)}
+
+  .row{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 10px 8px 12px;
+    border-top:1px solid var(--line);width:100%;text-align:left}
+  .chap + .row{border-top:0}
+  .row.done .body{opacity:.45}
+  .row.flash{animation:flash 1.2s ease}
+  @keyframes flash{0%,40%{background:rgba(232,193,90,.22)}100%{background:transparent}}
+  .tick{flex:0 0 28px;height:28px;border-radius:50%;border:2px solid var(--faint);display:grid;place-items:center}
+  .tick svg{width:16px;height:16px;opacity:0}
+  .done .tick{background:var(--accent);border-color:var(--accent)}
+  .done .tick svg{opacity:1}
+  .body{flex:1;min-width:0}
+  .main{font-weight:600;font-size:.98rem}
+  .sub{font-size:.8125rem;color:var(--dim);margin-top:1px}
+  .pill{flex:0 0 auto;font-weight:800;font-size:.8125rem;letter-spacing:.04em;padding:7px 10px;border-radius:999px;white-space:nowrap}
+  .P{color:var(--pos);background:var(--pos-bg)} .N{color:var(--neg);background:var(--neg-bg)}
+  .Z{color:var(--pass);background:var(--pass-bg)} .X{color:var(--accent);background:rgba(232,193,90,.14)}
+  .hintbtn{flex:0 0 40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--faint)}
+  .hintbtn svg{width:20px;height:20px}
+  .hintbtn.on{color:var(--accent)}
+  .hint{display:none;margin:0 12px 10px 50px;padding:8px 10px;border-radius:10px;
+    background:var(--card2);color:var(--dim);font-size:.82rem}
+  .hint.show{display:block}
+  .hint em{color:var(--faint);font-style:normal;font-size:.8125rem;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:2px}
+
+  /* two-way rows (cleanup) */
+  .pairrow{gap:6px;padding-right:6px}
+  .pairrow.done .body{opacity:.45}
+  .opt{flex:0 0 auto;min-width:58px;height:42px;padding:0 8px;border-radius:11px;font-weight:800;font-size:.82rem;
+    border:2px solid currentColor;background:transparent;opacity:.85}
+  .opt.P{color:var(--pos)} .opt.N{color:var(--neg)} .opt.Z{color:var(--pass)}
+  .opt.YES{color:var(--yes)} .opt.NO{color:var(--no)}
+  .opt.on{opacity:.4;border-style:dashed}
+  .pairrow + .hint{margin-left:12px}
+  /* yes/no block */
+  .yn{border-top:1px solid var(--line);padding:10px 12px 12px}
+  .yn .head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .yn .head .main{flex:1}
+  .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .chip{position:relative;height:52px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-weight:800;font-size:.92rem;border:2px solid transparent}
+  .chip small{font-size:.8125rem;font-weight:600;opacity:.75;line-height:1}
+  .chip.YES{color:var(--yes);background:var(--yes-bg)} .chip.NO{color:var(--no);background:var(--no-bg)}
+  .chip.done{opacity:.3;text-decoration:line-through}
+  .chip.next{border-color:var(--accent)}
+  .qlist{display:none;margin:10px 0 0;padding:0;list-style:none;font-size:.82rem;color:var(--dim)}
+  .qlist.show{display:block}
+  .qlist li{display:flex;gap:8px;padding:5px 0;border-top:1px dashed var(--line)}
+  .qlist li b{flex:0 0 auto;min-width:34px}
+  .qlist .YES{color:var(--yes)} .qlist .NO{color:var(--no)}
+
+  /* overview list */
+  .rlist .row{min-height:58px}
+  .num{flex:0 0 30px;height:30px;border-radius:9px;background:var(--card2);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--dim)}
+  .rlist .done .num{background:var(--accent);color:#000}
+  .rlist .locked{opacity:.5}
+  .arrow{color:var(--faint);flex:0 0 auto}
+
+  .lockcard{padding:22px 16px;text-align:center;color:var(--dim)}
+  .lockcard .big{font-size:2rem;margin-bottom:6px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border-radius:12px;
+    background:var(--card2);border:1px solid var(--line);font-weight:650;font-size:.92rem}
+  .btn:active{background:#202028}
+  .btn.primary{background:var(--accent);color:#000;border-color:var(--accent)}
+  .btn.danger{color:var(--neg)}
+
+  /* bottom bar */
+  .bottombar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;align-items:center;gap:6px;
+    padding:4px 8px calc(4px + env(safe-area-inset-bottom));background:rgba(0,0,0,.94);border-top:1px solid var(--line);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  #resume{flex:1;height:44px;border-radius:12px;background:var(--accent);color:#000;font-weight:800;font-size:.95rem;
+    display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+  #resume span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #resume svg{width:20px;height:20px;flex:0 0 auto}
+  #resume:disabled{background:var(--card2);color:var(--faint)}
+  /* sheet */
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:40;display:none}
+  .scrim.show{display:block}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--card);border-top:1px solid var(--line);
+    border-radius:18px 18px 0 0;max-height:88dvh;overflow:auto;transform:translateY(105%);transition:transform .22s;
+    padding:8px 12px calc(14px + env(safe-area-inset-bottom))}
+  .sheet.show{transform:none}
+  .sheethead{position:sticky;top:-8px;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:var(--card);padding:6px 0 8px;margin:0 0 4px}
+  .sheethead .btn{min-height:40px}
+  .sheet h3{margin:0 2px;font-size:.95rem}
+  .sheet p{margin:0 2px 10px;color:var(--dim);font-size:.85rem}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  textarea{width:100%;min-height:84px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;
+    padding:8px;font:13px/1.3 ui-monospace,monospace;resize:vertical;margin-bottom:8px}
+  .toast{position:fixed;left:50%;top:calc(var(--hdr) + 10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:60;
+    background:#222229;border:1px solid var(--line);color:var(--text);padding:10px 14px;border-radius:12px;font-size:.85rem;
+    opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+  .toast.show{opacity:1}
+  .warn{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--neg-bg);color:#ffb3b9;font-size:.82rem;display:none}
+  .warn.show{display:block}
+  .foot{color:var(--faint);font-size:.8125rem;text-align:center;padding:6px 8px 0}
+  .foot a{color:var(--faint)}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <button class="iconbtn" id="prev" aria-label="Previous route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="title" id="titleBtn" aria-label="All routes">
+      <div class="t1" id="t1"></div>
+      <div class="t2" id="t2"></div>
+    </button>
+    <button class="iconbtn" id="next" aria-label="Next route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<main id="main"></main>
+
+<nav class="bottombar">
+  <button class="iconbtn" id="menuBtn" aria-label="Backup progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg></button>
+  <button id="resume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m0 0l-6-6m6 6l6-6"/></svg><span id="resumeLabel">Next step</span></button>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Save and backup">
+  <div class="sheethead"><h3>Backup your progress</h3><button class="btn" id="closeSheet">Done</button></div>
+  <p id="saveStatus"></p>
+  <div class="grid2">
+    <button class="btn primary" id="exportFile">Save backup file</button>
+    <button class="btn" id="importFileBtn">Load backup file</button>
+  </div>
+  <input type="file" id="importFile" accept=".json,application/json,text/plain" hidden>
+  <p>If file saving doesn’t work in your browser, copy this code somewhere safe (a note or message to yourself) and paste it back later.</p>
+  <textarea id="code" spellcheck="false" aria-label="Progress code"></textarea>
+  <div class="grid2">
+    <button class="btn" id="copyCode">Copy code</button>
+    <button class="btn" id="loadCode">Load pasted code</button>
+  </div>
+  <div class="grid2">
+    <button class="btn danger" id="resetRoute">Reset this route</button>
+    <button class="btn danger" id="resetAll">Reset everything</button>
+  </div>
+  <div class="foot">Route data cross-checked against the Kiri Kiri Basara, Final Weapon and Committee of Zero walkthroughs.</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ===================== DATA ===================== */
+/* Trigger counts per chapter, used for "Nth of M" labels */
+const TCOUNT = {1:5,2:4,3:6,4:5,5:5,6:5,7:5,8:5,9:5};
+/* choice codes: P positive, N negative, 0 let it pass, combos allowed */
+const LABEL = {"P":"Positive","N":"Negative","0":"Let it pass","N/0":"Neg or pass","P/0":"Pos or pass","P/N":"Pos or neg"};
+const CLS   = {"P":"P","N":"N","0":"Z","N/0":"N","P/0":"P","P/N":"X"};
+const STD6  = ["YES","YES","NO","NO","YES"];
+
+const t  = (ch,n,c,hint) => ({k:"t",ch,n,c,hint});
+const yn = (label,answers,qs,note) => ({k:"yn",label,answers,qs,note});
+const note = (main,sub,hint) => ({k:"note",main,sub,hint});
+const end = (main,sub) => ({k:"end",main,sub});
+
+const ROUTES = [
+ { id:"r1", n:1, name:"Silent Sky", tag:"Ending 1 · first playthrough", intro:[
+   "Your first run always ends here, no matter what you pick. <b>Try whatever triggers you like</b> — nothing on this run can go wrong.",
+   "On Steam, tap the <b style='color:var(--pos)'>green</b> button for a positive delusion or the <b style='color:var(--neg)'>red</b> one for negative. Do nothing to let it pass."],
+   chapters:[
+   {ch:1, items:[ note("Early YES/NO questions: answer however you like","Nothing here affects the route",
+       "Optional achievement: if one question asks whether she wore glasses, answering YES on any run unlocks it.") ]},
+   {ch:2, items:[
+     Object.assign(note("Hospital checklist: check every box, then submit","Optional achievement · don’t reload and redo it",
+       "The result goes into TIPS No. 142, but that entry stays blank until you finish this run. You get the other result (no boxes) on Route 2."),{id:"r1.2.q1"}) ]},
+   {ch:6, items:[
+     note("Save before the run of 5 YES/NO questions","Optional detour",
+       "If you want to see an extra scene: answer NO, NO, NO here, watch it, then reload your save."),
+     yn("The 5 YES/NO questions", STD6, null, "Answer these to continue the story") ]},
+   {ch:10, items:[ end("Ending 1 reached","Chapter 10 · then Extras → TIPS → open No. 142") ]}
+ ]},
+
+ { id:"r2", n:2, name:"Crying Sky", tag:"Ending 2", intro:[
+   "<b>Start a new game.</b> Use skip mode for text you’ve read — it stops on its own at new scenes. Read those.",
+   "Hit the triggers below. The game needs at least 10 of these 18, but doing <b>all 18</b> is safest and unlocks an achievement.",
+   "<b>Every trigger not listed: let it pass.</b> If YES/NO questions appear right after a trigger, answer <b>NO</b> to all of them (they start other routes). The Chapter 6 set below is the exception."],
+   chapters:[
+   {ch:1, items:[ t(1,1,"0","Classroom, very first trigger"), t(1,3,"0","Out on the street; someone is watching you") ]},
+   {ch:2, items:[ Object.assign(note("Hospital checklist: leave every box empty, then submit","The other checklist achievement",
+       "If you left it empty on Route 1, check every box here instead. Either way, open TIPS No. 142 after this ending."),{id:"r2.2.q"}),
+     t(2,3,"P","Watching a live music performance"), t(2,4,"P","Playing an online game afterward") ]},
+   {ch:3, items:[ t(3,3,"P","In your room, looking at the monitor"), t(3,5,"N","School rooftop, listening to a message") ]},
+   {ch:4, items:[ t(4,3,"0","At a net café"), t(4,4,"N","Waiting in a park") ]},
+   {ch:5, items:[ t(5,1,"P","At school, first trigger of the chapter"), t(5,5,"N","Shoe lockers, someone covers your eyes") ]},
+   {ch:6, items:[ t(6,1,"P","Your room, right after the earthquake"), t(6,4,"0","Looking down at a crowd"), yn("The 5 YES/NO questions", STD6) ]},
+   {ch:7, items:[ t(7,1,"N","Waking up and talking to someone"), t(7,5,"N","Talking with two girls on the street") ]},
+   {ch:8, items:[ t(8,2,"0","Entering a room together with Misumi"), t(8,3,"N","A girl explaining something to you") ]},
+   {ch:9, items:[ t(9,4,"P","Hearing a familiar voice in your room"), t(9,5,"0","Standing in front of a crowd") ]},
+   {ch:10, items:[ end("Ending 2 reached","Chapter 10 · then Extras → TIPS → open No. 142") ]}
+ ]},
+
+ { id:"r3", n:3, name:"Daydream", tag:"Ending 3 · Nanami", intro:[
+   "<b>New game.</b> Everything that matters is in Chapter 1. After that, skip ahead and read the new scenes when skip mode stops."],
+   chapters:[
+   {ch:1, items:[ t(1,1,"N","Classroom, very first trigger"), t(1,2,"P","In your room when your sister visits"),
+     yn("Questions right after it", ["NO","YES","NO","YES","YES"],
+       ["Prefers big-sister types","Likes flat-chested girls","Has another 3D girlfriend","Admits she’s cute","Wants to kiss her"]) ]},
+   {ch:6, items:[ end("Ending 3 reached","Branches in Chapter 6 — no Chapter 6 YES/NO set on this route") ]}
+ ]},
+
+ { id:"r4", n:4, name:"Moon and Sun", tag:"Ending 4 · Yua", intro:[
+   "<b>New game.</b> Set it up in Chapter 1, skip ahead, and read the new scenes."],
+   chapters:[
+   {ch:1, items:[ t(1,1,"0","Classroom, very first trigger"),
+     yn("Questions right after it", ["NO","NO","YES","YES","YES"],
+       ["It’s just a coincidence","I’m hallucinating","Whoever did it is in the school","They’re taunting me","Erase it right now"]) ]},
+   {ch:6, items:[ yn("The 5 YES/NO questions", STD6) ]},
+   {ch:7, items:[ end("Ending 4 reached","Branches in Chapter 7") ]}
+ ]},
+
+ { id:"r5", n:5, name:"A Bloody Contract for Your Sins", tag:"Ending 5 · Ayase", intro:[
+   "<b>New game.</b> Two quick choices in Chapter 1, then the setup in Chapter 2."],
+   chapters:[
+   {ch:1, items:[ t(1,1,"N","Classroom, very first trigger"), t(1,2,"N/0","In your room when your sister visits") ]},
+   {ch:2, items:[ t(2,3,"N","Watching a live music performance"),
+     yn("Questions right after it", ["YES","NO","YES","YES","YES"],
+       ["She wants me to save her","Give in to her temptation","Jumping would feel good","Would die if it’s with her","Want to be released from it all"]) ]},
+   {ch:6, items:[ yn("The 5 YES/NO questions", STD6) ]},
+   {ch:7, items:[ end("Ending 5 reached","Branches in Chapter 7") ]}
+ ]},
+
+ { id:"r6", n:6, name:"A Disease that Leads to Slaughter", tag:"Ending 6 · Kozue", intro:[
+   "<b>New game.</b> Setup runs through Chapter 3."],
+   chapters:[
+   {ch:1, items:[ t(1,1,"N","Classroom, very first trigger"), t(1,2,"N/0","In your room when your sister visits") ]},
+   {ch:2, items:[ t(2,3,"P/0","Watching a live music performance") ]},
+   {ch:3, items:[ t(3,1,"P/N","On a busy shopping street"), t(3,4,"P","Classroom, a new student arrives"),
+     yn("Questions right after it", ["YES","YES","YES","YES","NO"],
+       ["She came to save me","She’s a professional exorcist","Her timid look is a disguise","She’s here to kill Rimi","You two kill each other"]) ]},
+   {ch:6, items:[ yn("The 5 YES/NO questions", STD6) ]},
+   {ch:7, items:[ end("Ending 6 reached","Branches in Chapter 7") ]}
+ ]},
+
+ { id:"r7", n:7, name:"Deus Ex Machina", tag:"Ending 7 · Sena", intro:[
+   "<b>New game.</b> Setup runs through Chapter 3."],
+   chapters:[
+   {ch:1, items:[ t(1,1,"N","Classroom, very first trigger"), t(1,2,"N/0","In your room when your sister visits") ]},
+   {ch:2, items:[ t(2,3,"P/0","Watching a live music performance") ]},
+   {ch:3, items:[ t(3,1,"0","On a busy shopping street"),
+     yn("Questions right after it", ["YES","YES","YES","YES","NO"],
+       ["Look at me more","I’d beg on my knees for her","I wish she’d step on me","That sword will run me through","She’ll kill me with it"]) ]},
+   {ch:6, items:[ yn("The 5 YES/NO questions", STD6) ]},
+   {ch:7, items:[ end("Ending 7 reached","Branches in Chapter 7") ]}
+ ]},
+
+ { id:"r8", n:8, name:"Anima Archetype", tag:"Ending 8 · Rimi", intro:[
+   "<b>New game.</b> Set it up in Chapter 1. This one runs a bit longer before it branches."],
+   chapters:[
+   {ch:1, items:[ t(1,1,"P","Classroom, very first trigger"),
+     yn("Questions right after it", ["YES","NO","YES","NO","YES"],
+       ["Hair tied with ribbons","Wore glasses","Over-the-knee socks","Long skirt","Standing at attention"]) ]},
+   {ch:6, items:[ yn("The 5 YES/NO questions", STD6) ]},
+   {ch:8, items:[ end("Ending 8 reached","Branches in Chapter 8") ]}
+ ]},
+
+ { id:"r9", n:9, name:"Blue Sky", tag:"Final ending", intro:[
+   "Once Endings 1–8 are done, a new option appears on the <b>main menu</b>. Select it — there’s no new game this time.",
+   "It opens with 15 YES/NO questions in a row. Tap each chip as you answer to keep your place."],
+   chapters:[
+   {ch:0, label:"Main menu", items:[ note("Select the new main-menu option","Appears after all 8 endings"),
+     yn("The 15 YES/NO questions", ["YES","YES","NO","NO","NO","YES","YES","YES","YES","YES","YES","YES","YES","YES","YES"]) ]},
+   {ch:-1, label:"Finish", items:[ end("Final ending reached","Every ending done") ]}
+ ]}
+];
+
+/* ---------- achievement cleanup (not an ending) ---------- */
+const PLACE = {
+ 1:["Classroom, very first trigger","Your room, your sister drops by","Out on the street; someone is watching you","Your room, a visitor","A park, talking about charms"],
+ 2:["A waiting room","During an appointment","Watching a live music performance","Playing an online game afterward"],
+ 3:["On a busy shopping street","School corridor with Misumi","In your room, looking at the monitor","Classroom, a new student arrives","School rooftop, listening to a message","Convenience store checkout"],
+ 4:["Classroom conversation","Being pulled toward a train","At a net café","Waiting in a park","An underground passage"],
+ 5:["At school, first trigger of the chapter","Record store shelves","Your room, handling a toy","Your room, before a visit","Shoe lockers, someone covers your eyes"],
+ 6:["Your room, right after the earthquake","A confrontation in a park","Your room, a phone and a package","Looking down at a crowd","Right after the 5 YES/NO questions"],
+ 7:["Waking up and talking to someone","In the classroom","At a street crossing","Shopping at a general store","Talking with two girls on the street"],
+ 8:["Your room, someone joins you","Entering a room together with Misumi","A girl explaining something to you","A waiting room","A rooftop conversation"],
+ 9:["Inside a family home","Crossing a big road","Alone in your room","Hearing a familiar voice in your room","Standing in front of a crowd"]
+};
+const OPT = {P:{c:"P",label:"Pos",cls:"P"}, N:{c:"N",label:"Neg",cls:"N"}, "0":{c:"0",label:"Pass",cls:"Z"},
+             YES:{c:"YES",label:"YES",cls:"YES"}, NO:{c:"NO",label:"NO",cls:"NO"}};
+const pair = (ch,n,opts) => ({k:"pair",ch,n,opts:opts.map(o=>OPT[o]),hint:PLACE[ch][n-1],id:"x."+ch+"."+n+(opts.length===1?".cg":"")});
+const CLEAN = { id:"r10", n:10, extra:true, name:"Achievement cleanup", tag:"Extras", intro:[
+   "Three achievements left: see the <b>positive and negative</b> version of every trigger (two achievements), and every <b>event CG</b>. Everything you ticked on earlier routes is already filled in here.",
+   "<b>Fastest way:</b> start a new game and use skip mode. Save just before each trigger, pick Positive, then reload and pick Negative.",
+   "<b>Stay on the main story:</b> if YES/NO questions pop up after a trigger, answer <b>NO</b> to all of them. The Chapter 6 set is the exception: YES, YES, NO, NO, YES."],
+  chapters:[] };
+for (let ch=1; ch<=9; ch++){
+  const items=[]; for (let n=1;n<=TCOUNT[ch];n++) items.push(pair(ch,n,["P","N"]));
+  CLEAN.chapters.push({ch, items});
+}
+CLEAN.chapters.push({ch:"cg", label:"Extra CGs: let these pass", note:"These pictures only show if you pick nothing", items:
+  [[1,1],[1,3],[4,3],[5,1],[5,4],[6,4],[8,2],[9,5]].map(([c,n])=>pair(c,n,["0"]))});
+CLEAN.chapters.push({ch:"gl", label:"Glasses question (Chapter 1)", items:[
+  {k:"pair",id:"x.glasses",main:"Answer it both ways",sub:"On separate runs, for the CG achievement",opts:[OPT.YES,OPT.NO],
+   hint:"It comes up in the YES/NO questions after the 1st trigger in Chapter 1 when you pick Positive."}]});
+CLEAN.chapters.push({ch:"fin", label:"Finish", items:[ end("All achievements unlocked","Last one pops once the rest are done") ]});
+ROUTES.push(CLEAN);
+const ENDINGS = ROUTES.filter(r=>!r.extra);
+
+/* assign stable ids */
+ROUTES.forEach(r => r.chapters.forEach((c,ci) => { let ii = 0; c.items.forEach(it => { if (!it.id) it.id = r.id+"."+c.ch+"."+(ii++); }); }));
+const ORD = n => n+(["th","st","nd","rd"][(n%100>10&&n%100<14)?0:(n%10<4?n%10:0)]||"th");
+
+/* ===================== STATE ===================== */
+const KEY = "chn-guide-v1";
+let state = {done:{}, route:"r0", force:{}};
+let storageOK = false;
+try { localStorage.setItem(KEY+"-test","1"); localStorage.removeItem(KEY+"-test"); storageOK = true; } catch(e) {}
+try { const s = storageOK && localStorage.getItem(KEY); if (s) state = Object.assign(state, JSON.parse(s)); } catch(e) {}
+state.done = state.done || {}; state.force = state.force || {};
+function save(){ if (!storageOK) return; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) { storageOK = false; } }
+
+/* cleanup ticks get credit from matching steps on earlier routes */
+let CREDIT = {};
+function buildCredit(){
+  CREDIT = {};
+  ENDINGS.forEach(r => r.chapters.forEach(c => c.items.forEach(it => {
+    if (it.k==="t" && (it.c==="P"||it.c==="N"||it.c==="0") && state.done[it.id]){
+      const k = it.c==="0" ? "x."+it.ch+"."+it.n+".cg+0" : "x."+it.ch+"."+it.n+"+"+it.c;
+      if (!CREDIT[k]) CREDIT[k] = r.n;
+    }
+  })));
+  if (state.done["r8.1.1#1"]) CREDIT["x.glasses+NO"] = 8;
+}
+const isDone = id => !!state.done[id] || !!CREDIT[id];
+function setDone(id, v){ if (v) state.done[id] = 1; else delete state.done[id]; save(); }
+
+/* every checkable key in a route, in order */
+function keys(r){
+  const out = [];
+  r.chapters.forEach(c => c.items.forEach(it => {
+    if (it.k === "yn") it.answers.forEach((_,i) => out.push(it.id+"#"+i));
+    else if (it.k === "pair") it.opts.forEach(o => out.push(it.id+"+"+o.c));
+    else out.push(it.id);
+  }));
+  return out;
+}
+const endKey = r => { let k=null; r.chapters.forEach(c=>c.items.forEach(it=>{ if(it.k==="end") k=it.id; })); return k; };
+const routeDone = r => isDone(endKey(r));
+function unlocked(r){
+  if (r.n === 1 || state.force[r.id]) return true;
+  if (r.n === 9) return ROUTES.slice(0,8).every(routeDone);
+  if (r.n === 10) return routeDone(ROUTES[8]);
+  return routeDone(ROUTES[0]);
+}
+
+/* ===================== RENDER ===================== */
+const $ = id => document.getElementById(id);
+const main = $("main");
+const ICON_TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const ICON_EYE  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function header(){
+  const idx = state.route === "r0" ? 0 : ROUTES.findIndex(r=>r.id===state.route)+1;
+  $("prev").disabled = idx === 0;
+  $("next").disabled = idx === ROUTES.length;
+  buildCredit();
+  let pct = 0;
+  if (state.route === "r0"){
+    $("t1").textContent = "Chaos;Head Noah";
+    const d = ENDINGS.filter(routeDone).length;
+    $("t2").textContent = "Start here · "+d+"/9 endings";
+    pct = d/9;
+  } else {
+    const r = ROUTES[idx-1];
+    const ks = keys(r), d = ks.filter(isDone).length;
+    if (unlocked(r)){
+      $("t1").textContent = r.extra ? r.name : r.n+" · "+r.name;
+      $("t2").textContent = r.tag+" · "+d+"/"+ks.length+" steps";
+    } else {
+      $("t1").textContent = r.extra ? "Extras" : "Route "+r.n;
+      $("t2").textContent = "Locked";
+    }
+    pct = ks.length ? d/ks.length : 0;
+  }
+  $("progBar").style.width = Math.round(pct*100)+"%";
+}
+
+function renderOverview(){
+  let h = '<div class="warn'+(storageOK?'':' show')+'" id="warn">This browser isn’t keeping saved progress for this file. Use the backup button (bottom left) before closing.</div>';
+  h += '<div class="card"><div class="intro">'
+     + '<p><b>How to use this:</b> follow the routes in order. Each step tells you which trigger in the chapter to watch for, counting from the start of that chapter, and what to pick.</p>'
+     + '<p><span class="pill P">Positive</span> green button &nbsp; <span class="pill N">Negative</span> red button &nbsp; <span class="pill Z">Let it pass</span> do nothing</p>'
+     + '<p>Tap a step to tick it off. <b>Next step</b> at the bottom jumps to your place. The eye icon reveals a scene hint if you lose count — hints describe places only, never plot.</p>'
+     + '<p>Routes after the first stay hidden until you finish Ending 1.</p>'
+     + '</div></div>';
+  h += '<div class="card rlist">';
+  ROUTES.forEach(r => {
+    const u = unlocked(r), d = routeDone(r);
+    const ks = keys(r), n = ks.filter(isDone).length;
+    h += '<button class="row'+(d?' done':'')+(u?'':' locked')+'" data-go="'+r.id+'">'
+       + '<span class="num">'+(d?'✓':(r.extra?'★':r.n))+'</span>'
+       + '<span class="body"><div class="main">'+(u?esc(r.name):'Route '+r.n)+'</div>'
+       + '<div class="sub">'+(u?esc(r.tag)+' · '+n+'/'+ks.length:(r.n===10?'Unlocks after the final ending':r.n===9?'Unlocks after Endings 1–8':'Unlocks after Ending 1'))+'</div></span>'
+       + '<span class="arrow">›</span></button>';
+  });
+  h += '</div>';
+  h += '<div class="foot">Chapter saves can skip routing setup, so start a <b>new game</b> for each route unless a step says otherwise.</div>';
+  main.innerHTML = h;
+}
+
+function rowTrigger(it){
+  const done = isDone(it.id);
+  return '<div class="item"><div class="row'+(done?' done':'')+'" data-key="'+it.id+'" role="button" tabindex="0">'
+    + '<span class="tick">'+ICON_TICK+'</span>'
+    + '<span class="body"><div class="main">'+ORD(it.n)+' trigger</div><div class="sub">of '+TCOUNT[it.ch]+' in Chapter '+it.ch+'</div></span>'
+    + '<span class="pill '+CLS[it.c]+'">'+LABEL[it.c]+'</span>'
+    + (it.hint?'<button class="hintbtn" data-hint="'+it.id+'" aria-label="Scene hint">'+ICON_EYE+'</button>':'')
+    + '</div>'
+    + (it.hint?'<div class="hint" id="h-'+it.id+'"><em>Where</em>'+esc(it.hint)+'</div>':'')
+    + '</div>';
+}
+function rowNote(it, isEnd){
+  const done = isDone(it.id);
+  return '<div class="item"><div class="row'+(done?' done':'')+'" data-key="'+it.id+'" role="button" tabindex="0">'
+    + '<span class="tick">'+ICON_TICK+'</span>'
+    + '<span class="body"><div class="main">'+esc(it.main)+'</div>'+(it.sub?'<div class="sub">'+esc(it.sub)+'</div>':'')+'</span>'
+    + (isEnd?'<span class="pill X">END</span>':'')
+    + (it.hint?'<button class="hintbtn" data-hint="'+it.id+'" aria-label="More">'+ICON_EYE+'</button>':'')
+    + '</div>'
+    + (it.hint?'<div class="hint" id="h-'+it.id+'"><em>Details</em>'+esc(it.hint)+'</div>':'')
+    + '</div>';
+}
+function rowPair(it){
+  const ks = it.opts.map(o=>it.id+"+"+o.c);
+  const all = ks.every(isDone);
+  const cr = ks.map(k=>CREDIT[k]).filter(Boolean);
+  let sub = it.ch ? 'of '+TCOUNT[it.ch]+' in Chapter '+it.ch : (it.sub||'');
+  if (cr.length) sub = (it.ch ? 'Ch '+it.ch+' · ' : '') + 'seen on Route '+[...new Set(cr)].join(', ');
+  let h = '<div class="item"><div class="row pairrow'+(all?' done':'')+'">'
+    + '<span class="body"><div class="main">'+(it.main?esc(it.main):ORD(it.n)+' trigger')+'</div><div class="sub">'+esc(sub)+'</div></span>';
+  it.opts.forEach(o => {
+    const k = it.id+"+"+o.c, d = isDone(k);
+    h += '<button class="opt '+o.cls+(d?' on':'')+'" data-key="'+k+'" aria-pressed="'+d+'">'+(d?'✓ ':'')+o.label+'</button>';
+  });
+  h += (it.hint?'<button class="hintbtn" data-hint="'+it.id+'" aria-label="Scene hint">'+ICON_EYE+'</button>':'')
+    + '</div>'
+    + (it.hint?'<div class="hint" id="h-'+it.id+'"><em>'+(it.ch?'Where':'Details')+'</em>'+esc(it.hint)+'</div>':'')
+    + '</div>';
+  return h;
+}
+function rowYN(it){
+  const n = it.answers.length;
+  const cols = n > 5 ? 5 : n;
+  let h = '<div class="yn" data-yn="'+it.id+'"><div class="head"><span class="body"><div class="main">'+esc(it.label)+'</div>'
+        + '<div class="sub">'+(it.note?esc(it.note)+' · ':'')+'Tap each as you answer</div></span>'
+        + (it.qs?'<button class="hintbtn" data-hint="'+it.id+'" aria-label="Show question wording">'+ICON_EYE+'</button>':'')
+        + '</div><div class="chips" style="grid-template-columns:repeat('+cols+',1fr)">';
+  let nextMarked = false;
+  it.answers.forEach((a,i) => {
+    const k = it.id+"#"+i, d = isDone(k);
+    let cls = 'chip '+a+(d?' done':'');
+    if (!d && !nextMarked){ cls += ' next'; nextMarked = true; }
+    h += '<button class="'+cls+'" data-key="'+k+'"><small>'+(i+1)+'</small>'+a+'</button>';
+  });
+  h += '</div>';
+  if (it.qs){
+    h += '<ul class="qlist" id="h-'+it.id+'">';
+    it.qs.forEach((q,i)=>{ h += '<li><b class="'+it.answers[i]+'">'+it.answers[i]+'</b><span>'+esc(q)+'</span></li>'; });
+    h += '</ul>';
+  }
+  return h+'</div>';
+}
+
+function renderRoute(r){
+  if (!unlocked(r)){
+    main.innerHTML = '<div class="card lockcard"><div class="big">🔒</div>'
+      + '<p>'+(r.n===10?'Finish the final ending first.':r.n===9?'Finish Endings 1–8 first.':'Finish Ending 1 first.')+' This stays hidden until then so nothing gets spoiled.</p>'
+      + '<p style="font-size:.82rem">Already past that in your game?</p>'
+      + '<button class="btn" id="forceUnlock">Unlock anyway</button></div>';
+    $("forceUnlock").onclick = () => { state.force[r.id]=1; save(); render(); };
+    return;
+  }
+  let h = '<div class="card"><div class="intro">'+r.intro.map(p=>'<p>'+p+'</p>').join('')+'</div></div>';
+  r.chapters.forEach(c => {
+    h += '<div class="card"><div class="chap"><span>'+(c.label||('Chapter '+c.ch))+'</span>'
+       + (TCOUNT[c.ch]?'<small>'+TCOUNT[c.ch]+' triggers</small>':'')+'</div>'
+       + (c.note?'<div class="intro" style="padding:8px 12px 2px;font-size:.82rem">'+esc(c.note)+'</div>':'');
+    c.items.forEach(it => {
+      if (it.k==="t") h += rowTrigger(it);
+      else if (it.k==="pair") h += rowPair(it);
+      else if (it.k==="yn") h += rowYN(it);
+      else h += rowNote(it, it.k==="end");
+    });
+    h += '</div>';
+  });
+  main.innerHTML = h;
+}
+
+function render(keepScroll){
+  const y = window.scrollY;
+  header();
+  if (state.route === "r0") renderOverview();
+  else renderRoute(ROUTES.find(r=>r.id===state.route));
+  const r = ROUTES.find(r=>r.id===state.route);
+  setResume();
+  if (keepScroll) window.scrollTo(0,y);
+}
+
+/* ===================== EVENTS ===================== */
+function go(id){ state.route = id; save(); render(); window.scrollTo(0,0); }
+function step(d){
+  const ids = ["r0"].concat(ROUTES.map(r=>r.id));
+  const i = ids.indexOf(state.route)+d;
+  if (i>=0 && i<ids.length) go(ids[i]);
+}
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("titleBtn").onclick = () => go("r0");
+
+main.addEventListener("click", e => {
+  const hb = e.target.closest("[data-hint]");
+  if (hb){ e.stopPropagation(); const el = $("h-"+hb.dataset.hint); if (el){ el.classList.toggle("show"); hb.classList.toggle("on"); } return; }
+  const g = e.target.closest("[data-go]");
+  if (g){ go(g.dataset.go); return; }
+  const k = e.target.closest("[data-key]");
+  if (k){
+    const key = k.dataset.key, was = isDone(key);
+    if (was && !state.done[key] && CREDIT[key]){ toast("Already counted from Route "+CREDIT[key]); return; }
+    setDone(key, !was);
+    const open = [...main.querySelectorAll(".hint.show,.qlist.show")].map(x=>x.id);
+    render(true);
+    open.forEach(id => { const el=$(id); if(el){ el.classList.add("show"); const b=main.querySelector('[data-hint="'+id.slice(2)+'"]'); if(b) b.classList.add("on"); } });
+    const r = ROUTES.find(r=>r.id===state.route);
+    if (!was && r && key === endKey(r)){
+      if (r.n===1) toast("Ending 1 done — Routes 2–8 unlocked");
+      else if (r.n<9 && ROUTES.slice(0,8).every(routeDone)) toast("All 8 endings done — final route unlocked");
+      else toast(r.extra?"100% complete!":r.n===9?"Every ending complete!":"Ending "+r.n+" done");
+    }
+  }
+});
+main.addEventListener("keydown", e => { if ((e.key==="Enter"||e.key===" ") && e.target.matches(".row[data-key]")){ e.preventDefault(); e.target.click(); } });
+
+function nextRoute(){ return ROUTES.find(r => unlocked(r) && !routeDone(r)); }
+let resumeAct = null;
+function setResume(){
+  const b = $("resume"), lab = $("resumeLabel");
+  const r = ROUTES.find(r=>r.id===state.route);
+  b.disabled = false; resumeAct = null;
+  if (!r || routeDone(r)){
+    const nr = nextRoute();
+    if (nr && nr !== r){ lab.textContent = (r ? "On to " : "Continue: ")+(nr.extra ? nr.name : "Route "+nr.n+" · "+nr.name); resumeAct = () => { go(nr.id); scrollToNext(); }; }
+    else { lab.textContent = ROUTES.every(routeDone) ? "100% complete" : ENDINGS.every(routeDone) ? "All endings complete" : (r ? "Route complete" : "Nothing left"); b.disabled = true; }
+  } else if (!unlocked(r)){ lab.textContent = "Locked"; b.disabled = true; }
+  else { lab.textContent = "Next step"; resumeAct = scrollToNext; }
+}
+function scrollToNext(){
+  const r = ROUTES.find(r=>r.id===state.route); if (!r) return;
+  const k = keys(r).find(k=>!isDone(k)); if (!k) return;
+  const el = main.querySelector('[data-key="'+k+'"]'); if (!el) return;
+  let target = el.closest(".yn") || el.closest(".item") || el;
+  // show the chapter label too when this is the first thing in its card
+  const card = target.closest(".card"), chap = card && card.querySelector(".chap");
+  const anchor = (chap && card.querySelector(".item, .yn") === target) ? chap : target;
+  const top = anchor.getBoundingClientRect().top + window.scrollY - (document.querySelector("header").offsetHeight + 8);
+  window.scrollTo({top, behavior:"smooth"});
+  const fl = target.querySelector(".row") || target;
+  fl.classList.remove("flash"); void fl.offsetWidth; fl.classList.add("flash");
+}
+$("resume").onclick = () => { if (resumeAct) resumeAct(); };
+
+/* ===================== BACKUP ===================== */
+const sheet = $("sheet"), scrim = $("scrim");
+function encode(){ return btoa(unescape(encodeURIComponent(JSON.stringify({v:1,done:state.done,force:state.force,route:state.route})))); }
+function apply(obj){
+  if (!obj || typeof obj.done !== "object") throw new Error("bad");
+  state.done = obj.done; state.force = obj.force||{}; state.route = obj.route||"r0";
+  save(); render(); closeSheet(); toast("Progress loaded");
+}
+function openSheet(){
+  $("code").value = encode();
+  $("saveStatus").textContent = storageOK
+    ? "Progress saves automatically in this browser. A backup protects you if browser data gets cleared."
+    : "This browser isn’t saving progress for this file, so use a backup before you close it.";
+  sheet.classList.add("show"); scrim.classList.add("show");
+}
+function closeSheet(){ sheet.classList.remove("show"); scrim.classList.remove("show"); }
+$("menuBtn").onclick = openSheet; scrim.onclick = closeSheet; $("closeSheet").onclick = closeSheet;
+
+$("exportFile").onclick = () => {
+  try{
+    const blob = new Blob([JSON.stringify({v:1,done:state.done,force:state.force,route:state.route})],{type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "chaoshead-noah-progress.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+    toast("Backup file saved to Downloads");
+  }catch(e){ toast("Couldn’t save a file here — use Copy code instead"); }
+};
+$("importFileBtn").onclick = () => $("importFile").click();
+$("importFile").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => { try { apply(JSON.parse(rd.result)); } catch(err){ toast("That file isn’t a progress backup"); } };
+  rd.readAsText(f); e.target.value = "";
+};
+$("copyCode").onclick = () => {
+  const ta = $("code"); ta.value = encode(); ta.select();
+  const done = () => toast("Code copied");
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(ta.value).then(done, ()=>{ try{document.execCommand("copy");done();}catch(e){toast("Select the code and copy it manually");} });
+  else { try{ document.execCommand("copy"); done(); }catch(e){ toast("Select the code and copy it manually"); } }
+};
+$("loadCode").onclick = () => {
+  try { apply(JSON.parse(decodeURIComponent(escape(atob($("code").value.trim()))))); }
+  catch(e){ toast("That code didn’t work — check it was copied whole"); }
+};
+$("resetRoute").onclick = () => {
+  const r = ROUTES.find(r=>r.id===state.route);
+  if (!r){ toast("Open a route first"); return; }
+  if (!confirm("Clear all ticks for Route "+r.n+"?")) return;
+  keys(r).forEach(k=>delete state.done[k]); save(); render(); closeSheet();
+};
+$("resetAll").onclick = () => {
+  if (!confirm("Clear progress for every route? Save a backup first if you might want it.")) return;
+  state = {done:{}, route:"r0", force:{}}; save(); render(); closeSheet();
+};
+
+let tt;
+function toast(msg){ const el=$("toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("show"),2200); }
+
+render();
+})();
+</script>
+</body>
+</html>

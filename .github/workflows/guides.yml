@@ -33,7 +33,7 @@ jobs:
           pip install playwright==1.47.0
           python -m playwright install --with-deps chromium
       - name: Check every guide
-        run: python scripts/check_guides.py
+        run: python scripts/check_guides.py --results results.json || echo "CHECKS_FAILED=1" >> "$GITHUB_ENV"
       - name: Save screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -41,14 +41,19 @@ jobs:
           name: screenshots
           path: shots/
           if-no-files-found: ignore
-      # Only a passing push to main updates index.json, so a broken guide never syncs to the Thor.
+      # Only guides that pass go into index.json, so a broken guide never syncs to the Thor.
       - name: Rebuild index.json
         if: github.event_name != 'pull_request'
         run: |
-          python scripts/build_index.py
+          python scripts/build_index.py --results results.json
           if git diff --quiet -- index.json; then echo "index.json unchanged"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898315+github-actions[bot]@users.noreply.github.com"
           git add index.json
           git commit -m "Update index.json"
           git push
+      - name: Fail the run if any guide failed its checks
+        if: env.CHECKS_FAILED == '1'
+        run: |
+          echo "At least one guide failed its checks. See the Check every guide step."
+          exit 1

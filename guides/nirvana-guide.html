@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>AI: nirvanA Initiative guide</title>
+<style>
+:root{--bg:#000;--line:#3b414e;--fill:#1c1f26;--tx:#eeeeee;--tx2:#b7bdc9;--tx3:#959cab;--g:#74e8ae;--r:#ff919a;--b:#93c8ff;--o:#ffbf86;--y:#f0cd6e}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:var(--tx)}
+body{font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+#top{position:fixed;top:0;left:0;right:0;z-index:5;background:#000;border-bottom:1px solid var(--line)}
+#topRow{display:flex;align-items:stretch;height:48px}
+.nav{flex:none;width:48px;background:#000;border:0;font-size:26px;line-height:1;color:var(--tx2)}
+.nav:disabled{color:#3b414e}
+#title{flex:1;min-width:0;background:#000;border:0;padding:0 4px;text-align:center;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#title small{font-weight:500;color:var(--tx2);font-size:14px}
+#bar{height:3px;background:var(--fill)}
+#barIn{height:3px;width:0;background:var(--g)}
+main{padding:58px 10px 72px;max-width:640px;margin:0 auto}
+#bot{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#000;border-top:1px solid var(--line);display:flex;gap:8px;padding:6px 8px}
+#nextBtn{flex:1;height:44px;border-radius:10px;background:var(--fill);border:1.5px solid var(--g);color:var(--g);font-weight:700}
+#menuBtn{flex:none;width:52px;height:44px;border-radius:10px;background:var(--fill);border:1.5px solid var(--line);font-size:20px}
+h2.sec{background:var(--fill);border-radius:8px;margin:18px 0 8px;padding:9px 12px;font-size:16px;line-height:1.3}
+h2.sec:first-child{margin-top:4px}
+.note{color:var(--tx2);margin:6px 2px 10px;font-size:15px}
+.note b{color:var(--tx)}
+.step{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 11px;margin:8px 0;cursor:pointer}
+.box{flex:none;width:24px;height:24px;margin-top:1px;border:2px solid var(--tx3);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#000}
+.step.done .box{background:var(--g);border-color:var(--g)}
+.step.done .box::after{content:"✓"}
+.step.done .txt{opacity:.62}
+.step.flash{border-color:var(--y);box-shadow:0 0 0 2px var(--y)}
+.txt{flex:1;min-width:0;overflow-wrap:anywhere}
+.pill{display:inline-block;border:1.5px solid currentColor;border-radius:999px;padding:0 7px;font-size:13px;font-weight:700;line-height:19px;margin:0 6px 2px 0;vertical-align:1px;background:#000}
+.k-tro{color:var(--y)}.k-eye{color:var(--o)}.k-tri{color:var(--b)}.k-vr{color:var(--g)}.k-qte{color:var(--r)}.k-save{color:var(--tx2)}.k-key{color:var(--r)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:var(--fill);border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;min-height:38px;font-size:15px;text-align:left}
+.chip.on{text-decoration:line-through;color:var(--tx3)}
+.chip.nx{border-color:var(--y)}
+.hid{display:inline;background:var(--fill);border:1.5px dashed var(--tx3);border-radius:6px;padding:0 6px;color:var(--tx2);cursor:pointer}
+.hid.open{border-style:solid;border-color:var(--o);color:var(--o);font-weight:700}
+.lockbox{border:1.5px solid var(--r);border-radius:10px;padding:14px;margin:12px 0}
+.lockbox p{margin:0 0 12px;color:var(--tx2)}
+.btn{display:block;width:100%;min-height:46px;margin:8px 0;border-radius:10px;background:var(--fill);border:1.5px solid var(--line);font-weight:600;text-align:left;padding:10px 12px}
+.btn.warn{border-color:var(--r);color:var(--r)}
+.btn.go{border-color:var(--g);color:var(--g)}
+#warn{display:none;border:1.5px solid var(--r);color:var(--r);border-radius:10px;padding:10px;margin:4px 0 10px;font-size:15px}
+.panel{position:fixed;inset:0;z-index:9;background:#000;overflow:auto;display:none;padding:10px 12px 30px}
+.panel.show{display:block}
+.panel h3{margin:6px 0 10px;font-size:18px}
+.close{float:right;background:var(--fill);border:1.5px solid var(--line);border-radius:10px;width:46px;height:42px;font-size:20px}
+.rt{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.rt .st{flex:none;font-size:14px;color:var(--tx2)}
+.rt .st.ok{color:var(--g)}
+.rt .st.lk{color:var(--r)}
+textarea{width:100%;min-height:90px;background:#000;color:var(--tx);border:1.5px solid var(--line);border-radius:8px;font:14px/1.3 monospace;padding:8px}
+input.nil{background:#000;color:var(--o);border:1.5px solid var(--o);border-radius:8px;font-size:20px;font-weight:700;letter-spacing:2px;padding:6px 10px;width:12ch;margin-top:8px}
+details{border:1.5px solid var(--line);border-radius:10px;margin:8px 0;padding:0 12px}
+details[open]{padding-bottom:10px}
+summary{font-weight:700;padding:12px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--tx2)}
+details[open] summary::before{content:"▾ "}
+details p,details li{color:var(--tx);font-size:15.5px}
+details p{margin:0 0 10px}
+details ul{margin:0 0 10px;padding-left:20px}
+details li{margin:4px 0}
+.who{color:var(--o);font-weight:700}
+#toast{position:fixed;left:12px;right:12px;bottom:62px;z-index:10;background:var(--fill);border:1.5px solid var(--y);border-radius:10px;padding:10px 12px;display:none}
+</style>
+</head>
+<body>
+<div id="top">
+  <div id="topRow">
+    <button class="nav" id="prev" aria-label="Previous route">‹</button>
+    <button id="title"></button>
+    <button class="nav" id="next" aria-label="Next route">›</button>
+  </div>
+  <div id="bar"><div id="barIn"></div></div>
+</div>
+<main id="main"></main>
+<div id="bot">
+  <button id="nextBtn">Next step ↓</button>
+  <button id="menuBtn" aria-label="Backup menu">☰</button>
+</div>
+<div class="panel" id="routes"><button class="close" data-close>✕</button><h3>Routes</h3><div id="routeList"></div></div>
+<div class="panel" id="menu"><button class="close" data-close>✕</button><h3>Backup</h3>
+  <button class="btn go" id="bExport">Save a backup file</button>
+  <button class="btn" id="bImport">Load a backup file</button>
+  <input type="file" id="fileIn" accept=".json,application/json" style="display:none">
+  <button class="btn" id="bCopy">Copy code</button>
+  <p class="note">Or paste a code below, then tap Load code.</p>
+  <textarea id="codeBox" placeholder="Code appears / paste here"></textarea>
+  <button class="btn" id="bPaste">Load code</button>
+  <button class="btn warn" id="bResetR">Reset this route</button>
+  <button class="btn warn" id="bResetA">Reset everything</button>
+  <p class="note" id="saveState"></p>
+</div>
+<div id="toast"></div>
+<script>
+"use strict";
+/* ---------- content ----------
+ step: {t:text, k:kind, c:[chips]}   note: {n:text}   section: {h:title}
+ ||text|| = hidden until tapped.  kinds: tro eye tri vr qte save key
+*/
+function S(t,k,c){return {t:t,k:k||"",c:c||null};}
+function N(t){return {n:t};}
+function H(t){return {h:t};}
+
+var ROUTES=[
+{id:"start",name:"Start here",read:true,html:
+"<p class='note'>Tap a row to tick it. Tap chips in order as you do them (the gold one is next). <b>Grey dashed boxes</b> hide answers or names that give away story: tap to show. Progress saves in this browser; keep opening the file from the same address. Use ☰ for backups.</p>"+
+"<details open><summary>How this guide is ordered</summary><ul>"+
+"<li>Routes follow the order the flowchart unlocks: Ryuki's side first (two endings), then Mizuki's side (two endings), then the true ending, then the secret ending.</li>"+
+"<li>Every trophy is placed where it's easiest to get on the way. The last page sweeps up anything missed.</li>"+
+"<li>Nothing is permanently missable: the flowchart lets you jump back to any chapter. Steps here assume you play straight through.</li>"+
+"<li>Pills: <span class='pill k-tro'>TROPHY</span><span class='pill k-eye'>EYE</span> hidden eyeball <span class='pill k-tri'>TRIVIA</span> file entry <span class='pill k-vr'>VR</span> case question <span class='pill k-qte'>QTE</span><span class='pill k-key'>KEY</span> choice that picks a branch.</li></ul></details>"+
+"<details open><summary>Somnium tips</summary><ul>"+
+"<li><b>Save</b> (manual slot) as soon as a Somnium's timer starts. If you mess up, reload instead of replaying the chapter.</li>"+
+"<li>Clear every Somnium the first time <b>normally, with time left on the clock</b>. That's what fills the Dream Album. Use <b>Unlimited Psync</b> (unlocked after a clear) only for cleanup, like eyeballs you missed.</li>"+
+"<li>Hidden eyeballs: 5 per Somnium, 14 Somniums. Each Somnium's eyeballs are listed inside its steps. If time is tight, skip them and grab them in Unlimited Psync later (the Cleanup page tracks them).</li>"+
+"<li>Timies: use the ones that cut an action's time on the long actions. When a step says 'use the Timie', it matters.</li>"+
+"<li>QTE difficulty can be lowered in Options. It doesn't affect trophies.</li></ul></details>"+
+"<details><summary>Trivia and Appendix files</summary><p>Two trophies need 50+ Trivia and 90+ Appendix entries. Trivia comes from specific dialogue options, marked <span class='pill k-tri'>TRIVIA</span>. Appendix fills as you talk to everyone and examine everything. Rule of thumb: <b>exhaust every dialogue option and examine every object</b> in each investigation.</p></details>"
+},
+{id:"recap",name:"Game 1 recap",read:true,html:
+"<p class='note'>Full spoilers for AI: The Somnium Files (2019). Nothing from nirvanA.</p>"+
+"<details open><summary>The setup</summary>"+
+"<p>Near-future Tokyo, 2019. <span class='who'>Kaname Date</span> is a detective in <b>ABIS</b> (Advanced Brain Investigation Squad), a secret police unit run by <span class='who'>Boss</span>. ABIS solves cases by <b>Psyncing</b>: a machine links an investigator to a suspect's dream (a <b>Somnium</b>). A Psync is capped at six minutes, because longer can kill both people.</p>"+
+"<p>Date woke up six years before the story with no memories and a missing left eye. In its place he has a cybernetic eye holding <span class='who'>Aiba</span>, a sarcastic AI partner with X-ray, thermal and zoom vision who also hacks electronics and acts as his avatar inside Somniums. Secretly, she's also been feeding his brain oxytocin.</p>"+
+"<p>Inside a Somnium you have the clock running: every action costs time, <b>Mental Locks</b> block the way, and <b>Timies</b> change how long actions take. Dream logic: objects mean things, and odd actions often work.</p></details>"+
+"<details><summary>Who's who</summary><ul>"+
+"<li><span class='who'>Mizuki Okiura</span>: a young girl who goes mute after the first murder. Daughter of Shoko and Renju. Date ends up looking after her; she's tough, sharp and fond of wrestling moves.</li>"+
+"<li><span class='who'>Shoko Nadami</span>: the first victim, an old informant of Date's.</li>"+
+"<li><span class='who'>Renju Okiura</span>: Mizuki's father, Shoko's ex-husband, works at a talent agency.</li>"+
+"<li><span class='who'>Iris Sagan</span>: high-schooler secretly working as the net idol <b>A-set</b> (\"Tesa\"). Chaotic, teasing, drags Date around.</li>"+
+"<li><span class='who'>Ota Matsushita</span>: Iris's devoted fan and friend, a tech nerd who lives with his mother <span class='who'>Mayumi</span>.</li>"+
+"<li><span class='who'>Hitomi Sagan</span>: Iris's mother. Right arm paralyzed from an old gunshot. Strangely familiar with Date.</li>"+
+"<li><span class='who'>Pewter</span>: ABIS tech and lab man, flamboyant and loyal.</li>"+
+"<li><span class='who'>So Sejima</span>: a Diet member with yakuza ties.</li>"+
+"<li><span class='who'>Moma Kumakura</span>: younger brother of the late yakuza boss <span class='who'>Rohan Kumakura</span>; now runs the Kumakura group.</li>"+
+"<li><span class='who'>Prisoner #89</span>: a jailed assassin who tells Date the story of \"Falco\".</li>"+
+"<li><span class='who'>Manaka Iwai</span>: Hitomi and Renju's old classmate, murdered 18 years before the game.</li></ul></details>"+
+"<details><summary>The hidden history (what was really going on)</summary>"+
+"<p><b>18 years ago:</b> So Sejima's son <span class='who'>Saito Sejima</span> has a brain condition that blocks oxytocin; he only feels pleasure through violence. So has an affair with Manaka, who keeps the baby. When she confronts So, Saito kills her, and the Kumakura yakuza make the body disappear. Renju and Hitomi see enough to know. Hitomi raises Manaka's baby as her own: <b>Iris is Manaka's daughter</b> (and So's, so Saito's half-sister). Renju and Hitomi later hide Manaka's body in a disused cold-storage warehouse.</p>"+
+"<p><b>Six years ago:</b> the <b>Cyclops Serial Killings</b>: women murdered and an eye taken. The killers are Saito and Rohan Kumakura. <span class='who'>Falco</span>, a police detective blackmailed into being the Kumakura's hitman, falls for Hitomi and becomes a father figure to Iris. He confides in his superior, Boss, who shows him ABIS's Psync machine can <b>swap bodies</b>.</p>"+
+"<p>Falco swaps into Rohan's body to call the yakuza off Hitomi and Iris. But the real Rohan, now in Falco's body, goes to Hitomi's home. In the fight Hitomi is shot in the shoulder (Falco's guilt over that never leaves him). Rohan, still in Falco's body, is jailed: he is <b>Prisoner #89</b>.</p>"+
+"<p>Saito learns about swapping, steals a prototype Psync machine, and swaps with Falco. Falco escapes in <b>Saito's body</b>, missing an eye, and the faulty machine wipes both men's memories. Boss leans on So to say his son went abroad and gives Falco a new identity: <b>Kaname Date</b>. Saito, amnesiac in Rohan's body, ends up in psychiatric care.</p>"+
+"<p><b>About a year ago:</b> Saito's memories return. He swaps into Shoko's body (Shoko, waking up in Rohan's body, kills herself: \"Rohan's suicide\"). From then on he hops body to body with the prototype machine to get revenge on Date and reclaim his original body.</p>"+
+"<p><b>The night before the game:</b> Saito swaps into Renju, kills Shoko's body (with the real Renju inside) and stages it at an amusement park to taunt Date. Mizuki is lured there and found hiding with a bloody ice pick.</p></details>"+
+"<details><summary>How the case played out (the routes)</summary>"+
+"<p>Date Psyncs with Mizuki, and her Somnium splits the story. The <b>left branch</b> follows the New Cyclops killings; the <b>right branch</b> digs into Date's past.</p><ul>"+
+"<li><b>Shared:</b> Renju turns up dead with an eye missing. The \"New Cyclops\" case copies the old one. Iris is seen with Renju, flees, and appears about to be killed on a livestream. Sejima looks guilty.</li>"+
+"<li><b>Ota route:</b> Ota's mother becomes a suspect, Sejima turns up dead, and evidence points at Iris. It ends unresolved.</li>"+
+"<li><b>Mizuki route:</b> DNA points to Sejima; he gets Date pulled off the case. Date and Mizuki storm his mansion; Sejima dies and Date is badly hurt. Mizuki Psyncs to save him.</li>"+
+"<li><b>Annihilation route:</b> Iris and Ota die. Pewter finds the old killings had two culprits, one being Rohan. #89 tells Falco's story. Date finds Boss in #89's dream and a video of Boss shooting Sejima. Psyncing with Boss reveals <b>Saito is inside her</b>: he's been riding the bodies of people Date knows and killing each host. Date learns he himself is in Saito's body and #89 is his own. He trades his body to save Hitomi; Saito kills her anyway.</li>"+
+"<li><b>Iris route:</b> Date believes Iris's story about a secret society chasing her (Naixatloz). She collapses and dies despite his attempt to save her with the prototype machine.</li>"+
+"<li><b>Resolution route:</b> Date doesn't buy it. Hitomi reveals Iris has a <b>brain tumor</b> causing hallucinations. The frozen \"Iris\" body in the warehouse is actually <b>Manaka</b>. Saito, now in #89's body (his own original body is Date's), kidnaps Iris and Hitomi and forces a swap back. Date wakes in his <b>original Falco body</b> and pieces his past together.</li></ul></details>"+
+"<details><summary>The true ending</summary>"+
+"<p>Mizuki, Ota and Moma help Date rescue Iris. Saito, back in his own body with Aiba still in its eye, holds Hitomi hostage. Aiba tells Date to use her self-destruct (the code <b>41205</b> plus a lie; he says he hates her). The blast kills Saito.</p>"+
+"<p>Three months later the police pay for Iris's tumor treatment and she recovers. Date shows her around the city to remember the friends they lost. Aiba's data was wiped, but she had rebuilt herself in the cloud, and Boss has Pewter put her back into Date's eye. Date now lives in Falco's original body. Mizuki gets her voice back and stays with Date as his ward.</p></details>"+
+"<details><summary>What to remember going into nirvanA</summary><ul>"+
+"<li>Body-swapping through the Psync machine is real, secret, and dangerous.</li>"+
+"<li>Date = Falco. He's the man in the middle of the 2013 and 2019 cases.</li>"+
+"<li>Aiba is back in Date's left eye.</li>"+
+"<li>Mizuki is Date's adopted daughter and a fighter. Iris is the idol A-set and close to Ota.</li>"+
+"<li>Boss runs ABIS; Pewter works for her. Moma leads the Kumakura group.</li>"+
+"<li>Somnium rules: six minutes, Mental Locks, Timies, absurd dream logic.</li></ul></details>"
+},
+{id:"pro",name:"1 · Prologue",steps:[
+H("Converge Ch 0 – A Stranger Tale"),
+N("The opening quiz show. The game asks if you played the first game: say yes so the questions are about it."),
+S("Answer button ×2 → talk to Host → answer ||Gandharva||."),
+S("Answer button → Host → say you <b>have</b> played the first game.","",["Answer 1: ||Mizuki||","Answer 2: ||Saito||"]),
+S("Clear the QTE.","qte"),
+S("Stadium: examine seats (Zoom NV), exit (X-ray), figure ×2, corpse body (X-ray, Look ×3), field, corpse face."),
+S("Stadium: talk to the <b>Inspector</b> and ask his name until it runs out (1 of 7). Talk to Boss, Detective, Police Officer, Aiba.","tro"),
+S("Studio Dvaita: examine corpse face (Look ×2, X-ray), corpse body ×2, sign ×2."),
+S("Studio Dvaita: talk to everyone until options run out (Iris, Mizuki, Boss, Moma, Officer, Detective, Komeji)."),
+S("Studio Dvaita: <b>Inspector</b>, ask his name again until it runs out (2 of 7).","tro"),
+S("Golden Yokocho events → Brahman World Cuisine: exhaust Ryuki → ABIS HQ: inspect everything, then talk to Pewter."),
+H("Mizuki Ch 0 – New Investigation (1st visit)"),
+N("Ryuki's Somnium. This first visit takes the left path. You'll come back for the right path later."),
+S("Save when the timer starts.","save"),
+S("Chair → Sit → “Tell me about the HB case”."),
+S("Examine the soup bowl → “I don't know”.","key"),
+S("Eyeball: on the chair next to the table, start of this path.","eye"),
+S("Right-side torch (brazier) → Inspect → Breathe in."),
+S("Talk to Ryuki. Revolver: Inspect it, examine again → Shoot yourself."),
+S("On the stairs: Ryuki → Pet him. Ryuki at the top → Agree with him."),
+S("Eyeball: on the rock table after going up the stairs.","eye"),
+S("Walk away from the fire and pick up the Police ID. <b>Determination</b>.","tro")
+]},
+{id:"ryu",name:"2 · Ryuki Ch 0–3",steps:[
+H("Ryuki Ch 0 – Dispossessed"),
+S("ABIS HQ: talk to Mizuki (any option)."),
+H("Ryuki Ch 1 – Anyone Imagines"),
+S("Boss's office: examine all 54 objects. <b>Stan Boss.</b> Tap each as you go.","tro",["RC Car","Shelves","Papers & Magazines","Police Officer Mannequin","Broom","“Big Catch” Flag","Soccer Ball","Volleyball","Shogi King Piece","Tanuki","Soba Shop Curtain","Origami Chain","Star","Pumpkin","Happy Birthday","Coffee Maker","Cabinet","Bookshelf","Ball","Darts Machine","Rug","Desk","Computer","Chair","Triangular Ruler (gap in chair behind desk)","Cymbal","Skis","Police Poster","Snowboard","Bath Curtain","Map","Boy Band Poster","Flotation Ring","Stationary Bike","Mysterious Mask (L)","Mysterious Mask (R)","Christmas Tree","Pennant","Coat Hanger","Plaster Figure","Plant Pot","Bags","Balloon","Broken Clock","Matryoshka","Shrunk Red Lantern","Big Key","Posters","Red Lantern","Door","Ribbon","Air Conditioner","Wine Bottle","Tombstone"]),
+S("Date: “About your face…” and “Any advice on the investigation?”.","tri"),
+S("Tama: leave “What are you looking at?” for last. Then Ryuki and Boss."),
+S("Matsushita Diner: examine all. Mizuki (blank option), Kizuna, Lien. Ota: “Does anyone else work here?” and “About Bats490…”, then exhaust.","tri"),
+S("Sekiba High: talk to Iris → <b>“German suplex”</b>. <b>Nu-Folk Anthem.</b>","tro"),
+S("Sekiba High: Amame → “How late do you work?”, “About Jin Furue…”, then “Did you also see Bats490?” last. Talk to Gen.","tri"),
+S("Kumakura Office: examine all; exhaust Moma and Chinpei."),
+S("Misetan: examine the booth. Komeji → “Why did you host the quiz show?”, exhaust.","tri"),
+S("Driving: Lady → “What do you think of this car?”, exhaust.","tri"),
+S("Enda Residence: examine; Shoma → Closet (X-ray) → Shoma again."),
+S("Horadori Institute: examine lab. Chikara → “Immortality…?”, exhaust; use Thermo and Wink Psync.","tri"),
+S("ABIS HQ: examine; Pewter. Boss → “Where is Mr. Date?”, exhaust.","tri"),
+H("Ryuki Ch 1 – Nefarious Institute (Chikara's Somnium)"),
+S("Save at timer start.","save"),
+S("Eyeball #1: behind the main PC, right of the desk.","eye"),
+S("Blue door at the back → Activate the statue → come back."),
+S("PC:","",["Maasai Warrior","Astronaut"]),
+S("Blue door → through the new gap → Activate statue → return by the green door."),
+S("PC:","",["Racer","Archaeologist"]),
+S("Green door → on the right, the car → Activate statue → back."),
+S("Chikara splits the room. PC:","",["Fisherman","Gambler"]),
+S("Eyeball #2: around the edge of the car-crash room (green door, right of desk), now that it's restored.","eye"),
+S("Activate the statue with Chikara's face. PC:","",["Maasai Warrior","Chikara"]),
+S("Activate the statue with the red aura → enter its room → Activate the statue there."),
+S("Eyeballs #3–#4 (optional detour, costs time; fine to do in Unlimited later): PC Racer + Debugger → purple wheel door → centre of room. Then PC Fisherman + Shaman → same door → examine the boat → centre of the next room.","eye"),
+S("Eyeball #5: around the side of the main room after the last statue.","eye"),
+S("PC: NA + IX. <b>Egoism.</b>","tro"),
+H("Ryuki Ch 1 – Ought to Know"),
+S("Naix Japan Branch: Tokiko until Wink Psync appears → use it, exhaust. Talk to Mamoru, examine the symbol."),
+S("Tokiko asks you a question → answer <b>No</b> for now. (You come back here for the secret ending.)"),
+S("Yoyagi Park: examine corpse ×2, light switch, signboard; X-ray signboard and corpse."),
+S("Tama's questions: <b>Case Closed: Dead at Dvaita.</b>","vr",["Examine the corpse","||“The rigor mortis softened”||","Examine the corpse"]),
+S("Tama → “Why did the culprit blow up the corpse”, exhaust.","tri"),
+S("Maid Cafe Sunfish Pocket: QTE.","qte"),
+S("Sekiba High: watch events."),
+H("Ryuki Ch 2 – Nothing to Be Done"),
+S("Ikume Shrine events → Sekiba High: corpse Look + X-ray → Ikume: Tama."),
+S("Naix: examine room, Mamoru. Tokiko: exhaust, then “That's a nice watch…”, “I'm getting sleepy…”, “This is a bit too complicated for me…”. Wink Psync.","tri"),
+S("ABIS HQ: watch → Tokiko's Somnium."),
+H("Ryuki Ch 2 – Naixatloz's Intentions (Tokiko's Somnium)"),
+N("Tight timer. Use every Timie you're offered. Same eyeball spot in each room: behind Tokiko's desk."),
+S("Save at timer start.","save"),
+S("Eyeball #1: behind Tokiko's desk, before touching the books.","eye"),
+S("Book on the desk → turn round, book on the floor. Swim down fast with Tama."),
+S("Eyeball #2: behind the desk again.","eye"),
+S("Book at the back of the room → Skull (left of desk) → Inspect. Swim down."),
+S("Eyeball #3: behind the desk.","eye"),
+S("Book → then the three hands:","",["Above the main door","On the floor behind the desk (symbol)","Next to the right window"]),
+S("Follow the blue bodies down. Eyeball #4: behind the desk.","eye"),
+S("Examine the book, then:","",["Eyeball B: Flip","Red Book C: Close","Eyeball A: Flip","Red Book A: Close","Book E (up top): Open"]),
+S("Drop through the hole → book. Turn the camera: Eyeball #5 is floating behind you.","eye"),
+S("Swim into the big symbol. <b>Nirvana.</b>","tro"),
+H("Ryuki Ch 2 – Go"),
+S("ABIS HQ: Tokiko, Pewter, Tama → “Go and see Gen and Shoma”."),
+S("Enda: Shoma → “Look”, Wink Psync, exhaust. Misetan: watch.","tri"),
+S("Brahman: Gen. Amame → Wink Psync, “The price of a ball…”, “Stop questioning” last. Gen and Amame again.","tri"),
+S("Harbor Warehouse: Masked Woman → Wink Psync, exhaust. Yoyagi: Lien → “Why are you here?” → Wink Psync, exhaust."),
+S("Naix: Mamoru exhaust + Wink. Examine corpse, desktop, SE statue. X-ray desk front (<b>note the numbers</b>), corpse, waterfall, NE floor, Nonuple-X, SE floor. Thermo Nonuple-X, NW statue, SE statue."),
+S("Questions: <b>Case Closed: Daring Escape at Naix.</b> (Code = multiply each column.)","vr",["Use force","Use force","Code ||4901095||"]),
+S("Examine ritual platform, sand, Nonuple-X, box (Look + X-ray). QTE.","qte"),
+H("Ryuki Ch 3 – Farewell"),
+S("ABIS: Boss → Wink Psync. Ikume: Tama. Aioen Garden: Kizuna, Mizuki; Riichi until Wink Psync; Kizuna, Mizuki, Lien."),
+S("Misetan: Shoma; Komeji → Wink Psync. Marble: Mama; Amame → ||Ellis Island||; Wink Psync anyone; Gen + X-ray."),
+S("Talent Agency Lemniscate: Receptionist → <b>Destination Atami END</b>.","tro",["Hello","Um..","Let's go to Atami together","…again (2)","…again (3)","…again (4)","…again (5)"]),
+S("Back on the flowchart, restart the investigation at Lemniscate. Masked Woman, Ota, Iris, Moma (“What do you think?”), exhaust.","tri"),
+S("Horadori: yellow bio pod (X-ray); Komeji → exhaust, Thermo, X-ray."),
+H("Ryuki Ch 3 – Need Info (Komeji's Somnium, 1st visit)"),
+S("Save at timer start.","save"),
+S("Eyeball #1: on a seat by the main stage.","eye"),
+S("Komeji on stage ×2 → Quiz, then Super Funny Gag."),
+S("Eyeball #2: on top of a vending machine at the shooting game.","eye"),
+S("Komeji at the vending area → Autograph. Balloon stand → Inflate Balloon."),
+S("Eyeball #3: behind the small building next to the balloon stand.","eye"),
+S("Komeji at the entrance arch → <b>Protect Shoma!</b>","key"),
+S("Eyeball #4: on the deer ride next to the train.","eye"),
+S("Komeji by the train → Ride it."),
+S("Up the stairs by the balloon stand: Eyeball #5 in the corner.","eye"),
+S("Komeji up the stairs → Chase! Komeji at the vending area / Ferris wheel line → Chase! <b>Persona.</b>","tro")
+]},
+{id:"ks",name:"3 · Komeji & Shoma END",steps:[
+H("Ryuki Ch 3 – Joy for Anguish"),
+S("Watch ABIS HQ, Enda Residence, Harbor Warehouse. QTE at the harbor.","qte"),
+H("Ryuki Ch 4 – I Found Me"),
+S("Date Residence: speaker (X-ray); exhaust Komeji, Shoma, Mizuki, Date. Masked Woman → exhaust, Wink Psync, talk again. ABIS: watch."),
+H("Ryuki Ch 4 – Nested Insecurities (Shoma's Somnium)"),
+S("Save at timer start.","save"),
+S("Turn round: Eyeball #1 at the entrance.","eye"),
+S("Red outfit → Joke. Examine the toy house on the table."),
+S("Eyeballs #2–#4 are around the TV and fridge: left of the TV, in the window by the TV, right of the fridge (#3–#4 show once you're inside the house).","eye"),
+S("Tape on the floor by the TV → Fix with tape. TV → Turn on. Toy house again."),
+S("Suitcase → Tickle. Again → Cut out."),
+S("Magazine/book on the floor → Read. Math notebook (left of table) → Fix with eraser."),
+S("Refrigerator → Lift, then the pot to its left → Heat up. <b>A…do…roo…ster…</b>","tro"),
+S("Refrigerator → Prop comedy! Robot → Smile. Cupboard → Comedy duo!"),
+S("Golden paper → Fix with tape."),
+S("Final area: Eyeball #5 behind the TV (press interact in the circle).","eye"),
+S("Pick up the gold medal → put it in the robot. <b>Svabhava.</b>","tro"),
+H("Ryuki Ch 4 – Past Its Ken"),
+S("Misetan: examine the booth. Shoma → “How do you like the Ferris wheel at night?”, exhaust. <b>Komeji and Shoma END.</b>","tro")
+]},
+{id:"exp",name:"4 · Explosion END",steps:[
+H("Ryuki Ch 3 – Need Info (2nd visit)"),
+N("Flowchart → Ryuki Ch 3 Need Info. Skip repeated text."),
+S("Same start:","",["Stage: Quiz","Super Funny Gag","Autograph","Inflate Balloon"]),
+S("Entrance arch → <b>Prepare the money!</b>","key"),
+S("Shooting game → Find someone good at games. Plane ride → One more round. Right of the Ferris wheel by the pink wall → Take (use the Timie)."),
+H("Ryuki Ch 3 – Smiles for Tears"),
+S("ABIS: inspect the interrogation room; exhaust Komeji twice. Enda: X-ray dresser, kotatsu, closet."),
+S("Studio Dvaita: exhaust Shoma, Iris; Kizuna (“How did you get here?” last), Amame, Kizuna again. Misetan: watch."),
+H("Ryuki Ch 4 – Well-Known"),
+S("Misetan: watch. Ikume Shrine: examine tripod, monitor, table, kettle, west door, corpse, rope; Thermo hot water and footprints; X-ray set."),
+S("Questions: <b>Case Closed: Amame's Actions.</b>","vr",["Rope","Camera tripod","Electric kettle","Door to the west"]),
+S("Central Hospital: Nurse → Wink Psync, “Stay at the hospital…?” last."),
+S("Marble: Mama → Wink, “How about any info on the HB case…?”, “Do you know where Mame is?”, rest.","tri"),
+S("Naix: <b>Inspector</b> → ask his name until done (3 of 7), “About Mame…”, Wink.","tro"),
+S("Naix: exhaust Detective. Tokiko → “Moksha.”, rest.","tri"),
+S("Kumakura: Moma → Wink, “Ask for information on the HB case”, rest.","tri"),
+S("Yoyagi: Lien → X-ray → “Right Hand”, Wink, rest.","tri"),
+S("Aioen: Masked Woman → Wink, exhaust. Brahman: Gen. Sagan Residence: Hitomi → Wink, all. Enda: Shoma → Wink, all. Sunfish: Lien, Amame. ABIS: watch."),
+H("Ryuki Ch 4 – Nearly Interesting (Amame's Somnium)"),
+S("Save at timer start.","save"),
+S("Eyeballs #1–#3: in front of Mizuki; on a mannequin's head behind the right curtain; in front of the camera behind Komeji.","eye"),
+S("Scavenger quiz: examine","",["Vokeman (labelled 9)","Elephant trinket (5)","One-wheeled robot (G)"]),
+S("Iris's quiz: answer button, type the right-hand (B) option each time.","",["||FREEMASONS||","||CHUPACABRA||","||SUBLIMINAL||"]),
+S("Mirror room: Eyeball #4 behind the box by the green mirror, #5 next to Mizuki's body. Both only visible <b>in</b> the mirrors.","eye"),
+S("Spot what's different:","",["Magazines","Kizuna","Mizuki","Split blue figure"]),
+S("50/50 and Tama's questions: anything works. Save the Timie for Komeji's last question (any answer). <b>Causality</b> + <b>Quiz King</b>.","tro"),
+S("Ryuki Ch 4 – The Mind of God: watch."),
+H("Ryuki Ch 5 – Not All A Dream"),
+S("ABIS: Tama, Ryuki, Boss (all options). Ikume: Wink anyone, Date, Mizuki."),
+S("Studio Dvaita: <b>Inspector</b> → ask his name until done (4 of 7), Wink. Detective, Officer.","tro"),
+S("Harbor: Lien. Sekiba: explore. Lemniscate: Receptionist → Wink, “Anything regarding Kizuna?”."),
+S("Sagan: Masked Woman → Wink, all; Hitomi. Enda, Matsushita: explore. Sunfish: Ota → Wink, “Why are you here” last."),
+S("Aioen: Riichi → Wink, all. Kumakura. Brahman. Marble: Mama → Wink, all. Horadori: Scientist → Wink, all. Naix: Tokiko → “Shut Down” last."),
+S("Driving → Sejima Mansion: Iris, So → Limo: Iris → exhaust, Wink. ABIS: watch."),
+H("Ryuki Ch 5 – Nemesis Identified (Iris's Somnium)"),
+N("Kusemon: you carry three. Silver/gold rarity opens special doors."),
+S("Save at timer start.","save"),
+S("Kagami (C): any option."),
+S("Eyeball #1: by the small bridge over the pond, left side.","eye"),
+S("Recruit:","",["Trees on the left: Moma → “Water!”","Far right: Boss → “I'll be your slave!”"]),
+S("Straight on and right: break the stone lamps. Left: Aiba (SSR) → “I'll give you a weevil”, swap out Boss."),
+S("Eyeball #2: right, behind the building by a wooden door.","eye"),
+S("Eyeball #3: from the step left of the main entrance, follow the wall round the left side to the end of the outside hall.","eye"),
+S("Open the red door. Left door (needs silver) → Mizuki Kusemon → “Let's defeat Date together”, swap out Moma."),
+S("Door opposite (Kagami's photo) → Eyeball #4.","eye"),
+S("Back at the entrance: three assassins (Aiba → Tackle each)."),
+S("Green door: Mansion Leader → Aiba Hack Mode until he drops (if Aiba falls: Mizuki Kick)."),
+S("Purple door: True Mansion Leader → Mizuki Punch, then Kick (backup: Aiba Hack Mode)."),
+S("Next room: Eyeball #5, bottom-left corner.","eye"),
+S("Red door. <b>Untethered.</b>","tro"),
+H("Ryuki Ch 5 – She Was the Universe"),
+S("ABIS: Tama; Boss → “Cathedral at Naix Japan Branch” last."),
+S("Naix: Date, Mizuki, Lien, Gen. Examine Nonuple-X, sand, pillar, ??? (Zoom NV). QTE.","qte"),
+S("Talk to Tearer, examine Date (any), rubble (X-ray). <b>Explosion END.</b>","tro"),
+S("Remember the two names you learn here; Mizuki's side needs them. ||DAHLIA / BOAT|| (also in the Appendix).","key"),
+H("Kusemon Master (replay)"),
+S("Flowchart → Iris's Somnium in <b>Unlimited Psync</b>. Egg 1 (Black & White Bear): bush by the outer wall, near Moma's Kusemon. Walk around until it hatches.","tro"),
+S("Only after it hatches: Egg 2 (Wanderer): bush right of the big screen, near Ota's Kusemon. Walk until it hatches. <b>Kusemon Master.</b>","tro")
+]},
+{id:"miz",name:"5 · Mizuki Ch 0–4",steps:[
+H("Mizuki Ch 0 – New Investigation (2nd visit)"),
+N("Flowchart → Mizuki Ch 0. Right path this time, plus the Halloween trophy and the last 3 eyeballs."),
+S("Save at timer start.","save"),
+S("Chair → Sit → “Tell me about the HB case”."),
+S("Soup bowl → “I know” → type the two names from the Explosion END: ||DAHLIA||, ||BOAT||. A wrong entry means redoing the Somnium.","key"),
+S("Grab the false eye while dodging Ryuki → examine → Call for Tama."),
+S("Talk to Ryuki. In the office: Pumpkin (back shelf) → Cheer up. Coffee maker → Cheer up. (Halloween 1/3: pumpkin before the next lock.)","tro"),
+S("Eyeball #3: on the chair next to the desk, after the office flashback.","eye"),
+S("Revolver → Shoot Ryuki. Then Shoes → Wear. Then Metal pipe → Equip. <b>An Awkward Halloween.</b>","tro"),
+S("Time bomb → Activate → Throw. Talk to Ryuki; bowl of food behind the bar → Cheer up."),
+S("Upside-down: Eyeball #4 on a chair by the bar, #5 in the corner by the final stairs.","eye"),
+S("Up the stairs → talk to Ryuki."),
+S("Mizuki Ch 0 – Alone: ABIS, Ryuki → “Why did you ‘Reverse Psync’?” last."),
+H("Mizuki Ch 1 – Pass Mildly Away"),
+S("ABIS: Aiba (“What are you looking at?”), Boss."),
+S("Stadium: examine corpses, seats, X-ray, Thermo. <b>Case Closed: Corpse Transport.</b>","vr",["Over soccer field","Examine the halfway line","Robot"]),
+S("Yoyagi: Kizuna, Lien (Wink both). Lien → “Do you know where Shoma is?” last.","tri"),
+S("Enda, Brahman, Matsushita (Wink Iris or Ota), Central Hospital (Nurse Wink), Sekiba (Ryuki Wink). Exhaust all."),
+S("Horadori Institute: QTE.","qte"),
+S("Yoyagi: Kizuna, Masked Woman."),
+H("Mizuki Ch 1 – Nostalgic Idol (Kizuna's Somnium)"),
+S("Save at timer start.","save"),
+S("Eyeballs #1–#3 (any time): by the pink tree where red ground meets yellow; by the blue gate, right side of the building; behind the clock tower.","eye"),
+S("Read the giant book. Diary on the ground (right) → giant book again."),
+S("Note on top of the jungle gym. Candle → ||ZEBLAHTOH TOH!||"),
+S("Giant cookie → Eat → pick up the diary. Giant book."),
+S("Clock → Attach hour hand. Eyeball #4: next to the school door.","eye"),
+S("School door code ||1159|| → glass slipper. Pink tree → Insert shoe → diary."),
+S("Page by the bubble. Frog picture → ||FORMA RANS TITON SID!||"),
+S("Eyeball #5: behind the swing, after the bubble pops.","eye"),
+S("Wheel → Clockwise. Swings. <b>Save here</b> before the shoe toss.","save"),
+S("Shoe toss: press the direction at the <b>peak</b> of the swing for max power. <b>All-Japan Shoe Toss Champion.</b> Win 2 rounds. <b>Rainbow.</b>","tro"),
+S("End Where I Begun: Aioen, Kizuna."),
+H("Mizuki Ch 2 – Traveler"),
+S("Yoyagi: <b>Inspector</b> → ask his name until done (5 of 7). Detective, Ryuki (Wink).","tro"),
+S("Examine corpse, stone monument, vending machine, old machine room, balloon. <b>Case Closed: Mystery at Yoyagi.</b> (Alternate the letters of the two clues.)","vr",["Type ||ALFREE||","Examine the vending machine (either option)"]),
+S("Kumakura: Moma → “What's with your voice…?”, Wink.","tri"),
+S("Golden Yokocho (Mama Wink), Harbor (Gen Wink), Misetan (Boss Wink), Ikume, Aioen (Nurse Wink; balloon on the tree). Then Moto, Brahman, ABIS."),
+H("Mizuki Ch 2 – Necessary Intervention (Gen's Somnium)"),
+S("Save at timer start.","save"),
+S("Eyeball #1: behind the bar.","eye"),
+S("Optional Timie: interact with Amame before the food (Sugar) → 1/5 Timie."),
+S("Read Gen's Cooking Notes. Use the Timie that turns an action to 1 s, then Train."),
+S("Save, then the 3 cooking QTE rounds. Rank 3 on all three: <b>Surviving Hell's Kitchen</b>. Wrong inputs cost nothing, so mash. Eyeballs #2–#4 come with winning.","tro"),
+S("Eyeball #5: a corner of the field after the contest.","eye"),
+S("Eat all three dishes on the field (dessert, main, salad). Amame → Gen's self-love. Back in the restaurant → Eat. <b>Vajra.</b>","tro"),
+H("Mizuki Ch 2 – Left Behind"),
+S("ABIS: the papers-and-arrows puzzle → ||HORAINSTUNDG||."),
+S("Horadori: read the diary; Lien → give journal. Notes (Fa Mi Mi Re Ti La Mi So) → ||4 7 7 1 2 6 7 3||. Don't dawdle: lingering triggers QTEs.","qte"),
+H("Mizuki Ch 3 – The Expense of Spirit"),
+S("Horadori: examine power switch, cables, plates, everything. <b>Case Closed: Horadori Institute Holding Cell.</b>","vr",["Turned the power on","Flipped the hidden switch","Punched T","Used the foot switch"]),
+S("Visit and exhaust: Enda, Aioen, Brahman, Lemniscate, Kumakura, Marble, Studio Dvaita, Ikume (QTE).","qte"),
+S("Aioen: Masked Woman. ABIS: watch."),
+H("Mizuki Ch 3 – Neurotic Inception (1st visit)"),
+N("<b>Kunoichi vs. Mad Scientist</b> is on this visit: no game over, no failed QTE, don't get spotted by Chikara. Lower QTE difficulty if you like. Save first."),
+S("Save at timer start.","save"),
+S("Eyeballs: all 5 move around this room. Barrel/PC side wall; opposite wall by the purple door; centre by the purple tables; high by the green pipes right of the green door; across the ceiling.","eye"),
+S("Countdown: hide in any marked spot."),
+S("Green pipe / duct → Jump on."),
+S("Cabinet with the bed in front → climb to the pipes. <b>Timed choice, be quick.</b>","qte"),
+S("Sneak to the heart monitor → Pour chemicals. Sneak to the PC → Rewrite program."),
+S("Password prompt: type <b>anything</b> (you don't know the real one yet).","key"),
+S("Sneak to the rabbit → Inside work bench with rabbit → Beat up Chikara → Stop drill. <b>Inevitability</b> (+ <b>Kunoichi</b> if clean).","tro"),
+H("Mizuki Ch 3 – Hell → Ch 4 – Visions"),
+S("ABIS: Masked Woman. Misetan: Ryuki, examine ???."),
+S("Visions, Misetan: Police Officer → <b>Give chocolate</b> first. Detective → <b>Give chocolate</b> first.","tro"),
+S("Misetan: <b>Inspector</b> → ask his name until done (6 of 7).","tro"),
+S("Virtual reality questions. <b>Case Closed: Blackout Amusement.</b> (If it asks you to point: corpse, then stage floor.)","vr",["Removed clothes from suitcase","“To put A's left half in the suitcase”","“Put A's left half in the suitcase and run off with it”"]),
+S("Central Hospital: Shoma → <b>Give chocolate</b> first.","tro"),
+S("Yoyagi, bike chase, Abandoned Factory (Ryuki Wink): QTEs.","qte"),
+H("Mizuki Ch 4 – Nonentity Incognito (Tearer's Somnium)"),
+S("Save at timer start.","save"),
+S("Eyeballs #1–#2: inside the TV under the stairs; on a shelf up the left stairs.","eye"),
+S("Examine the sphere (bottom floor) → back to the start PC → Enter."),
+S("Room 1: paper on the floor. Exit code ||215|| (wall sums, lockers ordered blue/green/yellow). Eyeball #3: a corner of this red room.","eye"),
+S("Sphere → PC up the right stairs → Enter. Room 2: walk the room so fake walls vanish; look through the pole shapes at the paintings. Exit ||229||. Eyeball #4: behind a fake wall right of the maze picture.","eye"),
+S("Sphere → PC behind it → Enter. Room 3: arrows from clocks, MOTH, U/R. Exit ||999||. Eyeball #5: a corner of this room.","eye"),
+S("Sphere: enter ||LOVE||. Sphere again: enter ||JIN||. <b>Ill-fated.</b>","tro"),
+H("Mizuki Ch 4 – In Truth"),
+S("Abandoned Factory: talk to Tokiko. Note the word you learn: ||ALMIGHTY||. This is the flowchart's first lock on this side.","key")
+]},
+{id:"kl",name:"6 · Kizuna & Lien END",steps:[
+H("Mizuki Ch 3 – Neurotic Inception (2nd visit)"),
+S("Flowchart → Neurotic Inception. Same start up to the PC (Kunoichi rules don't matter now)."),
+S("PC password: ||ALMIGHTY||.","key"),
+S("Inspect the shadow people until the masked woman appears."),
+S("Book behind the partition (corner) → open the locker → examine the book."),
+H("Mizuki Ch 3 – All Living Things → Ch 4 – Of Arms and Of Men"),
+S("ABIS: Masked Woman, all options."),
+S("Enda: Shoma → <b>Give chocolate</b> if you can (backup for the chocolate trophy), Wink.","tro"),
+S("Yoyagi, ABIS: exhaust and watch. Yoyagi: Wink Psync Lien."),
+H("Mizuki Ch 4 – Novel Ingress (Lien's Somnium, gold safe)"),
+S("Save at timer start.","save"),
+S("Eyeballs #1–#2: in the white vending machine; on the park map.","eye"),
+S("Pick up the lockpick at the start → Lead safe (west) → Pick open."),
+S("Door → Open with pull tab. Big floating ALFREE can → Pick open."),
+S("Copper safe (turn round, floating) → Open with code ||08090708||. (Picking it takes over 2 min; don't.)"),
+S("Eyeball #3: after this lock, float as high as you can at the south end; it's against the top edge.","eye"),
+S("Buckets → Open each:","",["Blue","Yellow","Pink","White"]),
+S("Silver safe → Open with voice → ||Kizzy's|| → ||MYPRINCE||. Radio cassette → Press play."),
+S("Choose the <b>Gold safe</b>.","key"),
+S("Move the wheelchair → Eyeball #4 on it.","eye"),
+S("Time capsule box → Turn clockwise. Keys in order:","",["Future Key","Confidence Key","Kizuna's Key"]),
+S("<b>Sisyphean.</b>","tro"),
+H("Mizuki Ch 4 – Bid the Soldiers Shoot → Ch 5 – Sweet Silent Thought"),
+S("ABIS: Lien, all options.","tri"),
+S("Naix: Lien, ritual platform. Then corpse, wall, Aiba."),
+S("Aioen Garden: QTEs. <b>Kizuna and Lien END.</b>","tro")
+]},
+{id:"ga",name:"7 · Gen & Amame END",steps:[
+H("Mizuki Ch 4 – Novel Ingress (2nd visit, metal safe)"),
+S("Flowchart → Novel Ingress. Save.","save"),
+S("Same opening:","",["Lockpick","Lead safe: Pick open","Door: pull tab","ALFREE can: Pick open","Copper safe: ||08090708||","4 buckets","Silver safe: ||Kizzy's / MYPRINCE||","Radio: Press play"]),
+S("Choose the <b>Metal safe</b> (right).","key"),
+S("Gen's head → Put on head (Gen's mask). Eyeball #5: behind the door that appears. <b>Stay away from Lien</b>: getting close starts a cutscene you can't back out of.","eye"),
+S("Closed giant safe → authenticate. Then the door:","",["Pick open","Open with ||08090708|| (right-side choice)","“My prince” in ||Kizzy's|| voice","Press play","Wear mask"]),
+H("Mizuki Ch 4 – Who's There → Ch 5 – All That We Are"),
+S("Brahman: watch. Then Lien, Gen, Amame; QTEs.","qte"),
+S("Yoyagi: door, wall, Date, Gen & Amame. Examine Gen (Wink Psync). <b>Gen and Amame END.</b>","tro")
+]},
+{id:"res",name:"8 · Resolution END",steps:[
+H("Mizuki Ch 5 – Births/Last"),
+N("Opens on the flowchart after Explosion, Kizuna & Lien and Gen & Amame ENDs."),
+S("Marble: Mama. Answers:","",["||Uru Somezuki||","||For the Nirvana Initiative||","||The timeline was not in the correct order||"]),
+S("Aioen: Masked Woman. Brahman (auto Trivia; Kizuna → “About ||Bibi||…”), Naix, Enda, ABIS: exhaust.","tri"),
+H("Mizuki Ch 5 – Nightmare Irreconcilable (Amame's 2nd Somnium)"),
+N("<b>High Inquisitor</b> = no wrong evidence anywhere. Save first and reload on any mistake. Only one Timie; spend it on a long action."),
+S("Save at timer start.","save"),
+S("Amame → Talk. Amame again → show ||What Amame said in yesterday's Psync||."),
+S("Vokeman at the bar → ||Key: Information in sound||."),
+S("Amame → ||Person discussing Nirvana Initiative||, then ||What Amame said in yesterday's Psync||."),
+S("Eyeball #1: behind the boxes right of Amame (after lock 1).","eye"),
+S("Corner left of Amame: piece the book together, examine again → ||Key: Right side secret||."),
+S("Mysterious person → ||Broken glass doll||, then ||Naix's teachings||."),
+S("Amame → the 7-digit number evidence (||4901095||), then ||Broken glass doll||, then ||Naix's teachings||."),
+S("Eyeball #2: on a chair by the windows (after lock 2).","eye"),
+S("Covered body bag → ||Did you see his murderer, Tearer?|| Eyeball #3: on the bar.","eye"),
+S("Headphones on the table by the window → ||Key: Information in sound||. Eyeballs #4–#5: table by the trident near the window; above the bar.","eye"),
+S("Broken mask → ||Key: Right side secret||."),
+S("Amame → show every story evidence item you hold (not optional pickups). Then answer:","",["||Mother||","||Lie||","||Best friend||","||Be part of plan||","||Revenge||"]),
+S("<b>All's Right With The World</b> (+ <b>High Inquisitor</b> if clean).","tro"),
+H("Mizuki Ch 5 – The End of Craving"),
+S("ABIS: talk to everyone (||Bibi||, Date, Pewter, Boss, Amame). Date → Stadium. QTEs.","qte"),
+H("Epilogue – Braver Than All Flowers"),
+S("ABIS: exhaust Boss, ||Bibi||, Pewter."),
+S("Misetan: Shoma → “About Nirvana X…”, rest. Brahman: Gen, all.","tri"),
+S("Sagan: Iris, Date, Hitomi (only option). Yoyagi: Kizuna, Lien, all.","tri"),
+S("Sunfish Pocket: Ota. <b>Inspector</b> → ask his name (7 of 7). <b>He Who Shall Not Be Named.</b>","tro"),
+S("Kumakura: Receptionist, Chinpei; Moma → “Can I have that ring?”, rest.","tri"),
+S("Marble: Mamoru → “You're…”; Mama, exhaust. (<b>Informant: Trivia</b> often pops here.)","tri"),
+S("Aioen: Nurse; Riichi → “What research?”, all.","tri"),
+{nil:1,t:"Naix: a number appears on screen bit by bit. This is your <b>nil number</b>. It's different for every player. Type it here so you don't lose it:"},
+S("Stadium: watch. <b>Resolution END.</b>","tro")
+]},
+{id:"sec",name:"9 · Secret END + bonus",steps:[
+H("Ryuki Ch 1 – Ought to Know (again)"),
+S("Load the autosave. Flowchart → Ryuki Ch 1 Ought to Know, start of the investigation."),
+S("Naix: examine the symbol; exhaust Mamoru; Tokiko until her question."),
+{nil:2,t:"Answer as below, then enter your nil number:"},
+S("Answers:","key",["Yes","Yes","Enter the nil number"]),
+S("Talk to Mamoru, then Tokiko. Walk through the wall with the big symbol, examine Tokiko, choose options in any order, pick <b>Share</b>."),
+H("Ryuki Chapter Diverge"),
+S("Yoyagi Park: exhaust Date, Komeji, Shoma, Amame, Gen, Kizuna, Lien."),
+S("Stadium: exhaust Mizuki and ||Bibi||. Secret END trophy.","tro"),
+H("3rd Class Cabin (Bonus menu)"),
+N("Unlocks after the secret ending. 6-minute timer."),
+S("Keys: one in the pot, one from the mirror. Examine mirror, bed, pot & stove, window, sink."),
+S("Briefcases:","",["Red: ||7485||","Blue: ||0263||"]),
+S("Door 5 → cards ||7, 6, 1|| (7+6+1=14 → 1+4=5). <b>YOU FOUND IT!</b>","tro")
+]},
+{id:"cln",name:"10 · Cleanup to 100%",steps:[
+H("Hanako's Nightmare BAD END"),
+N("Must be a normal run, not Unlimited Psync. It's a bad end; reload afterwards."),
+S("Flowchart → Mizuki Ch 5 Nightmare Irreconcilable. Amame → Talk; Amame → show ||What Amame said in yesterday's Psync||; examine all clues."),
+S("Vokeman → ||Key: Information in sound|| → ||What Amame said…|| → ||Person discussing Nirvana Initiative||."),
+S("Scattered magazine → Read. Before the text box closes, at the TV scene press:","tro",["↑","↓","↑","↓","←","→","↓","↓"]),
+H("Courtesy Chocolate check"),
+S("All given? If not, replay Mizuki Ch 4 Visions from the flowchart.","tro",["Misetan: Police Officer","Misetan: Detective","Central Hospital: Shoma","Enda (M2): Shoma"]),
+H("He Who Shall Not Be Named check"),
+S("Ask the Inspector his name until it runs out, in each:","tro",["Converge 0: Stadium","Converge 0: Studio Dvaita","Ryuki 4: Naix","Ryuki 5: Studio Dvaita","Mizuki 2: Yoyagi","Mizuki 4: Misetan","Epilogue: Sunfish"]),
+H("Cornea Collector + Dream Album"),
+S("All 5 eyeballs in every Somnium (eyeball steps are in each route). Replay misses from the flowchart; Unlimited Psync removes the timer.","tro",["Ryuki's","Chikara's","Tokiko's","Komeji's","Shoma's","Amame's (Ryuki)","Iris's","Kizuna's","Gen's","Masked Woman's","Tearer's","Lien's","Amame's (Mizuki)","3rd Class Cabin"]),
+S("<b>Dream Album</b>: every Somnium cleared normally with time left and all its eyeballs. If one still shows a gap, replay it normally; Tearer's and Lien's are quick now you know the codes.","tro"),
+H("Files"),
+S("<b>Informant: Persons</b> comes with finishing the story.","tro"),
+S("<b>Informant: Trivia</b> (50+) and <b>Appendix</b> (90+): check the File menu. If short, replay chapters and take the TRIVIA options in this guide; exhaust every dialogue and examine every object.","tro"),
+H("Eyeballies (Bonus minigame)"),
+N("Each answer gives +3 to one stat and +1 to the other three. The child form follows the highest stat; the adult form follows the top two."),
+S("Child forms:","",["Brave → Mizuki-ie","Loving → Iris-ie","Impish → Ota-ie","Crazy → Amame-ie"]),
+S("All 8 adults. <b>Gacha Got Ya.</b>","tro",["Mizuki-ie + Brave/Loving → Date-ie","Mizuki-ie + Impish/Crazy → Moma-ie","Iris-ie + Brave/Impish → Boss-ie","Iris-ie + Loving/Crazy → Hitomi-ie","Ota-ie + Loving/Impish → Pewter-ie","Ota-ie + Brave/Crazy → Mama-ie","Amame-ie + Loving/Crazy → So-ie","Amame-ie + Brave/Impish → Ritsuko-ie"]),
+S("Keep raising until the eyeball total passes 20,000 (each new adult gives 1,000). <b>Powergamer.</b>","tro"),
+S("Everything else ticked → <b>nirvanA Initiative</b> platinum.","tro")
+]}
+];
+
+/* ---------- state ---------- */
+var KEY="aisf-nirvana-guide-v1";
+var st={t:{},c:{},u:{},r:0,nil:""};
+var canSave=true;
+function load(){try{var s=localStorage.getItem(KEY);if(s){var o=JSON.parse(s);st.t=o.t||{};st.c=o.c||{};st.u=o.u||{};st.r=o.r||0;st.nil=o.nil||"";}}catch(e){canSave=false;}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));localStorage.getItem(KEY);canSave=true;}catch(e){canSave=false;}showWarn();}
+function showWarn(){var w=document.getElementById("warn");if(w)w.style.display=canSave?"none":"block";var s=document.getElementById("saveState");if(s)s.textContent=canSave?"Saving is working.":"Saving is NOT working in this browser. Use Copy code or Save a backup file.";}
+
+/* assign ids */
+ROUTES.forEach(function(r){if(r.read)return;var n=0;r.steps.forEach(function(s){if(s.h||s.n)return;s.id=r.id+"."+(n++);});});
+function stepsOf(r){return r.read?[]:r.steps.filter(function(s){return s.id;});}
+function doneCount(r){return stepsOf(r).filter(function(s){return st.t[s.id];}).length;}
+function complete(r){var a=stepsOf(r);return a.length>0&&doneCount(r)===a.length;}
+function firstLockable(){for(var i=0;i<ROUTES.length;i++)if(!ROUTES[i].read)return i;return 0;}
+function locked(i){var r=ROUTES[i];if(r.read||i<=firstLockable())return false;if(st.u[r.id])return false;var p=i-1;while(p>=0&&ROUTES[p].read)p--;if(p<0)return false;return !complete(ROUTES[p]);}
+
+/* ---------- render ---------- */
+function rich(s){return s.replace(/\|\|(.+?)\|\|/g,function(m,a){return "<span class='hid' data-v=\""+a.replace(/"/g,"&quot;")+"\">👁 tap to show</span>";});}
+var KIND={tro:"TROPHY",eye:"EYE",tri:"TRIVIA",vr:"VR",qte:"QTE",save:"SAVE",key:"KEY"};
+var main=document.getElementById("main");
+function render(){
+  var i=st.r,r=ROUTES[i];var h="<div id='warn'>Saving isn't working here, so ticks will be lost on reload. Open the menu (☰) and copy a code or save a backup file.</div>";
+  if(locked(i)){
+    var p=i-1;while(ROUTES[p].read)p--;
+    h+="<div class='lockbox'><p>Locked until <b>"+ROUTES[p].name+"</b> is finished. This keeps later steps out of sight.</p><button class='btn go' id='unlockBtn'>Unlock anyway</button></div>";
+  } else if(r.read){h+=r.html;}
+  else{
+    r.steps.forEach(function(s){
+      if(s.h){h+="<h2 class='sec'>"+s.h+"</h2>";return;}
+      if(s.n){h+="<p class='note'>"+rich(s.n)+"</p>";return;}
+      var d=st.t[s.id]?" done":"";
+      h+="<div class='step"+d+"' data-id='"+s.id+"'><div class='box'></div><div class='txt'>";
+      if(s.k)h+="<span class='pill k-"+s.k+"'>"+KIND[s.k]+"</span>";
+      h+=rich(s.t);
+      if(s.nil)h+="<div><input class='nil' inputmode='numeric' maxlength='12' placeholder='______' value='"+(st.nil||"").replace(/'/g,"")+"'></div>";
+      if(s.c){var cd=st.c[s.id]||[];var nx=-1;for(var j=0;j<s.c.length;j++){if(!cd[j]){nx=j;break;}}
+        h+="<div class='chips'>";s.c.forEach(function(c,j){h+="<button class='chip"+(cd[j]?" on":"")+(j===nx&&!st.t[s.id]?" nx":"")+"' data-j='"+j+"'>"+rich(c)+"</button>";});h+="</div>";}
+      h+="</div></div>";
+    });
+  }
+  main.innerHTML=h;showWarn();head();
+  var ub=document.getElementById("unlockBtn");if(ub)ub.onclick=function(){st.u[r.id]=1;save();render();};
+}
+function head(){
+  var i=st.r,r=ROUTES[i];var t=document.getElementById("title");
+  if(r.read){t.innerHTML=r.name;document.getElementById("barIn").style.width="0";}
+  else{var a=stepsOf(r).length,d=doneCount(r);t.innerHTML=r.name+" <small>"+d+"/"+a+"</small>";document.getElementById("barIn").style.width=(a?d/a*100:0)+"%";}
+  document.getElementById("prev").disabled=i===0;document.getElementById("next").disabled=i===ROUTES.length-1;
+}
+function go(i){st.r=Math.max(0,Math.min(ROUTES.length-1,i));save();render();window.scrollTo(0,0);}
+
+/* ---------- interaction ---------- */
+main.addEventListener("click",function(e){
+  var hid=e.target.closest(".hid");
+  if(hid){e.stopPropagation();if(!hid.classList.contains("open")){hid.classList.add("open");hid.textContent=hid.getAttribute("data-v");}return;}
+  if(e.target.closest("input"))return;
+  var chip=e.target.closest(".chip");var row=e.target.closest(".step");if(!row)return;
+  var id=row.getAttribute("data-id");var s=findStep(id);
+  if(chip){var j=+chip.getAttribute("data-j");var cd=st.c[id]||[];cd[j]=cd[j]?0:1;st.c[id]=cd;
+    var all=s.c.every(function(_,k){return cd[k];});if(all)st.t[id]=1;else if(st.t[id]&&!all)delete st.t[id];
+    save();var y=window.scrollY;render();window.scrollTo(0,y);return;}
+  if(st.t[id])delete st.t[id];else st.t[id]=1;save();row.classList.toggle("done",!!st.t[id]);head();
+  if(s.c){var y2=window.scrollY;render();window.scrollTo(0,y2);}
+});
+main.addEventListener("input",function(e){if(e.target.classList.contains("nil")){st.nil=e.target.value.trim();save();}});
+function findStep(id){var rid=id.split(".")[0];var r=ROUTES.filter(function(x){return x.id===rid;})[0];return r.steps.filter(function(s){return s.id===id;})[0];}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display="none";},2200);}
+document.getElementById("nextBtn").onclick=function(){
+  var r=ROUTES[st.r];
+  if(locked(st.r)){toast("Locked. Tap Unlock anyway, or finish the route before.");return;}
+  if(!r.read){
+    var rows=main.querySelectorAll(".step");for(var k=0;k<rows.length;k++){if(!rows[k].classList.contains("done")){var el=rows[k];
+      var top=el.getBoundingClientRect().top+window.scrollY-64;window.scrollTo({top:top,behavior:"smooth"});
+      el.classList.add("flash");setTimeout(function(){el.classList.remove("flash");},1400);return;}}
+  }
+  if(st.r<ROUTES.length-1){go(st.r+1);toast("On to: "+ROUTES[st.r].name);}else toast("All done. Congratulations!");
+};
+document.getElementById("prev").onclick=function(){go(st.r-1);};
+document.getElementById("next").onclick=function(){go(st.r+1);};
+document.getElementById("title").onclick=function(){
+  var h="";ROUTES.forEach(function(r,i){var s="";if(r.read)s="read";else if(complete(r))s="<span class='st ok'>done</span>";else if(locked(i))s="<span class='st lk'>locked</span>";else s="<span class='st'>"+doneCount(r)+"/"+stepsOf(r).length+"</span>";
+    if(r.read)s="<span class='st'>read</span>";
+    h+="<button class='btn rt"+(i===st.r?" go":"")+"' data-i='"+i+"'><span>"+r.name+"</span>"+s+"</button>";});
+  var l=document.getElementById("routeList");l.innerHTML=h;
+  l.onclick=function(e){var b=e.target.closest("[data-i]");if(b){closeAll();go(+b.getAttribute("data-i"));}};
+  document.getElementById("routes").classList.add("show");
+};
+document.getElementById("menuBtn").onclick=function(){showWarn();document.getElementById("menu").classList.add("show");};
+function closeAll(){document.querySelectorAll(".panel").forEach(function(p){p.classList.remove("show");});}
+document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=closeAll;});
+
+/* ---------- backup ---------- */
+function code(){return btoa(unescape(encodeURIComponent(JSON.stringify(st))));}
+function apply(o){if(!o||typeof o!=="object"||!o.t)throw new Error("bad");st={t:o.t||{},c:o.c||{},u:o.u||{},r:o.r||0,nil:o.nil||""};save();closeAll();render();toast("Progress loaded.");}
+document.getElementById("bExport").onclick=function(){
+  var b=new Blob([JSON.stringify(st)],{type:"application/json"});var a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download="nirvana-guide-backup.json";document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1000);toast("Backup file saved to Downloads.");
+};
+document.getElementById("bImport").onclick=function(){document.getElementById("fileIn").click();};
+document.getElementById("fileIn").onchange=function(e){var f=e.target.files[0];if(!f)return;var rd=new FileReader();
+  rd.onload=function(){try{apply(JSON.parse(rd.result));}catch(x){toast("That file isn't a guide backup.");}};rd.readAsText(f);e.target.value="";};
+document.getElementById("bCopy").onclick=function(){var c=code();var box=document.getElementById("codeBox");box.value=c;box.select();
+  try{navigator.clipboard.writeText(c).then(function(){toast("Code copied.");},function(){toast("Code is in the box; copy it by hand.");});}catch(x){toast("Code is in the box; copy it by hand.");}};
+document.getElementById("bPaste").onclick=function(){var v=document.getElementById("codeBox").value.trim();
+  try{apply(JSON.parse(decodeURIComponent(escape(atob(v)))));}catch(x){toast("That code didn't work.");}};
+document.getElementById("bResetR").onclick=function(){var r=ROUTES[st.r];if(r.read){toast("Nothing to reset on this page.");return;}
+  if(!confirmTwice(this))return;stepsOf(r).forEach(function(s){delete st.t[s.id];delete st.c[s.id];});save();closeAll();render();toast("Route reset.");};
+document.getElementById("bResetA").onclick=function(){if(!confirmTwice(this))return;st={t:{},c:{},u:{},r:0,nil:""};save();closeAll();render();toast("Everything reset.");};
+function confirmTwice(b){if(b.getAttribute("data-arm")){b.removeAttribute("data-arm");b.textContent=b.getAttribute("data-label");return true;}
+  b.setAttribute("data-label",b.textContent);b.setAttribute("data-arm","1");b.textContent="Tap again to confirm";
+  setTimeout(function(){if(b.getAttribute("data-arm")){b.removeAttribute("data-arm");b.textContent=b.getAttribute("data-label");}},3000);return false;}
+
+load();if(st.r>=ROUTES.length)st.r=0;save();render();
+</script>
+</body>
+</html>

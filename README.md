@@ -16,8 +16,9 @@ Offline game guides for the AYN Thor's bottom screen. The Thor Guides app
 - **Keep a guide's file name forever.** The app keys saved progress to the file name, so
   renaming a guide starts its progress over. Updates replace the file under the same name.
 - A guide only reaches the Thor once it passes the checks. On every push to `guides/`, the
-  workflow checks every guide, then rebuilds `index.json`. If a check fails, `index.json`
-  isn't updated, so the Thor keeps the last good version.
+  workflow checks every guide, then rebuilds `index.json` from the ones that pass. A guide
+  that fails keeps its last good entry, so the Thor keeps the last good version, and a new
+  guide that fails stays out until it's fixed. The run shows as failed so it gets noticed.
 
 ## What the checks cover
 

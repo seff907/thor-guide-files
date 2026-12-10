@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Hush Hush guide</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#000;color:#eee}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.4;overflow-x:hidden}
+button{font:inherit;color:inherit}
+#top{position:sticky;top:0;z-index:20;background:#000;border-bottom:1px solid #3b414e}
+#topRow{display:flex;align-items:stretch;gap:6px;padding:6px 6px 5px}
+.nav{flex:0 0 46px;min-height:44px;background:#1c1f26;border:1.5px solid #3b414e;border-radius:10px;font-size:22px;line-height:1;padding:0}
+.nav:disabled{opacity:.4}
+#title{flex:1 1 auto;min-width:0;min-height:44px;background:#000;border:1.5px solid #3b414e;border-radius:10px;padding:3px 8px;text-align:center}
+#tName{display:block;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tCount{display:block;font-size:13px;color:#b7bdc9}
+#bar{height:4px;background:#1c1f26}
+#barFill{height:4px;background:#74e8ae;width:0}
+#main{padding:10px 10px 84px}
+#warn{display:none;border:1.5px solid #ff919a;color:#ff919a;border-radius:10px;padding:10px;margin-bottom:10px;font-size:14px}
+.intro{border:1.5px solid #3b414e;border-radius:10px;padding:10px 12px;margin-bottom:10px;color:#b7bdc9;font-size:15px}
+.day{border:1.5px solid #3b414e;border-radius:10px;margin-bottom:12px;overflow:hidden}
+.dayH{background:#1c1f26;padding:8px 12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.dayH b{font-size:17px}
+.need{font-size:13px;color:#b7bdc9}
+.step{display:flex;gap:10px;padding:10px 12px;border-top:1px solid #3b414e;cursor:pointer;min-height:52px}
+.dayH + .step{border-top:none}
+.step.flash{outline:2.5px solid #f0cd6e;outline-offset:-3px}
+.box{flex:0 0 26px;height:26px;border:2px solid #959cab;border-radius:50%;margin-top:1px;display:flex;align-items:center;justify-content:center}
+.step.done .box{border-color:#74e8ae;background:#74e8ae}
+.step.done .box:after{content:"";width:7px;height:12px;border:solid #000;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.body{flex:1 1 auto;min-width:0}
+.step.done .body{opacity:.55}
+.lbls{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:3px}
+.pill{display:inline-block;font-size:13px;font-weight:600;line-height:1.2;padding:2px 8px;border:1.5px solid currentColor;border-radius:999px;background:#000}
+.txt{overflow-wrap:anywhere}
+.note{color:#b7bdc9;font-size:14px;margin-top:3px;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{min-height:40px;padding:6px 12px;background:#1c1f26;border:1.5px solid #3b414e;border-radius:999px;font-size:15px}
+.chip.x{text-decoration:line-through;opacity:.55}
+.chip.nx{border-color:#f0cd6e;color:#f0cd6e;font-weight:700}
+.eye{display:inline-flex;align-items:center;gap:6px;margin-top:8px;min-height:40px;padding:6px 12px;background:#1c1f26;border:1.5px solid #3b414e;border-radius:999px;font-size:14px;color:#b7bdc9}
+.eye svg{width:18px;height:18px;flex:0 0 18px}
+.hid{margin-top:6px;border:1.5px dashed #959cab;border-radius:8px;padding:8px 10px;font-size:15px;overflow-wrap:anywhere}
+.lock{border:1.5px solid #ffbf86;border-radius:10px;padding:16px;text-align:center}
+.lock p{margin:0 0 12px;color:#b7bdc9}
+.btn{min-height:46px;padding:8px 16px;background:#1c1f26;border:1.5px solid #3b414e;border-radius:10px;font-size:16px}
+.btn.wide{width:100%;margin-top:8px;text-align:left}
+.btn.red{color:#ff919a;border-color:#ff919a}
+#bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#000;border-top:1px solid #3b414e;display:flex;gap:8px;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+#menuB{flex:0 0 auto;min-height:48px;padding:0 16px;background:#1c1f26;border:1.5px solid #3b414e;border-radius:10px}
+#nextB{flex:1 1 auto;min-height:48px;background:#1c1f26;border:1.5px solid #74e8ae;color:#74e8ae;border-radius:10px;font-weight:700;font-size:17px}
+#ov{display:none;position:fixed;inset:0;z-index:40;background:#000;overflow-y:auto;padding:10px 10px 30px}
+#ov.on{display:block}
+#ov h2{font-size:17px;margin:14px 2px 6px;color:#b7bdc9}
+.rItem{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:52px;margin-bottom:6px;padding:8px 12px;background:#000;border:1.5px solid #3b414e;border-radius:10px;text-align:left}
+.rItem.cur{border-color:#74e8ae}
+.rItem small{display:block;color:#b7bdc9;font-size:13px}
+.rItem .cnt{flex:0 0 auto;font-size:14px;color:#b7bdc9}
+.rItem .cnt.full{color:#74e8ae}
+textarea{width:100%;min-height:90px;background:#000;color:#eee;border:1.5px solid #3b414e;border-radius:10px;padding:8px;font:14px/1.3 system-ui,sans-serif;margin-top:8px}
+#msg{color:#74e8ae;font-size:14px;margin-top:8px;min-height:18px}
+.achW{color:#b7bdc9;font-size:14px;margin-top:2px}
+.auto{color:#74e8ae;font-size:13px;margin-left:6px}
+</style>
+</head>
+<body>
+<div id="top">
+  <div id="topRow">
+    <button class="nav" id="prevB" aria-label="Previous section">&#8249;</button>
+    <button id="title"><span id="tName"></span><span id="tCount"></span></button>
+    <button class="nav" id="nextR" aria-label="Next section">&#8250;</button>
+  </div>
+  <div id="bar"><div id="barFill"></div></div>
+</div>
+<div id="main"><div id="warn">Progress isn't saving in this browser. Open the file from the same address in Chrome, and use Menu &rarr; Copy code as a backup.</div><div id="content"></div></div>
+<div id="bottom">
+  <button id="menuB">Menu</button>
+  <button id="nextB">Next step &#9656;</button>
+</div>
+<div id="ov"></div>
+<input type="file" id="fileIn" accept=".json,application/json,text/plain" style="display:none">
+<script>
+// Hush Hush guide data. Stat order on "need" lines: Mot / Tech / Suave / Luck / Buff.
+// Step fields: s=slot, t=text, n=note, h=hidden (tap to show), c=chips (in order),
+// tg=tags (secret, photo, avoid, side, ach), a=achievement keys this step unlocks.
+var ROUTES = [
+{
+  id: 'start', name: 'Before you start', short: 'Setup + Speed Run',
+  intro: 'Three playthroughs: Hard (the big one), Normal (Dark Karma) and Easy. Difficulty is picked right after New Game, not on the title screen.',
+  days: [
+    { d: 'Ground rules', steps: [
+      { s: 'TIP', t: 'Choices with a stat tag, like [Suave 15], are named that way here. If one is greyed out, you are short on that stat.' },
+      { s: 'TIP', t: 'Keep several save slots. Save before every date and every side trip.' },
+      { s: 'TIP', t: 'Never pick a dark-karma option on Run 1. One is enough to lose the Ultimate ending.', tg: ['avoid'] },
+      { s: 'TIP', t: 'Each date hides one secret photo. Tap it when it shows up (location is behind the eye on each date).' },
+      { s: 'TIP', t: 'Buy Mystic\'s hint by phone every day, Jul 1 to Jul 26, for Mystic-al Knowledge. Missing one day locks it for the run.' },
+      { s: 'TIP', t: '"Need" lines on each day are the stats and cash the Hard-mode route had going into that day. Treat them as minimums.' },
+      { s: 'TIP', t: 'Night has two actions. "Model" is a paid night job that opens up in week 2.' }
+    ]},
+    { d: 'New game', steps: [
+      { s: 'SET', t: 'Start a New Game and pick Hard.', n: 'Try Hard, Normal and Easy are separate achievements. Finishing on Hard does not give the other two.' },
+      { s: 'SAVE', t: 'At the first choice in the prologue, save.' },
+      { s: 'SIDE', t: 'Pick the 3rd option. Game Over right away.', c: ['3rd'], tg: ['side'], a: ['speedrun'], h: '"Nay. This is all too strange for me..."' },
+      { s: 'SAVE', t: 'Load the save and carry on into Run 1.' }
+    ]}
+  ]
+},
+{
+  id: 'w1', name: 'Run 1 · Week 1', short: 'Hard · Jul 1–8',
+  intro: 'Accept every invite this week. Turning someone down closes doors later.',
+  days: [
+    { d: 'Jul 1', steps: [
+      { s: 'AM', t: 'Beach.' },
+      { s: 'PM', t: 'Bakery. Hear Mystic\'s free hint. Don\'t buy coffee.', a: [] },
+      { s: 'EV', t: 'Mall.' },
+      { s: 'NT', t: 'Motivation (flip burgers).' }
+    ]},
+    { d: 'Jul 2', steps: [
+      { s: 'PH', t: 'Accept Eli\'s invite. Reply to Lotus. Reply to Cassie\'s evening text.' },
+      { s: 'MY', t: 'Buy today\'s hint ($1).' },
+      { s: 'AM', t: 'Beach event: +1 all stats.', n: 'The route drops in on Cafe, Bakery and Sir Vicks first.' },
+      { s: 'PM', t: 'Arcade fortune machine: +1 Lucky. Needed.', n: 'No coffee today.' },
+      { s: 'EV', t: 'Arcade (meet Mio).' },
+      { s: 'NT', t: 'Lucky.' }
+    ]},
+    { d: 'Jul 3', need: '4 / 1 / 1 / 6 / 1 · $14', steps: [
+      { s: 'PH', t: 'Schedule Elle, Bonnibel and Mio for the 4th. Accept Cassie.', n: 'Don\'t deny anyone this week.' },
+      { s: 'MY', t: 'Buy today\'s hint ($3).' },
+      { s: 'AM', t: 'Park: Iro date 1. Needs Mot 4, Buff 1.' },
+      { s: 'DATE', t: 'Iro 1 secret: take the serious questions, not the jokes.', tg: ['secret'], h: 'Ask about her big family and her parents.' },
+      { s: 'DATE', t: 'Iro 1 photo.', tg: ['photo'], h: 'Bottom of the water bottle.' },
+      { s: 'DATE', t: 'Iro 1 A+: take the hopeful reply, and ask the sad-past question even though it costs hearts.', h: 'Hopeful reply: the "run toward something" one.' },
+      { s: 'PM', t: 'Park: pay $10. +1 all stats.' },
+      { s: 'EV', t: 'Cafe: Lotus event.', c: ['Middle', 'Middle', 'Bottom', 'Middle'], a: ['lotus'], n: 'Positions from one guide. The other just says help her flirt.' },
+      { s: 'NT', t: 'Tech.' }
+    ]},
+    { d: 'Jul 4', need: '9 / 7 / 3 / 8 / 4 · $1', steps: [
+      { s: 'PH', t: 'Accept Eli.' },
+      { s: 'MY', t: 'Buy today\'s hint ($5).' },
+      { s: 'AM', t: 'Beach: [Lucky 8] option, +$777. Then buy coffee at the pink bakery.' },
+      { s: 'PM', t: 'Mall: Cassie date 1. Needs Buff 4, Suave 3, $160.', n: 'Elle won\'t mind being skipped today.' },
+      { s: 'DATE', t: 'Cassie 1 answers by position.', c: ['3rd (Buff 2)', '2nd', '3rd', '2nd ($160)', '2nd (Buff 5)', '2nd', '3rd (pay)'], n: 'If positions don\'t line up: take Buff 2, Buff 5, Suave 2, Suave 4, Buff 3. Paying only costs $60.' },
+      { s: 'DATE', t: 'Skip the [Buff 7] option. Dark karma risk.', tg: ['avoid'] },
+      { s: 'DATE', t: 'Cassie 1 secret.', tg: ['secret'], h: 'Bring up the shoplifting.' },
+      { s: 'DATE', t: 'Cassie 1 photo.', tg: ['photo'], h: 'Blue sign on the left.' },
+      { s: 'EV', t: 'Arcade: Mio date 1. Needs Suave 4, Tech 6.', n: 'Bonnibel won\'t mind being skipped today.' },
+      { s: 'DATE', t: 'Mio 1: take [Tech 2], [Tech 4], [Tech 4], [Suave 4].', c: ['Tech 2', 'Tech 4', 'Tech 4', 'Suave 4'] },
+      { s: 'DATE', t: 'Mio 1 secret: the [Tech 8] option.', tg: ['secret'], h: 'Asking about her ping, the "prove you\'re a real gamer" line.' },
+      { s: 'DATE', t: 'Mio 1: skip the question that costs hearts.', tg: ['avoid'], h: 'The "three words to describe yourself" question.' },
+      { s: 'DATE', t: 'Mio 1 photo.', tg: ['photo'], h: 'Speaker on the dance machine.' },
+      { s: 'NT', t: 'Suave.' }
+    ]},
+    { d: 'Jul 5', need: '11 / 12 / 10 / 9 / 8 · $693', steps: [
+      { s: 'PH', t: 'Move Bonnibel to the 5th and Elle to the 6th.' },
+      { s: 'MY', t: 'Buy today\'s hint ($10).' },
+      { s: 'AM', t: 'Arcade: unplug the guy\'s game. +$1,000, +1 Tech.' },
+      { s: 'PM', t: 'Park: Eli date 1 (side date).', a: [] },
+      { s: 'EV', t: 'Cafe: Bonnibel date 1. Take the [Suave 10] option.' },
+      { s: 'NT', t: 'Suave.' }
+    ]},
+    { d: 'Jul 6', need: '11 / 13 / 15 / 9 / 8', steps: [
+      { s: 'MY', t: 'Buy today\'s hint ($25).' },
+      { s: 'AM', t: 'Cafe event: +1 all stats.' },
+      { s: 'PM', t: 'Elle\'s house: Elle date 1. Needs Suave 13. Don\'t go via the Hospital.' },
+      { s: 'DATE', t: 'Elle 1: take each Suave option. Ask all three questions.', c: ['Suave 7', 'Suave 11', 'Suave 15', 'Suave 16'] },
+      { s: 'DATE', t: 'Elle 1 secret.', tg: ['secret'], h: 'Ask whether her brother overdoes the "protect Elle" thing.' },
+      { s: 'DATE', t: 'Elle 1 photo.', tg: ['photo'], h: 'White fence in the background.' },
+      { s: 'EV', t: 'Home: Quill date 1. Needs Lucky 10. Take the [Lucky 10] option.' },
+      { s: 'DATE', t: 'Quill 1 secret.', tg: ['secret'], h: 'Scratch her ear.' },
+      { s: 'DATE', t: 'Quill 1: skip the option that gives hearts but blocks A+.', tg: ['avoid'], h: '"No no, I\'m just borrowing it."' },
+      { s: 'DATE', t: 'Quill 1 photo.', tg: ['photo'], h: 'In the mirror.' },
+      { s: 'NT', t: 'Buff.' }
+    ]},
+    { d: 'Jul 7', need: '14 / 14 / 20 / 11 / 11', steps: [
+      { s: 'MY', t: 'Buy today\'s hint ($40).' },
+      { s: 'AM', t: 'Town (meet Fumi).' },
+      { s: 'PM', t: 'Park: [Suave 11] option, +1 Suave. Pizzeria: +1 Mot, +1 Tech.' },
+      { s: 'EV', t: 'Town: meet Alpha. Take [Suave 12] and accept her date.' },
+      { s: 'NT', t: 'Buff.' }
+    ]},
+    { d: 'Jul 8', need: '14 / 14 / 22 / 11 / 15', steps: [
+      { s: 'PH', t: 'Accept Iro. Accept Mio.' },
+      { s: 'MY', t: 'Buy today\'s hint ($75).' },
+      { s: 'AM', t: 'Mountain: [Mot 12], then [Buff 14] (+1 Mot, +1 Buff). Skip [Buff 12].' },
+      { s: 'PM', t: 'Arcade with Iro: go along with everything, then [Buff 3].' },
+      { s: 'EV', t: 'Arcade with Mio: [Suave 15], then [Buff 15].' },
+      { s: 'NT', t: 'Tech, Lucky.' }
+    ]}
+  ]
+},
+{
+  id: 'w2', name: 'Run 1 · Week 2', short: 'Hard · Jul 9–16',
+  days: [
+    { d: 'Jul 9', need: '18 / 16 / 22 / 13 / 20 · $1.49k', steps: [
+      { s: 'PH', t: 'Accept Cassie, Elle and Quill. Reply yes to each.' },
+      { s: 'MY', t: 'Buy today\'s hint ($100).' },
+      { s: 'AM', t: 'Cafe: Iro date 2. Needs $100, Mot 15, Suave 14, Buff 15.' },
+      { s: 'DATE', t: 'Iro 2: [Mot 14], [$100], then [Mot 16] later.', c: ['Mot 14', '$100', 'Mot 16'] },
+      { s: 'DATE', t: 'Iro 2: skip two replies that cost hearts.', tg: ['avoid'], h: '"Fun night?" and "Not cool!"' },
+      { s: 'DATE', t: 'Iro 2 secret: [Suave 14], then [Buff 15].', tg: ['secret'], h: 'The Buff one is "Yup. I hear ya."' },
+      { s: 'DATE', t: 'Iro 2 photo.', tg: ['photo'], h: 'Cafe sign by the umbrella.' },
+      { s: 'PM', t: 'Beach: Mio date 2. Needs Suave 15, Tech 15.' },
+      { s: 'DATE', t: 'Mio 2: [Suave 15], [Tech 13], [Tech 16].', c: ['Suave 15', 'Tech 13', 'Tech 16'], a: ['prodamon'], n: 'Tech 13 is the raid question. Gotta Capture should pop on this date.' },
+      { s: 'SIDE', t: 'Save, take the [$700] option for its achievement, then reload to keep the money.', tg: ['side'] },
+      { s: 'DATE', t: 'Never take the option that throws something away. Fatal.', tg: ['avoid'], h: 'Throwing the keys.' },
+      { s: 'DATE', t: 'Mio 2 secret.', tg: ['secret'], h: 'The "Yeah, I promise" reply.' },
+      { s: 'DATE', t: 'Mio 2 photo.', tg: ['photo'], h: 'Over the city, after Lotus leaves.' },
+      { s: 'EV', t: 'Cafe: Cassie date 2. Needs $20, Suave 20, Buff 17.' },
+      { s: 'DATE', t: 'Cassie 2: [$20], [Suave 20], [Suave 18].', c: ['$20', 'Suave 20', 'Suave 18'] },
+      { s: 'DATE', t: 'Cassie 2: when you go behind the counter, take only the one thing. Don\'t steal.', tg: ['avoid'], h: 'Take the key only.' },
+      { s: 'DATE', t: 'Cassie 2 secret: listen in when she talks privately.', tg: ['secret'] },
+      { s: 'DATE', t: 'Cassie 2: [Buff 17], then go in.' },
+      { s: 'DATE', t: 'Cassie 2: skip the rude flirts and any dark option.', tg: ['avoid'], h: '"Kinky" and the "worst at flirting" line.' },
+      { s: 'DATE', t: 'Cassie 2 photo.', tg: ['photo'], h: 'Flower vase, right side of the counter.' },
+      { s: 'NT', t: 'Lucky ×2.' }
+    ]},
+    { d: 'Jul 10', need: '21 / 18 / 26 / 17 / 22 · $563', steps: [
+      { s: 'PH', t: 'Accept Bonnibel. Accept Eli.' },
+      { s: 'MY', t: 'Buy today\'s hint ($150).' },
+      { s: 'AM', t: 'Park with Bonnibel: [Suave 18], [Suave 20], [Mot 15].', c: ['Suave 18', 'Suave 20', 'Mot 15'] },
+      { s: 'PM', t: 'Cafe: Lotus. [Mot 17], then the three flirting tips, then [Mot 15]. +2 all stats.', h: 'Tips: flirt back, double entendre, ask for her number.' },
+      { s: 'EV', t: 'Home: Quill date 2. Needs Suave 24, Lucky 16.' },
+      { s: 'DATE', t: 'Quill 2: [Lucky 16], [Suave 20], then [Suave 25] after the secret.', c: ['Lucky 16', 'Suave 20', 'Suave 25'] },
+      { s: 'DATE', t: 'Quill 2 secret.', tg: ['secret'], h: 'Ask what the most dangerous thing she knows is.' },
+      { s: 'DATE', t: 'Quill 2: don\'t give away where she is. Scaring her off ends it.', tg: ['avoid'] },
+      { s: 'DATE', t: 'Quill 2 photo.', tg: ['photo'], h: 'On top of Sock.' },
+      { s: 'NT', t: 'Buff, Model.' }
+    ]},
+    { d: 'Jul 11', need: '27 / 20 / 32 / 20 / 26 · $5.40k', steps: [
+      { s: 'PH', t: 'Accept Alpha.' },
+      { s: 'MY', t: 'Buy today\'s hint ($222).' },
+      { s: 'AM', t: 'Home: Bonnibel date 2. [Suave 25], [Mot 17].', c: ['Suave 25', 'Mot 17'] },
+      { s: 'PM', t: 'Cafe: Elle date 2. Needs Suave 31, Buff 17.' },
+      { s: 'DATE', t: 'Elle 2: tell her about your dream. Needed for her 5th secret on Jul 29.', tg: ['secret'], h: 'The goddesses dream ("Dies Irae").' },
+      { s: 'DATE', t: 'Elle 2: [Suave 15], [Suave 20], [Suave 25], [Buff 17].', c: ['Suave 15', 'Suave 20', 'Suave 25', 'Buff 17'], n: 'The $500 option is optional.' },
+      { s: 'DATE', t: 'Elle 2 secret: the [Suave 35] question.', tg: ['secret'] },
+      { s: 'SIDE', t: 'Marshmallow game: save, win (six) for the achievement, reload.', tg: ['side'], a: ['marsh'] },
+      { s: 'DATE', t: 'Then lose on purpose at four. Most hearts.' },
+      { s: 'DATE', t: 'Elle 2 photo.', tg: ['photo'], h: 'Flowers, right of the umbrella.' },
+      { s: 'EV', t: 'Mall: Eli date 2. The money option pays +$5,000.' },
+      { s: 'NT', t: 'Lucky, Model.' }
+    ]},
+    { d: 'Jul 12', need: '33 / 23 / 42 / 22 / 27 · $14.3k', steps: [
+      { s: 'MY', t: 'Buy today\'s hint ($444).' },
+      { s: 'AM', t: 'Hospital: take the pill. +3 Suave.' },
+      { s: 'PM', t: 'Mall: +1 Lucky, +$999.' },
+      { s: 'EV', t: 'Home: Alpha date 1. Needs Suave 34, Mot 20, Tech 15, Buff 15, Lucky 20. Take every stat option.', c: ['Suave 30', 'Suave 35', 'Tech 15', 'Mot 20', 'Buff 15', 'Lucky 20'] },
+      { s: 'NT', t: 'Buff, Model.' }
+    ]},
+    { d: 'Jul 13', need: '35 / 25 / 49 / 26 / 31 · $19.3k', steps: [
+      { s: 'MY', t: 'Buy today\'s hint ($666).' },
+      { s: 'AM', t: 'Pizzeria: magic pizza. +3 Buff.' },
+      { s: 'PM', t: 'Park: practice lines on the pigeons. +4 Suave.', a: ['suave'] },
+      { s: 'EV', t: 'Town: bump hips, then the Suave options.', c: ['Bump', 'Suave 36', 'Suave 39'] },
+      { s: 'NT', t: 'Lucky, Model.' }
+    ]},
+    { d: 'Jul 14', need: '37 / 25 / 56 / 28 / 34 · $23.6k', steps: [
+      { s: 'MY', t: 'Buy today\'s hint ($999).' },
+      { s: 'AM', t: 'Beach: swim. +3 Buff.' },
+      { s: 'PM', t: 'Park with Mio: the [$5,000] option (you get it back), then [Suave 40].' },
+      { s: 'EV', t: 'Winery: walk up slowly and quietly. +1 Mot, +1 Lucky.' },
+      { s: 'NT', t: 'Model ×2.' }
+    ]},
+    { d: 'Jul 15', need: '38 / 26 / 58 / 29 / 37 · $32.6k', steps: [
+      { s: 'SAVE', t: 'Save in a spare slot before anything today. Two death side trips start here.', tg: ['side'] },
+      { s: 'SIDE', t: 'Quill side trip: from that save, cancel Quill\'s morning call and play on to Jul 18. On Jul 18 morning, go Home but turn down the +5 Lucky.', tg: ['side'], a: ['quilldies'], n: 'Guides are vague on Jul 18; she dies when you go in without the Lucky. Rarest achievement (about 2%). Reload the Jul 15 save after.' },
+      { s: 'SIDE', t: 'Mio side trip: from that save, go to the Arcade in the evening and fail the Tech check.', tg: ['side'], a: ['miodies'], h: 'Don\'t use the Tech option; say "I understood like half those words."', n: 'Reload the Jul 15 save after.' },
+      { s: 'MY', t: 'Buy today\'s hint ($1,234).' },
+      { s: 'AM', t: 'Take Quill\'s call and order food (free). Then Cafe: Lotus lesson, any answers. +2 all.' },
+      { s: 'PM', t: 'Accept Alpha. Beach: [Tech 22], fix the console. +3 Tech.' },
+      { s: 'EV', t: 'Accept Mio\'s date for the 16th. Fancy Hotel: Alpha date 2. Needs Mot 27, Suave 40.', c: ['Mot 27', 'Suave 40'] },
+      { s: 'NT', t: 'Model ×2.' }
+    ]},
+    { d: 'Jul 16', need: '43 / 31 / 61 / 31 / 39 · $41.4k', steps: [
+      { s: 'MY', t: 'Buy today\'s hint ($1,776).' },
+      { s: 'AM', t: 'Turn Iro down (she moves to tomorrow). Town: the scarf line. +5 Suave.' },
+      { s: 'PM', t: 'Winery: Mio date 3. Needs Tech 27, Suave 50, Mot 10.' },
+      { s: 'DATE', t: 'Mio 3: [Tech 27], [Suave 50], [Mot 10]. The secret follows.', c: ['Tech 27', 'Suave 50', 'Mot 10'], tg: ['secret'] },
+      { s: 'DATE', t: 'Mio 3 photo.', tg: ['photo'], h: 'Umbrella on a table in the background.' },
+      { s: 'EV', t: 'Hospital: [Mot 26].' },
+      { s: 'NT', t: 'Model ×2.' }
+    ]}
+  ]
+},
+{
+  id: 'w3', name: 'Run 1 · Week 3', short: 'Hard · Jul 17–24',
+  days: [
+    { d: 'Jul 17', need: '48 / 32 / 67 / 31 / 39 · $49.6k', steps: [
+      { s: 'MY', t: 'Buy today\'s hint.' },
+      { s: 'PH', t: 'Accept Iro.' },
+      { s: 'SIDE', t: 'Iro side trip: save, go to the Beach in the morning and pick the reluctant reply. Reload after.', tg: ['side'], a: ['irodies'], h: '"Sigh, I guess so."', n: 'One guide flagged this as buggy in 2022. If nothing pops, move on.' },
+      { s: 'AM', t: 'Beach: [Mot 20].' },
+      { s: 'PH', t: 'Accept Bonnibel for the 18th.' },
+      { s: 'PM', t: 'Beach: Iro date 3. Needs Mot 25, Suave 50, Buff 33.' },
+      { s: 'DATE', t: 'Iro 3: stat options in order.', c: ['Mot 25', 'Suave 40', 'Suave 50', 'Buff 21', 'Suave 30', 'Buff 33'] },
+      { s: 'DATE', t: 'Iro 3: don\'t flirt with or snap at Cassie during this date.', tg: ['avoid'] },
+      { s: 'DATE', t: 'Iro 3 secret: comes from one line partway through.', tg: ['secret'], h: 'The "It made an impression" line.' },
+      { s: 'DATE', t: 'Iro 3 photo.', tg: ['photo'], h: 'In the clouds, middle of the screen.' },
+      { s: 'EV', t: 'Police Station: Fumi 1. Take [Suave 54].', n: 'No dark karma here makes Fumi your ally later.' },
+      { s: 'NT', t: 'Model ×2.', a: ['mot'] }
+    ]},
+    { d: 'Jul 18', need: '56 / 32 / 71 / 31 / 44 · $58.6k', steps: [
+      { s: 'MY', t: 'Buy today\'s hint ($2,222).' },
+      { s: 'AM', t: 'Home: say yes. +5 Lucky.' },
+      { s: 'PM', t: 'Turn Quill down (she reschedules). Downtown: take the chip and eat it.', a: ['chip'] },
+      { s: 'EV', t: 'Bakery: Bonnibel date 3. Take the kiss option. Don\'t leave.', tg: ['avoid'] },
+      { s: 'NT', t: 'Model ×2.' }
+    ]},
+    { d: 'Jul 19', need: '57 / 32 / 71 / 36 / 44 · $66.4k', steps: [
+      { s: 'MY', t: 'Buy today\'s hint ($3,141).' },
+      { s: 'PH', t: 'Accept Cassie. Later, accept Elle.' },
+      { s: 'AM', t: 'Park: clean the bench. +1 Mot.' },
+      { s: 'PM', t: 'Arcade: [$25] games. +3 Tech.' },
+      { s: 'EV', t: 'Restaurant: Cassie date 3. Needs $4,425, Buff 34.' },
+      { s: 'DATE', t: 'Cassie 3: [$4000] for the wine.', a: ['wine'] },
+      { s: 'DATE', t: 'Cassie 3: then the kind reply, then turn down her idea. Anything else makes her walk out later.', tg: ['avoid'], h: 'Kind reply: "I want to impress you" or "The company does." Then: "No. We\'re not doing that."' },
+      { s: 'DATE', t: 'Cassie 3: [Buff 32], then [Buff 35].', c: ['Buff 32', 'Buff 35'] },
+      { s: 'DATE', t: 'Cassie 3 secret: tell her she can talk to you, then any answer.', tg: ['secret'] },
+      { s: 'DATE', t: 'Cassie 3: pay the [$425] bill.' },
+      { s: 'DATE', t: 'Cassie 3 photo.', tg: ['photo'], h: 'On the table to your right.' },
+      { s: 'NT', t: 'Model ×2.' }
+    ]},
+    { d: 'Jul 20', need: '58 / 35 / 72 / 36 / 46 · $69.2k', steps: [
+      { s: 'MY', t: 'Buy today\'s hint ($5,678).' },
+      { s: 'AM', t: 'Beach: anything except the hostile line about Iro.', tg: ['avoid'], h: '"Stay away from Iro."' },
+      { s: 'PM', t: 'Mall: donate [$500] at the charity kiosk. +3 all.' },
+      { s: 'EV', t: 'Winery: Elle date 3. Needs $100, Suave 60, Mot 35. Can\'t be moved.' },
+      { s: 'DATE', t: 'Elle 3: tip [$100], then the stat options.', c: ['$100', 'Mot 35', 'Suave 60', 'Suave 50'] },
+      { s: 'DATE', t: 'Elle 3 secret: costs hearts, which come back.', tg: ['secret'], h: '"...Things aren\'t good with your brother, are they?"' },
+      { s: 'DATE', t: 'Elle 3 photo.', tg: ['photo'], h: 'The table on the far left.' },
+      { s: 'NT', t: 'Model ×2.' }
+    ]},
+    { d: 'Jul 21', need: '65 / 38 / 77 / 40 / 49 · $66.5k', steps: [
+      { s: 'MY', t: 'Buy today\'s hint ($6,300).' },
+      { s: 'AM', t: 'Cafe: the motivational speech. +3 Mot.' },
+      { s: 'PH', t: 'Accept Quill for the 21st.' },
+      { s: 'PM', t: 'Bakery: [Suave 30].' },
+      { s: 'EV', t: 'Home: Quill date 3. Needs Mot 29, Lucky 30, Buff 30.' },
+      { s: 'DATE', t: 'Quill 3: stat options in order. The secret comes after the scene.', c: ['Mot 28', 'Lucky 30', 'Mot 30'], tg: ['secret'] },
+      { s: 'DATE', t: 'Quill 3 photo.', tg: ['photo'], h: 'The picture on the bed, after she mentions "a person."' },
+      { s: 'NT', t: 'Model ×2.' }
+    ]},
+    { d: 'Jul 22', need: '71 / 38 / 78 / 41 / 50 · $76.5k', steps: [
+      { s: 'MY', t: 'Buy today\'s hint ($7,531).' },
+      { s: 'PH', t: 'Accept Elle, Iro and Cassie.' },
+      { s: 'AM', t: 'Home: go along with it, then [Buff 35]. +3 Buff, +$10,000.', a: ['buff'] },
+      { s: 'PM', t: 'Elle\'s house: Elle date 4. Needs Mot 39, Suave 60.' },
+      { s: 'DATE', t: 'Elle 4: [Mot 40], then [Suave 60].', c: ['Mot 40', 'Suave 60'] },
+      { s: 'DATE', t: 'Elle 4 secret: the one option that looks around her room. Skip the kiss and the other search.', tg: ['secret'], h: '"Check the papers in her room."' },
+      { s: 'DATE', t: 'Elle 4 photo: shows up mid-date.', tg: ['photo'] },
+      { s: 'EV', t: 'Restaurant: Iro date 4. Needs Suave 60.' },
+      { s: 'DATE', t: 'Iro 4, before dinner: be polite, be honest, go along.', c: ['Polite', 'Suave 50', 'Honest', 'Agree'], h: 'Act like a respectable civilian. [Suave 50] about Fumi. Admit you know Cassie ("Yes, I know them"). Say "...Yes", then name him as her father. Agree to come along; refusing gets you arrested.' },
+      { s: 'DATE', t: 'Iro 4 photo.', tg: ['photo'], h: 'Middle of the screen.' },
+      { s: 'DATE', t: 'Iro 4, dinner: [Suave 60].' },
+      { s: 'DATE', t: 'Iro 4 secret: the line that blames someone else. Not the breakup line.', tg: ['secret'], h: 'Secret: "Your father forbid me." The breakup option is a game over on the newer guide.' },
+      { s: 'NT', t: 'Model ×2. Cash should pass $100,000 tonight.', a: ['sixfig'] }
+    ]},
+    { d: 'Jul 23', need: '74 / 38 / 83 / 41 / 53 · $89.0k', steps: [
+      { s: 'MY', t: 'Buy today\'s hint ($7,777, refunded).' },
+      { s: 'SIDE', t: 'Elle side trip: save, go to the Park, take [Suave 65]. Reload after.', tg: ['side'], a: ['elledies'] },
+      { s: 'AM', t: 'Park: [Suave 60].' },
+      { s: 'PM', t: 'Cafe: Lotus. [Mot 25], [Mot 40], the three tips, then anything. +3 all.', c: ['Mot 25', 'Mot 40', 'Tips', 'Any'], h: 'Tips: intro, help, number.' },
+      { s: 'EV', t: 'Read Mio\'s texts first (needed for tonight). Winery: Cassie date 4. Needs $250, Suave 62, Buff 41, Mot 42.' },
+      { s: 'DATE', t: 'Cassie 4: stat options in order.', c: ['Suave 60', 'Mot 38', 'Mot 43', 'Suave 62', 'Suave 64'] },
+      { s: 'DATE', t: 'Cassie 4 secret: the comforting action.', tg: ['secret'], h: '"(Hold Cassie)"' },
+      { s: 'DATE', t: 'Cassie 4: [$250], [Buff 39], then the fight stat options.', c: ['$250', 'Buff 39', 'Buff 41', 'Buff 43', 'Buff 45'] },
+      { s: 'DATE', t: 'Cassie 4: go along with joining the group. Refusing puts you on a doomed path.', tg: ['avoid'] },
+      { s: 'DATE', t: 'Cassie 4 photo.', tg: ['photo'], h: 'In the grapevine on the left, after the scene change.' },
+      { s: 'NT', t: 'Mio\'s livestream: accept it. Donate at least $2,500 in total to win.', n: 'Also [Suave 60] and [Tech 33]; the Tech one helps on her last date.' },
+      { s: 'SIDE', t: 'Save, then donate big ($5,000 option, over $6,000 total) for Make It Rain. Reload after.', tg: ['side'], a: ['rain'] }
+    ]},
+    { d: 'Jul 24', need: '81 / 42 / 97 / 44 / 61 · $91.1k', steps: [
+      { s: 'MY', t: 'Buy today\'s hint ($8,675).' },
+      { s: 'AM', t: 'Mall: Peanut cameo. Take the 1st two options.' },
+      { s: 'SIDE', t: 'Save, take the 3rd option at the second prompt for Awkward Treat-ment. Harmless, but reload if you like.', tg: ['side'], a: ['awkward'] },
+      { s: 'SIDE', t: 'Cassie side trip: save, go to the Pizzeria, take the eager "let\'s eat" option. Reload after.', tg: ['side'], a: ['cassdies'] },
+      { s: 'PM', t: 'Pizzeria: pay $5,000 or take [Buff 46]. Same result.' },
+      { s: 'EV', t: 'Love Hotel: Fumi 2. Agree to team up, then [Suave 70].', a: ['fumi', 'lovemachine'], h: '"Agreed. Let\'s get these dirtbags."', n: 'Last side date. Love Machine should pop around here.' },
+      { s: 'NT', t: 'Model ×2.' }
+    ]}
+  ]
+},
+{
+  id: 'end', name: 'Run 1 · Endgame', short: 'Hard · Jul 25–31',
+  intro: 'One date a day now, plus a night action. Keep karma clean.',
+  days: [
+    { d: 'Jul 25', steps: [
+      { s: 'MY', t: 'Buy today\'s hint ($10,000).' },
+      { s: 'PH', t: 'Accept Mio.' },
+      { s: 'AM', t: 'Beach: swim. +5 Buff.' },
+      { s: 'PM', t: 'Mall: [Buff 50], then [Suave 70].' },
+      { s: 'EV', t: 'Mio date 4. Needs Mot 44, Tech 34, Suave 60.' },
+      { s: 'DATE', t: 'Mio 4 standoff: 1st or 2nd option. Never the 3rd, never a Buff reply. Game over.', c: ['1st or 2nd'], tg: ['avoid'] },
+      { s: 'DATE', t: 'Mio 4: [Tech 33], [Tech 35]. Answer the phone even though it costs hearts.', c: ['Tech 33', 'Tech 35', 'Answer phone'] },
+      { s: 'DATE', t: 'Mio 4: [Mot 40], then the three gentle replies, then [Suave 60].', c: ['Mot 40', 'Gentle ×3', 'Suave 60'], h: '"Don\'t speak", "I\'m sorry", "I know how you feel."' },
+      { s: 'DATE', t: 'Mio 4 photo.', tg: ['photo'], h: 'On the umbrella.' },
+      { s: 'DATE', t: 'Mio 4 secret: hug her, then promise.', tg: ['secret'] },
+      { s: 'DATE', t: 'Mio 4: [Mot 45] to finish.' },
+      { s: 'NT', t: 'Model ×2.' }
+    ]},
+    { d: 'Jul 26', steps: [
+      { s: 'MY', t: 'Hear today\'s hint (free). The last one.', a: ['mystic'] },
+      { s: 'AM', t: 'Town: four prompts, answer anything.' },
+      { s: 'PM', t: 'The meeting: [Buff 50], turn down the money, [Suave 70].', a: ['impress'], n: 'The burn-the-money option is flavor only.' },
+      { s: 'EV', t: 'Quill date 4. Needs Lucky 37, Mot 50.' },
+      { s: 'DATE', t: 'Quill 4 by position. The 3rd option at the second prompt is a game over.', c: ['3rd', '2nd', '3rd', 'Lucky 37', '2nd', '2nd (Mot 50)', '1st', '2nd'], n: 'Positions from one guide. Other guide: skip the first two options at the start (they cost hearts); patting her head is the only good one.' },
+      { s: 'DATE', t: 'Quill 4 secret: the [Mot 50] option.', tg: ['secret'] },
+      { s: 'DATE', t: 'Quill 4 photo.', tg: ['photo'], h: 'On her ears.' },
+      { s: 'NT', t: 'Model ×2.' }
+    ]},
+    { d: 'Jul 27', need: 'Suave 77, Tech 35, Lucky 38', steps: [
+      { s: 'AM', t: 'Mio date 5.' },
+      { s: 'DATE', t: 'Mio 5 opening: [Suave 75], anything, [Tech 35], then yes and no.', c: ['Suave 75', 'Any', 'Tech 35', 'Yes', 'No'], h: '"Yeah, I won the auction" and "No, of course not."' },
+      { s: 'DATE', t: 'Mio 5 photo.', tg: ['photo'], h: 'On her monitors.' },
+      { s: 'DATE', t: 'Mio 5 secret.', tg: ['secret'], a: ['miosec'], h: 'The fresh-start line about making out in the Arcade.' },
+      { s: 'DATE', t: 'Mio 5: [Lucky 38], go early, call Fumi, [Suave 77], [Suave 79], 2nd option at the last prompt.', c: ['Lucky 38', 'Go early', 'Call Fumi', 'Suave 77', 'Suave 79', '2nd'] },
+      { s: 'NT', t: 'Night action (Model).' }
+    ]},
+    { d: 'Jul 28', need: 'Mot 51, Buff 50', steps: [
+      { s: 'AM', t: 'Iro date 5.' },
+      { s: 'DATE', t: 'Iro 5: [Mot 49], then keep picking the supportive replies.', c: ['Mot 49', 'Supportive'] },
+      { s: 'DATE', t: 'Iro 5: [Buff 50].', a: ['painkiller'], n: 'Pain Killer should pop here.' },
+      { s: 'DATE', t: 'Iro 5 photo.', tg: ['photo'], h: 'On the bike muffler.' },
+      { s: 'DATE', t: 'Iro 5 secret: [Mot 51], then keep asking for the rest.', tg: ['secret'], a: ['irosec'] },
+      { s: 'DATE', t: 'Iro 5: [Mot 55], [Mot 55], [Mot 57], kiss, promise.', c: ['Mot 55', 'Mot 55', 'Mot 57', 'Kiss', 'Promise'] },
+      { s: 'NT', t: 'Night action (Model).' }
+    ]},
+    { d: 'Jul 29', need: 'Buff 54, Suave 79, Mot 59', steps: [
+      { s: 'AM', t: 'Elle date 5. Keep the date going despite the weather.' },
+      { s: 'DATE', t: 'Elle 5: [Buff 54], [Suave 79], take the intimate option, [Mot 59].', c: ['Buff 54', 'Suave 79', 'Intimate', 'Mot 59'] },
+      { s: 'DATE', t: 'Elle 5 photo.', tg: ['photo'], h: 'In the tree outside your house, after the call.' },
+      { s: 'DATE', t: 'Elle 5 secret: only works if you told her the dream on Jul 11.', tg: ['secret'], a: ['ellesec', 'admirabelle'], h: 'The Latin line, "Solvet saeclum in favilla." Then "I love you too."' }
+    ]},
+    { d: 'Jul 30', need: 'Buff 55', steps: [
+      { s: 'AM', t: 'Cassie date 5.' },
+      { s: 'DATE', t: 'Cassie 5: [Buff 50]. Ask about the 2nd and 3rd things in the room (the 1st does nothing).', c: ['Buff 50', '2nd thing', '3rd thing'] },
+      { s: 'DATE', t: 'Cassie 5 photo.', tg: ['photo'], h: 'In her window.' },
+      { s: 'DATE', t: 'Cassie 5 secret: [Buff 56].', tg: ['secret'], a: ['cassec', 'lil'] },
+      { s: 'DATE', t: 'Cassie 5: rub her shoulders, call Fumi, then anything.', c: ['Shoulders', 'Call Fumi', 'Any'] }
+    ]},
+    { d: 'Jul 31', steps: [
+      { s: 'AM', t: 'Quill date 5.' },
+      { s: 'DATE', t: 'Quill 5 secret + photo: one question about her friend.', tg: ['secret', 'photo'], a: ['quillsec'], h: 'Ask whether her friend was looking for other girls to save. Photo is in the background.' },
+      { s: 'DATE', t: 'Quill 5 A+: one more question about her friend, then the 2nd option at the end.', h: '"Did your friend give you warm feelings?", then "This remains the weirdest month of my life."' },
+      { s: 'SAVE', t: 'Save before the afternoon. Keep this save.' },
+      { s: 'PM', t: 'Final confrontation: stat options in order.', c: ['Mot 60', 'Mot 65', 'Suave 80', 'Buff 55', 'Tech 36'] },
+      { s: 'PM', t: 'Final choice: 1st option, then anything, then the 3rd.', c: ['1st', 'Any', '3rd'], h: 'The 1st is "Save him."' },
+      { s: 'PM', t: 'Go to the airport. Ultimate ending.', a: ['summa', 'light', 'hard'] },
+      { s: 'SIDE', t: 'Chill Villain: load the Jul 31 save and try a different option at the final choice.', tg: ['side'], a: ['chill'], n: 'No guide pins the exact option. If it won\'t come, try again on the Run 2 finale.' }
+    ]}
+  ]
+},
+{
+  id: 'r2', name: 'Run 2 · Normal', short: 'Dark Karma ending',
+  intro: 'Goal: finish with more Dark Karma than Light. Missing or botching a girl\'s date can still end the game, so keep dating everyone.',
+  days: [
+    { d: 'Setup', steps: [
+      { s: 'SET', t: 'New Game, pick Normal.' },
+      { s: 'TIP', t: 'Use Skip for text you\'ve read. This run is about the ending, not the extras.' },
+      { s: 'TIP', t: 'Follow the Run 1 days for the schedule and dates. Normal mode checks are lower, so the stat targets are easy.' }
+    ]},
+    { d: 'All month', steps: [
+      { s: 'TIP', t: 'Whenever a dark-karma option shows up, take it. Run 1 marked several of them as ones to avoid.' },
+      { s: 'TIP', t: 'Mystic\'s hints often name a dark way to get a secret. Use those instead of the light way.' },
+      { s: 'TIP', t: 'At the final choice, don\'t pick the 1st option.' },
+      { s: 'PM', t: 'Finish the story with more Dark than Light Karma.', a: ['dark', 'normal'] },
+      { s: 'SIDE', t: 'If Chill Villain is still missing, save before the final choice and try each option.', tg: ['side'], a: ['chill'] }
+    ]}
+  ]
+},
+{
+  id: 'r3', name: 'Run 3 · Easy', short: 'Easy finish + Tech/Lucky 50',
+  intro: 'Run 1 tops out around Tech 42 and Lucky 44, so those two stat achievements come here.',
+  days: [
+    { d: 'Setup', steps: [
+      { s: 'SET', t: 'New Game, pick Easy.' },
+      { s: 'TIP', t: 'Follow the Run 1 days again, but spend spare night actions on Tech and Lucky.' }
+    ]},
+    { d: 'All month', steps: [
+      { s: 'NT', t: 'Raise Tech to 50.', a: ['tech'] },
+      { s: 'NT', t: 'Raise Lucky to 50.', a: ['luck'] },
+      { s: 'TIP', t: 'Grab any side trip you missed on Run 1. Steam achievements stay unlocked across runs.' },
+      { s: 'PM', t: 'Finish the story on Easy (any ending).', a: ['easy'] }
+    ]}
+  ]
+}
+];
+
+// Achievements. "a" keys come from steps above; "auto" stat ones fire on Run 1.
+var ACH = [
+  { k: 'summa', n: 'Summa Cum Laude', w: 'Run 1, Jul 31 (all 25 secrets, no Dark Karma, final choice 1st option).' },
+  { k: 'light', n: 'Wreathed In Light', w: 'Run 1 ending.' },
+  { k: 'dark', n: 'The Shadow\'s Embrace', w: 'Run 2 ending.' },
+  { k: 'hard', n: 'Try Hard', w: 'Run 1 on Hard.' },
+  { k: 'normal', n: 'Normal Is My Middle Name', w: 'Run 2 on Normal.' },
+  { k: 'easy', n: 'Easy Peezy Lemon Squeezy', w: 'Run 3 on Easy.' },
+  { k: 'irosec', n: 'Slippery When Wet', w: 'All 5 Iro secrets (last one Jul 28).' },
+  { k: 'cassec', n: 'When The Moon Hits Your Eye', w: 'All 5 Cassie secrets (last one Jul 30).' },
+  { k: 'miosec', n: 'A Winner Is You', w: 'All 5 Mio secrets (last one Jul 27).' },
+  { k: 'ellesec', n: 'Int-Elle Gathering', w: 'All 5 Elle secrets (last one Jul 29).' },
+  { k: 'quillsec', n: 'The Cat\'s Meow', w: 'All 5 Quill secrets (last one Jul 31).' },
+  { k: 'speedrun', n: 'Speed Run!', w: 'Prologue, 3rd option. See Before you start.' },
+  { k: 'lotus', n: 'Lotus Bud', w: 'Jul 3 evening, Cafe.' },
+  { k: 'prodamon', n: 'Gotta Capture All Of \'Em', w: 'Mio date 2, Jul 9.' },
+  { k: 'marsh', n: 'Marshm-Elle-ows', w: 'Elle date 2, Jul 11 side trip.' },
+  { k: 'chip', n: 'Not My Potatoes!', w: 'Jul 18 afternoon, Downtown.' },
+  { k: 'wine', n: 'Wine And Dine', w: 'Cassie date 3, Jul 19.' },
+  { k: 'rain', n: 'Make It Rain', w: 'Mio\'s livestream, Jul 23 side trip.' },
+  { k: 'awkward', n: 'Awkward Treat-ment', w: 'Jul 24 morning, Mall, 3rd option.' },
+  { k: 'fumi', n: 'Team Fumi', w: 'Fumi 2, Jul 24 (needs clean karma at Fumi 1 on Jul 17).' },
+  { k: 'lovemachine', n: 'Love Machine', w: 'All side dates: Eli ×2, Bonnibel ×3, Alpha ×2, Fumi ×2. Last is Jul 24.' },
+  { k: 'impress', n: 'Impressive', w: 'Jul 26 afternoon meeting.' },
+  { k: 'mystic', n: 'Mystic-al Knowledge', w: 'Every daily hint Jul 1–26.' },
+  { k: 'sixfig', n: 'Six Figures', w: '$100,000 cash. Run 1 hits it around Jul 22 night. If not, save before a night and Model until you pass it.' },
+  { k: 'painkiller', n: 'Pain Killer', w: 'Iro date 5, Jul 28.' },
+  { k: 'chill', n: 'Chill Villain', w: 'Final choice, a different option from Run 1 (exact one unconfirmed).' },
+  { k: 'admirabelle', n: 'Admirab-Elle', w: 'Comes on Elle\'s later dates on this route. Guides don\'t pin the exact choice.' },
+  { k: 'lil', n: 'Find Out What It Means To Me', w: 'Comes on Cassie\'s dates on this route. Guides don\'t pin the exact choice.' },
+  { k: 'goods', n: 'A Load Of The Goods', w: 'On a Mio date: when she tries to tempt you, act like you didn\'t notice. Most players get it on the normal route.' },
+  { k: 'irodies', n: 'Double Dare', w: 'Jul 17 side trip.' },
+  { k: 'elledies', n: 'Inconceiveab-Elle', w: 'Jul 23 side trip.' },
+  { k: 'cassdies', n: 'No Such Thing As Bad Pizza', w: 'Jul 24 side trip.' },
+  { k: 'quilldies', n: '9 Lives Down', w: 'Jul 15 side trip (play to Jul 18).' },
+  { k: 'miodies', n: 'A Shocking End', w: 'Jul 15 side trip.' },
+  { k: 'suave', n: 'Master Of Love', w: 'Suave 50. Run 1, about Jul 16.' },
+  { k: 'mot', n: 'Motivational Peaker', w: 'Motivation 50. Run 1, about Jul 18.' },
+  { k: 'buff', n: 'Pump You Up', w: 'Buff 50. Run 1, about Jul 22.' },
+  { k: 'tech', n: 'Brainiac', w: 'Tech 50. Run 3.' },
+  { k: 'luck', n: 'Fortunate Soul', w: 'Lucky 50. Run 3.' }
+];
+
+</script>
+<script>
+(function(){
+var KEY='hushhush-guide-v1';
+var SLOT={AM:['Morning','#ffbf86'],PM:['Afternoon','#f0cd6e'],EV:['Evening','#93c8ff'],NT:['Night','#b7bdc9'],PH:['Phone','#74e8ae'],MY:['Mystic','#93c8ff'],DATE:['Date','#b7bdc9'],SAVE:['Save','#f0cd6e'],SIDE:['Side trip','#ffbf86'],TIP:['Tip','#959cab'],SET:['Setup','#74e8ae']};
+var TAG={secret:['Secret','#f0cd6e'],photo:['Photo','#93c8ff'],avoid:['Avoid','#ff919a'],side:null};
+var EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+var ACHR={id:'ach',name:'Achievements',short:'All 39, ticks itself from your steps'};
+var ALL=ROUTES.concat([ACHR]);
+var ACHN={};ACH.forEach(function(a){ACHN[a.k]=a.n});
+var state={done:{},chips:{},ach:{},unlock:{},cur:'start'};
+var canSave=true;
+
+function sid(r,di,si){return r.id+'.'+di+'.'+si}
+function load(){
+  try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);merge(o)}
+    localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t');}
+  catch(e){canSave=false}
+}
+function merge(o){
+  if(!o||typeof o!=='object')throw new Error('bad');
+  state={done:o.done||{},chips:o.chips||{},ach:o.ach||{},unlock:o.unlock||{},cur:o.cur||'start'};
+  if(!ALL.some(function(r){return r.id===state.cur}))state.cur='start';
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));canSave=true}catch(e){canSave=false}
+  document.getElementById('warn').style.display=canSave?'none':'block';
+}
+function steps(r){var a=[];if(!r.days)return a;r.days.forEach(function(d,di){d.steps.forEach(function(s,si){a.push({id:sid(r,di,si),s:s,di:di})})});return a}
+function count(r){
+  if(r.id==='ach'){var n=0;ACH.forEach(function(a){if(achDone(a.k))n++});return [n,ACH.length]}
+  var st=steps(r),n=0;st.forEach(function(x){if(state.done[x.id])n++});return [n,st.length]
+}
+function routeDone(r){var c=count(r);return c[0]>=c[1]}
+function achAuto(k){
+  for(var i=0;i<ROUTES.length;i++){var st=steps(ROUTES[i]);for(var j=0;j<st.length;j++){var s=st[j];if(s.s.a&&s.s.a.indexOf(k)>=0&&state.done[s.id])return true}}
+  return false
+}
+function achDone(k){return !!state.ach[k]||achAuto(k)}
+function idx(id){for(var i=0;i<ALL.length;i++)if(ALL[i].id===id)return i;return 0}
+function cur(){return ALL[idx(state.cur)]}
+function locked(r){
+  var i=idx(r.id);
+  if(r.id==='ach'||r.id==='start'||i<=1)return false;
+  if(state.unlock[r.id])return false;
+  return !routeDone(ALL[i-1])
+}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pill(lbl,col){return '<span class="pill" style="color:'+col+'">'+esc(lbl)+'</span>'}
+
+function render(){
+  var r=cur(),c=count(r),i=idx(r.id);
+  document.getElementById('tName').textContent=r.name;
+  document.getElementById('tCount').textContent=(r.short?r.short+' · ':'')+c[0]+'/'+c[1];
+  document.getElementById('barFill').style.width=(c[1]?Math.round(100*c[0]/c[1]):0)+'%';
+  document.getElementById('prevB').disabled=i===0;
+  document.getElementById('nextR').disabled=i===ALL.length-1;
+  var h='';
+  if(locked(r)){
+    h='<div class="lock"><p>Finish <b>'+esc(ALL[i-1].name)+'</b> first. Later sections can spoil what comes before.</p><button class="btn" data-act="unlock">Unlock anyway</button></div>';
+  }else if(r.id==='ach'){
+    h='<div class="intro">Ticks itself when you tick the step that earns it. Tap a row to tick it by hand.</div><div class="day">';
+    ACH.forEach(function(a){
+      var auto=achAuto(a.k),d=auto||state.ach[a.k];
+      h+='<div class="step'+(d?' done':'')+'" data-ach="'+a.k+'"><div class="box"></div><div class="body"><div class="txt"><b>'+esc(a.n)+'</b>'+(auto?'<span class="auto">auto</span>':'')+'</div><div class="achW">'+esc(a.w)+'</div></div></div>';
+    });
+    h+='</div>';
+  }else{
+    if(r.intro)h+='<div class="intro">'+esc(r.intro)+'</div>';
+    r.days.forEach(function(d,di){
+      h+='<div class="day"><div class="dayH"><b>'+esc(d.d)+'</b>'+(d.need?'<span class="need">Need '+esc(d.need)+'</span>':'')+'</div>';
+      d.steps.forEach(function(s,si){
+        var id=sid(r,di,si),done=!!state.done[id],sl=SLOT[s.s]||['',''];
+        h+='<div class="step'+(done?' done':'')+'" data-id="'+id+'"><div class="box"></div><div class="body"><div class="lbls">';
+        if(sl[0])h+=pill(sl[0],sl[1]);
+        (s.tg||[]).forEach(function(t){if(TAG[t])h+=pill(TAG[t][0],TAG[t][1])});
+        (s.a||[]).forEach(function(k){h+=pill('★ '+ACHN[k],'#74e8ae')});
+        h+='</div><div class="txt">'+esc(s.t)+'</div>';
+        if(s.n)h+='<div class="note">'+esc(s.n)+'</div>';
+        if(s.c){
+          var x=state.chips[id]||[],nx=-1;
+          for(var k=0;k<s.c.length;k++)if(x.indexOf(k)<0){nx=k;break}
+          h+='<div class="chips">';
+          s.c.forEach(function(cc,k){h+='<button class="chip'+(x.indexOf(k)>=0?' x':'')+(k===nx&&!done?' nx':'')+'" data-chip="'+k+'">'+esc(cc)+'</button>'});
+          h+='</div>';
+        }
+        if(s.h)h+='<button class="eye" data-eye="1">'+EYE+'<span>Show wording</span></button><div class="hid" hidden>'+esc(s.h)+'</div>';
+        h+='</div></div>';
+      });
+      h+='</div>';
+    });
+    if(r.id==='start'||routeDone(r)){}
+  }
+  document.getElementById('content').innerHTML=h;
+  save();
+}
+
+function go(i,top){
+  if(i<0||i>=ALL.length)return;
+  state.cur=ALL[i].id;render();
+  if(top!==false)window.scrollTo(0,0);
+}
+function flash(el){
+  var y=el.getBoundingClientRect().top+window.pageYOffset-document.getElementById('top').offsetHeight-12;
+  window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+  el.classList.add('flash');setTimeout(function(){el.classList.remove('flash')},1400);
+}
+function nextStep(){
+  var r=cur();
+  if(r.id!=='ach'&&!locked(r)){
+    var el=document.querySelector('#content .step:not(.done)');
+    if(el){flash(el);return}
+  }
+  for(var i=idx(r.id)+1;i<ALL.length;i++){
+    var rr=ALL[i];
+    if(rr.id==='ach'){go(i);return}
+    if(!routeDone(rr)){
+      if(locked(rr))state.unlock[rr.id]=1;
+      go(i);
+      var el2=document.querySelector('#content .step:not(.done)');if(el2)setTimeout(function(){flash(el2)},60);
+      return
+    }
+  }
+}
+
+document.getElementById('content').addEventListener('click',function(e){
+  var t=e.target;
+  var eye=t.closest('[data-eye]');
+  if(eye){var hd=eye.nextElementSibling;var on=hd.hidden;hd.hidden=!on;eye.querySelector('span').textContent=on?'Hide wording':'Show wording';return}
+  if(t.closest('[data-act="unlock"]')){state.unlock[cur().id]=1;render();return}
+  var chip=t.closest('[data-chip]');
+  if(chip){
+    var row=chip.closest('.step'),id=row.getAttribute('data-id'),k=+chip.getAttribute('data-chip');
+    var x=(state.chips[id]||[]).slice(),p=x.indexOf(k);
+    if(p>=0)x.splice(p,1);else x.push(k);
+    state.chips[id]=x;
+    var r=cur(),parts=id.split('.'),s=r.days[+parts[1]].steps[+parts[2]];
+    if(x.length>=s.c.length)state.done[id]=1;
+    var y=window.pageYOffset;render();window.scrollTo(0,y);return
+  }
+  var a=t.closest('[data-ach]');
+  if(a){var key=a.getAttribute('data-ach');if(achAuto(key))return;if(state.ach[key])delete state.ach[key];else state.ach[key]=1;var y2=window.pageYOffset;render();window.scrollTo(0,y2);return}
+  var st=t.closest('.step');
+  if(st){var sid2=st.getAttribute('data-id');if(state.done[sid2])delete state.done[sid2];else state.done[sid2]=1;var y3=window.pageYOffset;render();window.scrollTo(0,y3)}
+});
+
+document.getElementById('prevB').onclick=function(){go(idx(state.cur)-1)};
+document.getElementById('nextR').onclick=function(){go(idx(state.cur)+1)};
+document.getElementById('nextB').onclick=nextStep;
+var ov=document.getElementById('ov');
+function openOv(){
+  var h='<button class="btn wide" data-o="close">&#10005; Close</button><h2>Sections</h2>';
+  ALL.forEach(function(r,i){var c=count(r);h+='<button class="rItem'+(r.id===state.cur?' cur':'')+'" data-go="'+i+'"><span><b>'+esc(r.name)+'</b><small>'+esc(r.short||'')+'</small></span><span class="cnt'+(c[0]>=c[1]?' full':'')+'">'+c[0]+'/'+c[1]+'</span></button>'});
+  h+='<h2>Backup</h2>'+
+  '<button class="btn wide" data-o="exp">Save backup file</button>'+
+  '<button class="btn wide" data-o="imp">Load backup file</button>'+
+  '<button class="btn wide" data-o="copy">Copy code</button>'+
+  '<textarea id="codeBox" placeholder="Paste a backup code here"></textarea>'+
+  '<button class="btn wide" data-o="paste">Load pasted code</button>'+
+  '<div id="msg"></div>'+
+  '<h2>Reset</h2>'+
+  '<button class="btn wide red" data-o="rcur">Reset this section</button>'+
+  '<button class="btn wide red" data-o="rall">Reset everything</button>';
+  ov.innerHTML=h;ov.classList.add('on');ov.scrollTop=0;
+}
+function msg(t,bad){var m=document.getElementById('msg');if(m){m.textContent=t;m.style.color=bad?'#ff919a':'#74e8ae'}}
+function code(){return btoa(unescape(encodeURIComponent(JSON.stringify(state))))}
+function fromText(t){
+  t=String(t).trim();var o;
+  try{o=JSON.parse(t)}catch(e){o=JSON.parse(decodeURIComponent(escape(atob(t))))}
+  merge(o);render();
+}
+document.getElementById('title').onclick=openOv;
+document.getElementById('menuB').onclick=openOv;
+ov.addEventListener('click',function(e){
+  var g=e.target.closest('[data-go]');
+  if(g){ov.classList.remove('on');go(+g.getAttribute('data-go'));return}
+  var b=e.target.closest('[data-o]');if(!b)return;
+  var o=b.getAttribute('data-o');
+  if(o==='close'){ov.classList.remove('on');return}
+  if(o==='exp'){
+    try{var blob=new Blob([JSON.stringify(state)],{type:'application/json'});var u=URL.createObjectURL(blob);var a=document.createElement('a');a.href=u;a.download='hushhush-guide-backup.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},500);msg('Backup saved to Downloads.')}catch(err){msg('Could not save a file. Use Copy code instead.',1)}
+    return}
+  if(o==='imp'){document.getElementById('fileIn').click();return}
+  if(o==='copy'){
+    var c=code(),box=document.getElementById('codeBox');box.value=c;
+    var done=function(){msg('Code copied. Keep it somewhere safe.')};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(done,function(){box.select();msg('Code is in the box. Long-press to copy.')})}
+    else{box.select();try{document.execCommand('copy');done()}catch(err){msg('Code is in the box. Long-press to copy.')}}
+    return}
+  if(o==='paste'){try{fromText(document.getElementById('codeBox').value);msg('Progress loaded.')}catch(err){msg('That code didn\'t work.',1)}return}
+  if(o==='rcur'){if(!confirmTap(b))return;var r=cur();steps(r).forEach(function(x){delete state.done[x.id];delete state.chips[x.id]});if(r.id==='ach')state.ach={};render();openOv();msg('Section reset.');return}
+  if(o==='rall'){if(!confirmTap(b))return;state={done:{},chips:{},ach:{},unlock:{},cur:'start'};render();openOv();msg('Everything reset.');return}
+});
+function confirmTap(b){
+  if(b.getAttribute('data-arm')==='1')return true;
+  b.setAttribute('data-arm','1');var old=b.textContent;b.textContent='Tap again to confirm';
+  setTimeout(function(){if(b.isConnected){b.removeAttribute('data-arm');b.textContent=old}},3000);
+  return false;
+}
+document.getElementById('fileIn').onchange=function(){
+  var f=this.files&&this.files[0];if(!f)return;var rd=new FileReader();
+  rd.onload=function(){try{fromText(rd.result);msg('Backup loaded.')}catch(err){msg('That file didn\'t work.',1)}};
+  rd.readAsText(f);this.value='';
+};
+load();render();
+if(!canSave)document.getElementById('warn').style.display='block';
+window.__guide={state:function(){return state},code:code,fromText:fromText};
+})();
+</script>
+</body>
+</html>

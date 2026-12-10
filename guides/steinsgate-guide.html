@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Steins;Gate 100% Guide</title>
+<style>
+:root{--line:#3b414e;--fill:#1c1f26;--tx:#eeeeee;--tx2:#b7bdc9;--tx3:#959cab;--g:#74e8ae;--r:#ff919a;--b:#93c8ff;--o:#ffbf86;--y:#f0cd6e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#000;color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+header{position:fixed;top:0;left:0;right:0;z-index:10;background:#000;border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:stretch;height:48px}
+.nav{flex:0 0 48px;font-size:26px;line-height:1;color:var(--tx2);display:flex;align-items:center;justify-content:center}
+.nav:disabled{color:#555b66}
+#title{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 4px}
+#tname{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tcount{flex:0 0 auto;color:var(--tx2);font-size:14px;font-variant-numeric:tabular-nums}
+.bar{height:3px;background:var(--fill)}
+#barfill{height:3px;width:0;background:var(--g)}
+main{padding:60px 12px 84px}
+footer{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#000;border-top:1px solid var(--line);display:flex;gap:10px;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.fbtn{min-height:44px;border-radius:10px;border:1.5px solid var(--line);font-weight:600}
+#menuBtn{flex:0 0 30%;color:var(--tx2)}
+#nextBtn{flex:1;color:var(--g);border-color:var(--g)}
+.warn{border:1.5px solid var(--r);color:var(--r);border-radius:10px;padding:10px 12px;margin:4px 0 10px;font-size:15px}
+.intro{color:var(--tx2);font-size:15px;margin:2px 2px 8px}
+.ch{background:var(--fill);border-radius:8px;padding:8px 12px;font-weight:700;margin:18px 0 4px}
+.step{display:flex;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;scroll-margin:70px 0 90px}
+.step.flash{border-color:var(--b);box-shadow:0 0 0 2px var(--b)}
+.box{flex:0 0 28px;height:28px;border-radius:50%;border:2px solid var(--tx3);display:flex;align-items:center;justify-content:center;margin-top:1px}
+.box svg{display:none}
+.done .box{background:var(--g);border-color:var(--g)}
+.done .box svg{display:block}
+.body{flex:1;min-width:0}
+.done .body{opacity:.62}
+.t{overflow-wrap:anywhere}
+.h{margin-top:6px;color:var(--tx2);font-size:15px;overflow-wrap:anywhere}
+.w{color:var(--b);font-weight:600}
+.pills{margin-top:2px}
+.pill{display:inline-block;border:1.5px solid currentColor;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:600;margin:6px 6px 0 0;background:#000}
+.p-ach{color:var(--y)}.p-save{color:var(--o)}.p-extra{color:var(--b)}.p-flag{color:var(--r)}.p-part{color:var(--g)}
+.eye{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:4px 14px;margin-top:8px;border:1.5px solid var(--line);border-radius:20px;background:var(--fill);color:var(--tx2);font-size:14px;font-weight:600}
+.eye svg{flex:0 0 auto}
+.chips{display:flex;flex-wrap:wrap;margin-top:4px}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;margin:6px 6px 0 0;border-radius:20px;background:var(--fill);border:1.5px solid var(--line);color:var(--tx);font-size:15px;text-align:left;max-width:100%;overflow-wrap:anywhere}
+.chip.next{border-color:var(--b);color:var(--b)}
+.chip.on{color:var(--tx3);text-decoration:line-through}
+.lock{border:1.5px solid var(--line);border-radius:12px;padding:16px;margin:16px 0;text-align:center;color:var(--tx2)}
+.lock b{color:var(--tx);display:block;margin-bottom:6px}
+.btn{display:block;width:100%;min-height:46px;margin:10px 0 0;border-radius:10px;border:1.5px solid var(--line);background:var(--fill);color:var(--tx);font-weight:600;padding:8px 12px}
+.btn.g{color:var(--g);border-color:var(--g);background:#000}
+.btn.r{color:var(--r);border-color:var(--r);background:#000}
+.trk{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;width:100%;text-align:left}
+.trk .box{flex-basis:24px;height:24px}
+.trk .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.trk.done .nm{opacity:.62}
+.trk small{color:var(--tx2);font-size:13px}
+.panel{position:fixed;inset:0;z-index:20;background:#000;overflow-y:auto;padding:12px 12px 24px;display:none}
+.panel.open{display:block}
+.ptop{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ptop h2{font-size:18px;margin:0}
+.x{min-width:48px;padding:0 14px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;color:var(--tx2);font-weight:600}
+.rl{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;text-align:left}
+.rl.cur{border-color:var(--b)}
+.rl .nm{flex:1;min-width:0}
+.rl .c{color:var(--tx2);font-size:14px;font-variant-numeric:tabular-nums}
+.st{color:var(--tx2);font-size:15px;margin:6px 2px 4px}
+.st.bad{color:var(--r)}
+textarea{width:100%;min-height:96px;margin-top:10px;background:#000;color:var(--tx);border:1.5px solid var(--line);border-radius:10px;padding:10px;font:14px/1.4 system-ui,sans-serif}
+.row{display:flex;align-items:center;gap:10px;min-height:48px;margin-top:10px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;width:100%;text-align:left}
+.tog{flex:0 0 46px;height:28px;border-radius:14px;border:1.5px solid var(--tx3);position:relative}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:var(--tx3)}
+.tog.on{border-color:var(--g)}
+.tog.on::after{left:20px;background:var(--g)}
+.sec{color:var(--tx2);font-size:14px;font-weight:700;margin:18px 2px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <button class="nav" id="prevBtn" aria-label="Previous route">&#8249;</button>
+    <button id="title" aria-label="All routes"><span id="tname"></span><span id="tcount"></span></button>
+    <button class="nav" id="nextRouteBtn" aria-label="Next route">&#8250;</button>
+  </div>
+  <div class="bar"><div id="barfill"></div></div>
+</header>
+<main id="main"></main>
+<footer>
+  <button class="fbtn" id="menuBtn">Menu</button>
+  <button class="fbtn" id="nextBtn">Next step &#8250;</button>
+</footer>
+
+<div class="panel" id="routesPanel">
+  <div class="ptop"><h2>Routes</h2><button class="x" data-close>Close</button></div>
+  <div id="routeList"></div>
+</div>
+
+<div class="panel" id="menuPanel">
+  <div class="ptop"><h2>Menu</h2><button class="x" data-close>Close</button></div>
+  <div class="st" id="saveStatus"></div>
+  <button class="row" id="showAllRow"><span class="tog" id="showAllTog"></span><span>Always show email words (no eye taps)</span></button>
+  <div class="sec">Backup</div>
+  <button class="btn" id="expFile">Save backup file</button>
+  <button class="btn" id="impFileBtn">Load backup file</button>
+  <input type="file" id="impFile" accept=".json,application/json,text/plain" hidden>
+  <button class="btn" id="copyCode">Copy backup code</button>
+  <textarea id="codeBox" placeholder="Paste a backup code here, then tap Load code"></textarea>
+  <button class="btn" id="loadCode">Load code</button>
+  <div class="st" id="bkMsg"></div>
+  <div class="sec">Reset</div>
+  <button class="btn r" id="resetRoute">Reset this route</button>
+  <button class="btn r" id="resetAll">Reset everything</button>
+</div>
+
+<script>
+(function(){
+"use strict";
+var KEY="sg-thor-guide-v1";
+
+/* ---------- content ---------- */
+function W(s){return '<span class="w">'+s+'</span>';}
+var ROUTES=[
+{id:"r1",name:"Run 1 · Prologue–Ch5",intro:"Run 1 heads for Mayuri's ending and picks up most side achievements. Run 2 goes back to Chapter 4 for Kurisu.",ch:[
+ {t:"Before you start",s:[
+  {id:"b1",t:"Before every step marked SAVE, make a new save in its own slot. Reloading keeps attachments, CGs and achievements you already unlocked."},
+  {id:"b2",t:"Read each new email when it arrives unless a step says otherwise. Replies use the blue words inside the email."}
+ ]},
+ {t:"Prologue",s:[
+  {id:"p1",t:"Play the Prologue.",a:["The Choice of Steins Gate","Prologue of the Beginning and the End"]}
+ ]},
+ {t:"Chapter 1",s:[
+  {id:"c1a",t:"Open the phone and do all four.",c:["Sent mail","Read an email","Change wallpaper","Change call ringtone"],a:["Memories of the Self","Memories of Another","Vision Projection","First Sound"]},
+  {id:"c1b",t:"PhoneWave number pad: enter a wrong number 10 times, then the right code.",c:["1","2","3","4","5","6","7","8","9","10","120#"],a:["Homerun-level Clumsiness"]},
+  {id:"c1c",t:"Mayuri's first email: reply, then open the attachment in her reply.",h:"Subject "+W("Upa…")+" · If her reply offers a blue word, reply "+W("Kakeru-kun")+".",c:["“Upa”","Open attachment","“Kakeru-kun” if offered"],hc:1,a:["Resonant Reaction","RaiNet's Mascot"]},
+  {id:"c1d",t:"Mayuri's RaiNet email: open every attachment.",h:"Subject "+W("It's interesting")+".",p:["RaiNet 1/5"]},
+  {id:"c1e",t:"Faris's email: reply, then open the attachment in her reply.",h:"Subject "+W("The final battle is close at hand")+".",c:["“Red Southern Cross”","Open attachment"],hc:1,p:["Chaos wallpapers 1/2"]},
+  {id:"c1f",t:"Finish Chapter 1.",a:["Time Travel Paranoia"]}
+ ]},
+ {t:"Chapter 2",s:[
+  {id:"c2a",t:"Faris's email: reply, then play the song attached to her reply.",h:W("Original Sin level rising to 180%")+" → "+W("2000")+". Her reply: "+W("Song of Prophecy")+".",c:["“2000”","Play the song"],hc:1,p:["Songs 1/4"]},
+  {id:"c2b",t:"Lukako's email: reply.",h:"Subject "+W("I made sweets")+" → "+W("Family")+".",c:["“Family”"],hc:1},
+  {id:"c2c",t:"Mayuri's call: answer it. Lukako's next emails need it.",h:"It comes while you're out in the shopping streets."},
+  {id:"c2d",t:"Lukako's follow-up: reply, then read the next email.",h:W("My family")+" → "+W("Sister")+", then read "+W("About my sister")+".",c:["“Sister”","Read the next one"],hc:1,a:["Cruel Sister"]},
+  {id:"c2e",t:"Kurisu's call: SAVE, ignore it, then reload and answer.",c:["Save","Ignore","Reload","Answer"],p:["SAVE"],a:["Identity of Complete Isolation"]},
+  {id:"c2f",t:"Moeka's email: read it.",h:"Subject "+W("Got info?")+".",p:["Extra scene"]},
+  {id:"c2g",t:"Finish Chapter 2.",a:["Interpreter Rendezvous"]}
+ ]},
+ {t:"Chapter 3",s:[
+  {id:"c3a",t:"Daru's call: SAVE, answer and read the scene. Then reload and ignore it for a different scene.",c:["Save","Answer","Reload","Ignore"],p:["SAVE","Extra scene"]},
+  {id:"c3b",t:"Lukako's frog email: reply, then open the attachments in his next email.",h:W("About Frogs")+" → "+W("Gero Froggies")+", then open "+W("More news about the frogs")+".",c:["“Gero Froggies”","Open attachments"],hc:1,p:["Froggy 1/3"]},
+  {id:"c3c",t:"Faris's email has two branches. SAVE, do the first, reload, then do the second and keep it.",h:"Subject "+W("PHANTASM is the cat's meow")+".<br>1st: "+W("Theme Song")+", then "+W("RaiNet Kakeru")+" to "+W("RaiNet OP 2")+". Open "+W("RaiNet Ep. 13")+" and page through all of it.<br>2nd: "+W("PHANTASM")+", then "+W("Chaos")+" to "+W("The vocalist is a beautiful girl")+". Play both songs in her reply.",c:["Save","“Theme Song”","“RaiNet Kakeru”","Open Ep. 13, all pages","Reload","“PHANTASM”","“Chaos”","Play both songs"],hc:1,p:["SAVE","RaiNet 2/5","Songs 2–3/4"]},
+  {id:"c3d",t:"Finish Chapter 3.",a:["Butterfly Effect's Divergence"]}
+ ]},
+ {t:"Chapter 4",s:[
+  {id:"c4a",t:"SAVE at the start of Chapter 4 in its own slot, and keep it. Run 2 starts from here.",p:["SAVE"]},
+  {id:"c4b",t:"Suzuha's email: reply, then read her reply.",h:W("Akihabara")+" → "+W("peacefully")+".",c:["“peacefully”","Read her reply"],hc:1,a:["Warrior Girl's Pride"]},
+  {id:"c4c",t:"Kurisu's first email (Run 1 answers): reply twice, then read the third. Run 2 answers this differently.",h:W("Did you write it?")+" → "+W("Report")+". "+W("Please?")+" → "+W("Cup noodles")+". Read "+W("Favor to ask")+".",c:["“Report”","“Cup noodles”","Read the next one"],hc:1,a:["Discontinuous Qualia"]},
+  {id:"c4d",t:"Mayuri's three emails: reply to each, then open the attachment in her last reply. They can arrive between other emails.",h:W("Speaking of lotteries")+" → "+W("Magazines")+". "+W("Going out? Lelele")+" → "+W("Crunchy-kun")+". "+W("About Luka-chan")+" → "+W("Kakeru-kun")+". Open the attachment in "+W("Kakeru-kun")+".",c:["“Magazines”","“Crunchy-kun”","“Kakeru-kun”","Open attachment"],hc:1,p:["RaiNet 3/5"]},
+  {id:"c4e",t:"Lukako's RaiNet email: open the attachment.",h:"Subject "+W("About RaiNet")+".",p:["RaiNet 4/5"]},
+  {id:"c4f",t:"Faris's emails: reply to the first. At the second, SAVE, do one branch, reload, do the other.",h:W("Sign of increasing misfortune")+" → "+W("He")+".<br>At "+W("About abilities")+":<br>1st: "+W("NyanNyanian")+", then read "+W("Cat tongue nya")+".<br>2nd: "+W("Chinchilla Star(t)")+", then "+W("Ep. 8")+" to "+W("Re: Re: Ep. 8")+". Open "+W("About ep. 8")+" and page through all of it.",c:["“He”","Save","“NyanNyanian”","Read her reply","Reload","“Chinchilla Star(t)”","“Ep. 8”","Open About ep. 8, all pages"],hc:1,p:["SAVE","RaiNet 5/5"],a:["Cat's Tea Time","Hero of RaiNet"]},
+  {id:"c4g",t:"Finish Chapter 4.",a:["Chaos Theory Homeostasis","25% CG"]}
+ ]},
+ {t:"Chapter 5",s:[
+  {id:"c5a",t:"Mayuri's email has two branches. SAVE, do one, reload, do the other.",h:"Subject "+W("What made me happy today")+".<br>1st: "+W("cosplay")+", then read "+W("The reason")+".<br>2nd: "+W("Fubuki-chan and Kaede-chan")+", then read "+W("Huh?")+" and open its attachment.",c:["Save","“cosplay”","Read her reply","Reload","“Fubuki-chan and Kaede-chan”","Open attachment"],hc:1,p:["SAVE","Chaos wallpapers 2/2"],a:["Passions Best Forgotten","Princesses of Chaos"]},
+  {id:"c5b",t:"Faris's call: answer it.",p:["Extra scene"]},
+  {id:"c5c",t:"Faris's email: reply, then play the song in her reply.",h:W("ComiMa")+" → "+W("Collapsing")+". Play the attachment in "+W("Re: Re: ComiMa")+".",c:["“Collapsing”","Play the song"],hc:1,p:["Songs 4/4"],a:["Songs of Chaos"]},
+  {id:"c5d",t:"Finish Chapter 5.",a:["Dogma in Event Horizon"]}
+ ]}
+]},
+{id:"r2",name:"Suzuha ending · Ch6",ch:[
+ {t:"Chapter 6",s:[
+  {id:"c6a",t:"The first call prompt after a D-Mail: call Mayuri. (Run 2 does nothing here.)",h:"It comes right after Okabe wonders "+W("…Did it work?")+".",p:["Extra scene"]},
+  {id:"c6b",t:"When the phone offers a call to Lukako or Suzuha, make it.",c:["Lukako","Suzuha"],p:["Extra scene"]},
+  {id:"c6c",t:"The call-a-lab-member prompt: SAVE, then try each one. Read the scene, reload, try the next. Do nothing last and carry on.",h:"It comes when Okabe wonders how the other lab members are getting on.",c:["Save","Kurisu","Reload","Mayuri","Reload","Daru","Reload","Do nothing"],p:["SAVE","Extra scene"]},
+  {id:"c6d",t:"The last D-Mail prompt of the chapter: SAVE in its own slot, then do nothing. Suzuha's ending plays.",c:["Save","Do nothing"],p:["SAVE"],a:["Irreversible Reboot"]},
+  {id:"c6e",t:"Reload that save, send the D-Mail, and finish Chapter 6.",a:["Metaphysics Necrosis","50% CG"]}
+ ]}
+]},
+{id:"r3",name:"Faris ending · Ch7",ch:[
+ {t:"Chapter 7",s:[
+  {id:"c7a",t:"Daru's call: answer it.",p:["Extra scene"]},
+  {id:"c7b",t:"Kurisu's call: ignore it this run. (Run 2 answers it.)",p:["Extra scene"]},
+  {id:"c7c",t:"The last D-Mail prompt of the chapter: SAVE in its own slot, then don't send it. Faris's ending plays.",c:["Save","Don't send"],p:["SAVE"],a:["Isolated Jamais Vu"]},
+  {id:"c7d",t:"Reload that save, send the D-Mail, and finish Chapter 7.",a:["Made in Complex"]}
+ ]}
+]},
+{id:"r4",name:"Lukako ending · Ch8",ch:[
+ {t:"Chapter 8",s:[
+  {id:"c8a",t:"The first PhoneWave call prompt: SAVE, then do nothing. Daru calls. If he doesn't and an ending starts, reload and call PhoneWave.",c:["Save","Do nothing"],p:["SAVE","Extra scene"]},
+  {id:"c8b",t:"The PhoneWave prompt right after the line under the eye: SAVE in its own slot, then don't call. Lukako's ending plays.",h:"The line: "+W("Will you… remember me?"),c:["Save","Don't call"],hc:1,p:["SAVE"],a:["Link of Corruption and Rebirth"]},
+  {id:"c8c",t:"Reload that save, call PhoneWave, and finish Chapter 8.",a:["Fractal Androgynous"]}
+ ]}
+]},
+{id:"r5",name:"Mayuri ending · Ch9–10",ch:[
+ {t:"Chapter 9",s:[
+  {id:"c9a",t:"The PhoneWave prompt after the line under the eye: do nothing. Kurisu calls; answer it.",h:"The line: "+W("Should I really leap now?"),c:["Do nothing","Answer Kurisu"],hc:1,p:["Extra scene"]},
+  {id:"c9b",t:"Kurisu's later call: ignore it this run. (Run 2 answers it.)",p:["Extra scene"]},
+  {id:"c9c",t:"The last D-Mail prompt of the chapter: do nothing. You get an extra scene and a CG.",p:["Extra scene"]},
+  {id:"c9d",t:"Finish Chapter 9.",a:["Endless Apoptosis","75% CG"]}
+ ]},
+ {t:"Chapter 10",s:[
+  {id:"c10a",t:"Mayuri's call: answer it.",p:["Extra scene"]},
+  {id:"c10b",t:"Finish Chapter 10.",a:["Stardust Sky"]}
+ ]}
+]},
+{id:"r6",name:"Run 2 · Kurisu · Ch4–9",intro:"Every Kurisu email below sets a flag. Miss one and the last route won't open, so read each reply she sends.",ch:[
+ {t:"Start",s:[
+  {id:"k0",t:"Load the Chapter 4 save from Run 1. Side emails can be skipped this run; only Kurisu's matter."}
+ ]},
+ {t:"Chapter 4",s:[
+  {id:"k4",t:"Kurisu's first email: six replies in a row, then read the seventh. Answer each as it arrives.",h:W("Did you write it?")+" → "+W("Scientist")+"<br>"+W("Scientist???")+" → "+W("Bad scientist")+"<br>"+W("Bad scientist")+" → "+W("Do better")+"<br>"+W("Home Alone")+" → "+W("Outsider")+"<br>"+W("Ehhh?")+" → "+W("Disgrace")+"<br>"+W("Staring at my hand")+" → "+W("Why am I still here?")+"<br>Read "+W("Being here")+".",c:["“Scientist”","“Bad scientist”","“Do better”","“Outsider”","“Disgrace”","“Why am I still here?”","Read the next one"],hc:1,p:["Flag 1/6"],a:["Genius Girl's Melancholy"]}
+ ]},
+ {t:"Chapter 5",s:[
+  {id:"k5",t:"Kurisu's email: reply, read her answer without replying, then read her later email.",h:W("Plans")+" → "+W("Traveling expenses")+". Read "+W("Idiot!")+" (no reply). Later read "+W("( ´ · ω · `)")+".",c:["“Traveling expenses”","Read, no reply","Read the later one"],hc:1,p:["Flag 2/6"]}
+ ]},
+ {t:"Chapter 6",s:[
+  {id:"k6a",t:"The first call prompt after a D-Mail: do nothing this time.",p:["Extra scene"]},
+  {id:"k6b",t:"The last D-Mail prompt of the chapter: send it."}
+ ]},
+ {t:"Chapter 7",s:[
+  {id:"k7a",t:"Kurisu's email has three branches. SAVE in its own slot. Do A, reload, do B, reload, then do C and keep it. Some replies come later in the chapter; skip ahead to them.",h:"Subject "+W("The key (ﾉД`)")+".<br>A: "+W("I don't have a key")+", then "+W("Frog")+" to "+W("( ° д ° )")+". Open the attachments in "+W("Gero Froggy")+".<br>B: "+W("Home")+", then "+W("Hyahha")+" to "+W("Home")+", then "+W("I'm gonna give it to you straight")+" to "+W("GOGOGOGOGOGO")+". Open "+W("Blazing Heart")+".<br>C: "+W("I don't have a key")+", then "+W("Security")+" to "+W("( ° д ° )")+", then "+W("Reality")+" to "+W("You're delusional, I know")+". Read "+W("Reality")+".",c:["Save","A: “I don't have a key”","A: “Frog”","A: Open attachments","Reload","B: “Home”","B: “Hyahha”","B: “I'm gonna give it to you straight”","B: Open attachment","Reload","C: “I don't have a key”","C: “Security”","C: “Reality”","C: Read her reply"],hc:1,p:["SAVE","Froggy 2–3/3","Flag 3/6"],a:["Froggy Fad Demise"]},
+  {id:"k7b",t:"Kurisu's call: answer it this time.",p:["Extra scene"]},
+  {id:"k7c",t:"The last D-Mail prompt of the chapter: send it."}
+ ]},
+ {t:"Chapter 8",s:[
+  {id:"k8a",t:"Kurisu's email: send the only reply, then read her next email.",h:W("Explain yourself!")+" → the one blue word. Read "+W("From an unpopular girl")+".",c:["Reply","Read the next one"],hc:1,p:["Flag 4/6"]},
+  {id:"k8b",t:"At every PhoneWave prompt: call."}
+ ]},
+ {t:"Chapter 9",s:[
+  {id:"k9a",t:"Kurisu's email: reply, then read her answer.",h:W("Contact me, idiot!")+" → "+W("Worried")+". Read "+W("Re: Re: Contact me, idiot!")+".",c:["“Worried”","Read her reply"],hc:1,p:["Flag 5/6"]},
+  {id:"k9b",t:"The leap prompt: call PhoneWave right away this time."},
+  {id:"k9c",t:"Kurisu's later call: answer it this time.",p:["Extra scene"]},
+  {id:"k9d",t:"The last D-Mail prompt of the chapter: do nothing, as in Run 1."}
+ ]}
+]},
+{id:"r7",name:"Kurisu & True · Ch10",intro:"The reply that decides this is behind the eye. Tap it only when you're there.",ch:[
+ {t:"Chapter 10",s:[
+  {id:"t1",t:"Kurisu's email in the middle of the chapter: SAVE in its own slot before you do anything with it.",h:"Subject "+W("Where are you now?")+".",p:["SAVE"]},
+  {id:"t2",t:"Ignore that email and play to the end. Kurisu's ending plays.",a:["Paradox Meltdown"]},
+  {id:"t3",t:"Reload that save and reply with the word under the eye.",h:"Reply "+W("Where you are")+".",p:["Flag 6/6"]},
+  {id:"t4",t:"Keep playing past the credits until the game really ends. No more choices.",a:["Open the Steins Gate","All Worldlines Complete"]}
+ ]}
+]},
+{id:"r8",name:"Achievement cleanup",intro:"Anything you ticked on earlier routes already counts in the list at the bottom.",ch:[
+ {t:"Still to do",s:[
+  {id:"x1",t:"Load a save from Chapter 6 or later. Leave new emails unopened and skip to the end of the chapter. Try another chapter if it doesn't unlock.",a:["Message of Oblivion"]},
+  {id:"x2",t:"Last CG: load any save and open the phone. Open the attachment in the email that arrives. If none comes, start New Game, skip to when the phone works, and check again.",a:["100% CG"]},
+  {id:"x3",t:"Still short on CGs? Go back to any Extra scene step you skipped and do both sides of it."},
+  {id:"x4",t:"The last achievement unlocks by itself once the other 41 are done.",a:["Skyclad Observer"]}
+ ]},
+ {t:"All 42 achievements",tracker:1,s:[]}
+]}
+];
+
+var ACH=[
+["The Choice of Steins Gate",["p1"]],["Prologue of the Beginning and the End",["p1"]],
+["Time Travel Paranoia",["c1f"]],["Interpreter Rendezvous",["c2g"]],["Butterfly Effect's Divergence",["c3d"]],
+["Chaos Theory Homeostasis",["c4g"]],["Dogma in Event Horizon",["c5d"]],["Metaphysics Necrosis",["c6e"]],
+["Made in Complex",["c7d"]],["Fractal Androgynous",["c8c"]],["Endless Apoptosis",["c9d"]],
+["Memories of the Self",["c1a"]],["Memories of Another",["c1a"]],["Vision Projection",["c1a"]],["First Sound",["c1a"]],
+["Homerun-level Clumsiness",["c1b"]],["Resonant Reaction",["c1c"]],["RaiNet's Mascot",["c1c"]],
+["Princesses of Chaos",["c1e","c5a"]],["Cruel Sister",["c2d"]],["Identity of Complete Isolation",["c2e"]],
+["Songs of Chaos",["c2a","c3c","c5c"]],["Hero of RaiNet",["c1d","c3c","c4d","c4e","c4f"]],
+["Warrior Girl's Pride",["c4b"]],["Discontinuous Qualia",["c4c"]],["Cat's Tea Time",["c4f"]],
+["Passions Best Forgotten",["c5a"]],["Genius Girl's Melancholy",["k4"]],["Froggy Fad Demise",["c3b","k7a"]],
+["25% CG",["c4g"]],["50% CG",["c6e"]],["75% CG",["c9d"]],["100% CG",["x2"]],
+["Irreversible Reboot",["c6d"]],["Isolated Jamais Vu",["c7c"]],["Link of Corruption and Rebirth",["c8b"]],
+["Stardust Sky",["c10b"]],["Paradox Meltdown",["t2"]],["Open the Steins Gate",["t4"]],
+["All Worldlines Complete",["c6d","c7c","c8b","c10b","t2","t4"]],["Message of Oblivion",["x1"]],["Skyclad Observer",["x4"]]
+];
+
+/* ---------- state ---------- */
+var STEP={},ROUTE_OF={};
+ROUTES.forEach(function(r,ri){r.ch.forEach(function(c){c.s.forEach(function(s){STEP[s.id]=s;ROUTE_OF[s.id]=ri;});});});
+function blank(){return {v:1,done:{},chips:{},rev:{},unl:{},man:{},route:0,showAll:false};}
+var S=blank(),canSave=true;
+function load(){
+  try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);S=merge(o);}
+      localStorage.setItem(KEY+"-t","1");localStorage.removeItem(KEY+"-t");}
+  catch(e){canSave=false;}
+}
+function merge(o){var b=blank();if(!o||typeof o!=="object")return b;
+  ["done","chips","rev","unl","man"].forEach(function(k){if(o[k]&&typeof o[k]==="object")b[k]=o[k];});
+  if(typeof o.route==="number"&&o.route>=0&&o.route<ROUTES.length)b.route=o.route;
+  b.showAll=!!o.showAll;return b;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));canSave=true;}catch(e){canSave=false;}}
+
+/* ---------- helpers ---------- */
+var $=function(id){return document.getElementById(id);};
+var CHECK='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var EYE='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function routeSteps(ri){var a=[];ROUTES[ri].ch.forEach(function(c){c.s.forEach(function(s){a.push(s.id);});});return a;}
+function routeCount(ri){var ids=routeSteps(ri),d=0;ids.forEach(function(id){if(S.done[id])d++;});return [d,ids.length];}
+function routeDone(ri){var c=routeCount(ri);return c[0]===c[1];}
+function unlocked(ri){return ri===0||S.unl[ROUTES[ri].id]||routeDone(ri-1)&&unlocked(ri-1)||routeDone(ri);}
+function achDone(i){var a=ACH[i];if(S.man[a[0]])return true;return a[1].every(function(id){return !!S.done[id];});}
+function chipArr(id){var s=STEP[id];var a=S.chips[id];if(!a||a.length!==s.c.length){a=s.c.map(function(){return 0;});S.chips[id]=a;}return a;}
+function revealed(s){return S.showAll||!!S.rev[s.id]||!(s.h||s.hc);}
+
+/* ---------- render ---------- */
+function pillHTML(s){var h="";
+  (s.p||[]).forEach(function(p){var cl=p==="SAVE"?"p-save":/^Flag/.test(p)?"p-flag":p==="Extra scene"?"p-extra":"p-part";h+='<span class="pill '+cl+'">'+esc(p)+'</span>';});
+  (s.a||[]).forEach(function(a){h+='<span class="pill p-ach">'+esc(a)+'</span>';});
+  return h?'<div class="pills">'+h+'</div>':"";}
+function stepHTML(s){
+  var done=!!S.done[s.id],rv=revealed(s),h='<div class="step'+(done?" done":"")+'" data-step="'+s.id+'" id="st-'+s.id+'">';
+  h+='<div class="box">'+CHECK+'</div><div class="body"><div class="t">'+esc(s.t)+'</div>'+pillHTML(s);
+  if(s.h||s.hc){
+    if(rv){if(s.h)h+='<div class="h">'+s.h+'</div>';}
+    else h+='<button class="eye" data-eye="'+s.id+'">'+EYE+'<span>Show email words</span></button>';
+  }
+  if(s.c&&(rv||!s.hc)){var a=chipArr(s.id),nx=-1;if(!done)for(var i=0;i<a.length;i++){if(!a[i]){nx=i;break;}}
+    h+='<div class="chips">';s.c.forEach(function(c,i){h+='<button class="chip'+(a[i]?" on":"")+(i===nx?" next":"")+'" data-chip="'+s.id+'" data-k="'+i+'">'+esc(c)+'</button>';});h+='</div>';}
+  return h+'</div></div>';}
+function trackerHTML(){var h="";ACH.forEach(function(a,i){var d=achDone(i),auto=a[1].every(function(id){return !!S.done[id];});
+  h+='<button class="trk'+(d?" done":"")+'" data-ach="'+i+'"><span class="box">'+CHECK+'</span><span class="nm">'+esc(a[0])+(d&&auto?' <small>· from steps</small>':'')+'</span></button>';});return h;}
+function render(){
+  var ri=S.route,r=ROUTES[ri],c=routeCount(ri),h="";
+  $("tname").textContent=r.name;$("tcount").textContent=c[0]+"/"+c[1];
+  $("barfill").style.width=(c[1]?c[0]/c[1]*100:0)+"%";
+  $("prevBtn").disabled=ri===0;$("nextRouteBtn").disabled=ri===ROUTES.length-1;
+  if(!canSave)h+='<div class="warn">Progress isn\'t saving in this browser. Use Menu → Save backup file now and then.</div>';
+  if(!unlocked(ri)){
+    h+='<div class="lock" id="lockCard"><b>Locked</b>Finish “'+esc(ROUTES[ri-1].name)+'” first.<button class="btn" id="unlockBtn">Unlock anyway</button></div>';
+  }else{
+    if(r.intro)h+='<div class="intro">'+esc(r.intro)+'</div>';
+    r.ch.forEach(function(ch){h+='<div class="ch">'+esc(ch.t)+'</div>';
+      if(ch.tracker)h+=trackerHTML();else ch.s.forEach(function(s){h+=stepHTML(s);});});
+  }
+  $("main").innerHTML=h;
+  $("nextBtn").innerHTML=(unlocked(ri)&&routeDone(ri)&&ri<ROUTES.length-1)?"Next route &#8250;":"Next step &#8250;";
+}
+function renderRoutes(){var h="";ROUTES.forEach(function(r,i){var c=routeCount(i),u=unlocked(i);
+  h+='<button class="rl'+(i===S.route?" cur":"")+'" data-route="'+i+'"><span class="nm">'+esc(r.name)+'</span><span class="c">'+(u?c[0]+"/"+c[1]:"Locked")+'</span></button>';});
+  $("routeList").innerHTML=h;}
+
+/* ---------- actions ---------- */
+function setStep(id,v){if(v)S.done[id]=1;else delete S.done[id];}
+function goRoute(i){if(i<0||i>=ROUTES.length)return;S.route=i;save();render();window.scrollTo(0,0);}
+function flash(el){if(!el)return;el.scrollIntoView({block:"center"});el.classList.add("flash");setTimeout(function(){el.classList.remove("flash");},1300);}
+function nextStep(){
+  var ri=S.route;
+  if(!unlocked(ri)){flash($("lockCard"));return;}
+  var ids=routeSteps(ri);
+  for(var i=0;i<ids.length;i++)if(!S.done[ids[i]]){flash($("st-"+ids[i]));return;}
+  if(ri<ROUTES.length-1){goRoute(ri+1);if(unlocked(ri+1)){var n=routeSteps(ri+1).filter(function(id){return !S.done[id];})[0];if(n)setTimeout(function(){flash($("st-"+n));},30);}}
+}
+$("main").addEventListener("click",function(e){
+  var t=e.target.closest("[data-eye],[data-chip],[data-ach],[data-step],#unlockBtn");if(!t)return;
+  var y=window.scrollY;
+  if(t.id==="unlockBtn"){S.unl[ROUTES[S.route].id]=1;save();render();return;}
+  if(t.dataset.eye){S.rev[t.dataset.eye]=1;}
+  else if(t.dataset.chip){var id=t.dataset.chip,k=+t.dataset.k,a=chipArr(id);a[k]=a[k]?0:1;
+    if(a.every(function(x){return x;}))setStep(id,1);else if(!a[k])setStep(id,0);}
+  else if(t.dataset.ach){var nm=ACH[+t.dataset.ach][0];if(S.man[nm])delete S.man[nm];else if(!achDone(+t.dataset.ach))S.man[nm]=1;}
+  else if(t.dataset.step){var sid=t.dataset.step;setStep(sid,!S.done[sid]);}
+  save();render();window.scrollTo(0,y);
+});
+$("prevBtn").onclick=function(){goRoute(S.route-1);};
+$("nextRouteBtn").onclick=function(){goRoute(S.route+1);};
+$("nextBtn").onclick=nextStep;
+$("title").onclick=function(){renderRoutes();$("routesPanel").classList.add("open");};
+$("routeList").addEventListener("click",function(e){var b=e.target.closest("[data-route]");if(!b)return;$("routesPanel").classList.remove("open");goRoute(+b.dataset.route);});
+document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=function(){b.closest(".panel").classList.remove("open");render();};});
+
+/* ---------- menu & backup ---------- */
+function status(){var el=$("saveStatus");
+  if(canSave){el.className="st";el.textContent="Progress saves automatically in this browser. Open the guide from the same address each time.";}
+  else{el.className="st bad";el.textContent="Progress isn't saving in this browser. Save a backup file now and then.";}
+  $("showAllTog").className="tog"+(S.showAll?" on":"");}
+function msg(t,bad){var m=$("bkMsg");m.className="st"+(bad?" bad":"");m.textContent=t;}
+function armed(btn,label,fn){if(btn.dataset.arm){delete btn.dataset.arm;btn.textContent=label;fn();return;}
+  btn.dataset.arm=1;btn.textContent="Tap again to confirm";setTimeout(function(){if(btn.dataset.arm){delete btn.dataset.arm;btn.textContent=label;}},3500);}
+function code(){return btoa(unescape(encodeURIComponent(JSON.stringify(S))));}
+function applyData(o){S=merge(o);save();render();status();}
+$("menuBtn").onclick=function(){status();msg("");$("menuPanel").classList.add("open");};
+$("showAllRow").onclick=function(){S.showAll=!S.showAll;save();status();};
+$("expFile").onclick=function(){try{var b=new Blob([JSON.stringify(S)],{type:"application/json"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download="steinsgate-guide-backup.json";document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);msg("Backup file saved to Downloads.");}catch(e){msg("Couldn't save a file. Use Copy backup code instead.",1);}};
+$("impFileBtn").onclick=function(){$("impFile").click();};
+$("impFile").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){try{applyData(JSON.parse(r.result));msg("Backup loaded.");}catch(e){msg("That file isn't a guide backup.",1);}};
+  r.readAsText(f);this.value="";};
+$("copyCode").onclick=function(){var c=code(),box=$("codeBox");box.value=c;
+  function fallback(){box.focus();box.select();try{document.execCommand("copy");msg("Code copied. It's also in the box below.");}catch(e){msg("Copy the code from the box below.");}}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(c).then(function(){msg("Code copied. It's also in the box below.");},fallback);else fallback();};
+$("loadCode").onclick=function(){var v=$("codeBox").value.trim();if(!v){msg("Paste a code first.",1);return;}
+  try{applyData(JSON.parse(decodeURIComponent(escape(atob(v)))));msg("Code loaded.");}catch(e){msg("That code didn't work. Check it was pasted in full.",1);}};
+$("resetRoute").onclick=function(){var b=this;armed(b,"Reset this route",function(){routeSteps(S.route).forEach(function(id){delete S.done[id];delete S.chips[id];delete S.rev[id];});
+  if(ROUTES[S.route].id==="r8")S.man={};save();render();msg("This route was reset.");});};
+$("resetAll").onclick=function(){var b=this;armed(b,"Reset everything",function(){var sa=S.showAll;S=blank();S.showAll=sa;save();render();status();msg("Everything was reset.");});};
+
+load();render();
+})();
+</script>
+</body>
+</html>

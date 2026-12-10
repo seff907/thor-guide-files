@@ -1,7 +1,8 @@
 """Check Thor guides against the rules every guide must meet.
 
-Usage: python3 scripts/check_guides.py [guides/name.html ...]
-With no arguments it checks every guide in guides/.
+Usage: python3 scripts/check_guides.py [--results results.json] [guides/name.html ...]
+With no file arguments it checks every guide in guides/. --results writes
+{"file.html": true/false} so build_index.py can leave failing guides out.
 
 Checks:
   - works offline: no external scripts, styles, images, fonts or frames
@@ -14,6 +15,7 @@ Screenshots go to shots/ so a person can look at them.
 Exits 1 if any guide fails.
 """
 import asyncio
+import json
 import re
 import subprocess
 import sys
@@ -56,6 +58,8 @@ MEASURE = """() => {
 }"""
 
 BLACK = {"rgb(0, 0, 0)", "rgba(0, 0, 0, 0)"}
+TAP_TARGETS = [".step", "[data-step]", "[data-key]", "[data-id]", "[data-go]", ".go",
+               "#nextBtn", "#resume", "#next", "#nextRouteBtn"]
 
 
 def static_checks(path, text):
@@ -117,23 +121,33 @@ async def browser_checks(pw, path):
         await page.goto(url)
         await page.wait_for_timeout(300)
         before = await page.evaluate("() => JSON.stringify(Object.assign({}, localStorage))")
-        target = page.locator(".step, [data-step], [data-id]").first
-        if await target.count():
-            await target.click()
-            await page.wait_for_timeout(300)
-            after = await page.evaluate("() => JSON.stringify(Object.assign({}, localStorage))")
-            if after == before:
-                problems.append("tapping the first step saved nothing to localStorage")
-        else:
-            problems.append("note: couldn't find a step to tap, so progress saving wasn't tested")
+        # Guides differ, so try the usual tap targets until one saves something.
+        saved = False
+        for sel in TAP_TARGETS:
+            loc = page.locator(sel)
+            for i in range(min(await loc.count(), 3)):
+                el = loc.nth(i)
+                if not await el.is_visible():
+                    continue
+                await el.click()
+                await page.wait_for_timeout(250)
+                now = await page.evaluate("() => JSON.stringify(Object.assign({}, localStorage))")
+                if now != before:
+                    saved = True
+                    break
+            if saved:
+                break
+        if not saved:
+            problems.append("nothing tapped saved progress to localStorage")
         await ctx.close()
     finally:
         await browser.close()
     return problems
 
 
-async def main(paths):
+async def main(paths, results_path=None):
     failed = False
+    results = {}
     async with async_playwright() as pw:
         for p in paths:
             text = p.read_text(encoding="utf-8", errors="replace")
@@ -143,12 +157,23 @@ async def main(paths):
             for x in problems:
                 print("     - " + x)
             failed |= bool(hard)
+            results[p.name] = not hard
+    if results_path:
+        Path(results_path).write_text(json.dumps(results, indent=2) + "\n")
     return 1 if failed else 0
 
 
 if __name__ == "__main__":
-    args = [Path(a) for a in sys.argv[1:]] or sorted((ROOT / "guides").glob("*.htm*"))
+    argv = sys.argv[1:]
+    results_path = None
+    if "--results" in argv:
+        i = argv.index("--results")
+        results_path = argv[i + 1]
+        del argv[i:i + 2]
+    args = [Path(a) for a in argv] or sorted((ROOT / "guides").glob("*.htm*"))
     if not args:
         print("no guides to check")
+        if results_path:
+            Path(results_path).write_text("{}\n")
         sys.exit(0)
-    sys.exit(asyncio.run(main(args)))
+    sys.exit(asyncio.run(main(args, results_path)))
